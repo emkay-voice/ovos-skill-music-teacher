@@ -23,5 +23,19 @@
  "mt.next.done": "Der ganze Kurs ist geschafft",
  "mt.reset": "Kurs neu beginnen",
  "mt.reset.sure": "Diesen Kurs wieder bei der ersten Lektion beginnen?",
- "mt.reset.done": "Der Kurs beginnt wieder bei der ersten Lektion."
+ "mt.reset.done": "Der Kurs beginnt wieder bei der ersten Lektion.",
+ "mt.how.4": "„was ist Reggae-Musik?“, um von einem Stil zu hören - was er ist, wie er gezählt wird, und die Band spielt ihn",
+ "mt.how.5": "„hör dir dieses Lied an“, und du erfährst Stil, Tonart und Tempo - und kannst mitjammen",
+ "mt.styles": "Musikstile",
+ "mt.style.meta": "{meter}/4 · {tempo} pro Minute · {examples}",
+ "mt.style.hear": "Anhören",
+ "mt.style.playing": "Die Band spielt ihn.",
+ "mt.settings": "Einstellungen",
+ "mt.set.instrument": "Dein Instrument",
+ "mt.set.instrument.ask": "Frag mich",
+ "mt.set.tempo": "Tempo der Beispiele (Schläge pro Minute)",
+ "mt.set.rounds": "Durchgänge, wenn du ein Lied mit der Band spielst",
+ "mt.set.faster": "Mit jedem Durchgang etwas schneller",
+ "mt.set.turns": "Deine Runden beim Jammen",
+ "mt.set.examples": "Bekannte Lieder nennen, wenn es von einem Stil erzählt"
 }

@@ -23,5 +23,19 @@
  "mt.next.done": "The whole course is done",
  "mt.reset": "Start the course again",
  "mt.reset.sure": "Start this course again from the first lesson?",
- "mt.reset.done": "The course starts from the first lesson again."
+ "mt.reset.done": "The course starts from the first lesson again.",
+ "mt.how.4": "“what is reggae music?”, to hear about a style - what it is, how it is counted, and the band playing it",
+ "mt.how.5": "“listen to this song”, and it tells you the style, the key and the tempo - and you can jam along",
+ "mt.styles": "Music styles",
+ "mt.style.meta": "{meter}/4 · {tempo} a minute · {examples}",
+ "mt.style.hear": "Hear it",
+ "mt.style.playing": "The band is playing it.",
+ "mt.settings": "Settings",
+ "mt.set.instrument": "Your instrument",
+ "mt.set.instrument.ask": "Ask me",
+ "mt.set.tempo": "Tempo of the examples (beats a minute)",
+ "mt.set.rounds": "Times round when you play a song with the band",
+ "mt.set.faster": "A little faster each time round",
+ "mt.set.turns": "Your turns when jamming",
+ "mt.set.examples": "Name famous songs when telling about a style"
 }

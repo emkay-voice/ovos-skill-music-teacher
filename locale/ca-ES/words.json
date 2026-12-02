@@ -72,5 +72,28 @@
  "wrong": "Gairebé",
  "tune_low": "baixa",
  "tune_high": "alta",
- "tune_ok": "afinada"
+ "tune_ok": "afinada",
+ "count": {
+  "2": "dos",
+  "3": "tres",
+  "4": "quatre"
+ },
+ "counting": {
+  "2": "u, dos",
+  "3": "u, dos, tres",
+  "4": "u, dos, tres, quatre"
+ },
+ "rows": {
+  "kick": "bombo",
+  "snare": "caixa",
+  "cymbal": "plat",
+  "percussion": "percussió",
+  "chords": "acords",
+  "clave": "clave",
+  "cowbell": "esquella",
+  "maracas": "maraques",
+  "conga": "conga",
+  "timbales": "timbales"
+ },
+ "beats_a_minute": "{tempo} per minut"
 }

@@ -15,6 +15,8 @@
     "tune my bass",
     "music lesson",
     "next lesson",
+    "what is reggae music",
+    "what key is this song in",
     "what can you teach me"
   ],
   "tags": [
@@ -23,7 +25,8 @@
     "education",
     "piano",
     "guitar",
-    "bass"
+    "bass",
+    "rhythm"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

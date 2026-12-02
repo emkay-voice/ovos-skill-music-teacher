@@ -72,5 +72,28 @@
  "wrong": "Ikke helt",
  "tune_low": "for lav",
  "tune_high": "for høj",
- "tune_ok": "stemt"
+ "tune_ok": "stemt",
+ "count": {
+  "2": "to",
+  "3": "tre",
+  "4": "fire"
+ },
+ "counting": {
+  "2": "en, to",
+  "3": "en, to, tre",
+  "4": "en, to, tre, fire"
+ },
+ "rows": {
+  "kick": "stortromme",
+  "snare": "lilletromme",
+  "cymbal": "bækken",
+  "percussion": "percussion",
+  "chords": "akkorder",
+  "clave": "clave",
+  "cowbell": "koklokke",
+  "maracas": "maracas",
+  "conga": "conga",
+  "timbales": "timbales"
+ },
+ "beats_a_minute": "{tempo} i minuttet"
 }

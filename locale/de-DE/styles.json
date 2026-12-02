@@ -1,0 +1,74 @@
+{
+ "blues": {
+  "what": "Der Blues entstand um 1900 unter Afroamerikanern im Süden der USA. Er ist die Wurzel von Jazz, Rock und Soul.",
+  "feel": "Er shuffelt: jeder Schlag wird lang-kurz geteilt, und die Akkorde gehen in zwölf Takten herum."
+ },
+ "bossa": {
+  "what": "Bossa Nova kommt Ende der 1950er aus Rio de Janeiro: Samba, weich und cool gemacht, mit Jazzakkorden.",
+  "feel": "Die Gitarre spielt ein sanftes, synkopiertes Muster, und der Bass wiegt zwischen Grundton und Quinte."
+ },
+ "chacha": {
+  "what": "Der Cha-Cha-Cha kommt in den 1950ern aus Kuba, ein langsamerer Vetter des Mambo.",
+  "feel": "Zähl zwei, drei, vier-und-eins: das schnelle Cha-Cha-Cha gab ihm den Namen."
+ },
+ "country": {
+  "what": "Country kommt vom Land im Süden der USA: Volkslieder, Fiedeln und Gitarren.",
+  "feel": "Bum-tschak: der Bass auf eins und drei, ein Anschlag auf zwei und vier."
+ },
+ "disco": {
+  "what": "Disco füllte die Tanzflächen der 1970er.",
+  "feel": "Four on the floor: die Bassdrum auf jedem Schlag, dazwischen eine offene Hi-Hat."
+ },
+ "funk": {
+  "what": "Funk wuchs in den 1960ern aus dem Soul, und James Brown machte ihn berühmt.",
+  "feel": "Alles liegt auf der Eins, mit knappen Sechzehnteln und einem Bass, der springt."
+ },
+ "march": {
+  "what": "Ein Marsch ist Musik, um im Gleichschritt zu gehen, von Soldaten bis zur Blaskapelle beim Umzug.",
+  "feel": "Kräftig und gleichmäßig, links, rechts, mit der großen Trommel auf eins und drei."
+ },
+ "polka": {
+  "what": "Die Polka ist ein lebhafter Tanz aus Böhmen, aus den 1830ern.",
+  "feel": "Sie wird in zwei gezählt: um-pa, um-pa, der Bass auf dem Schlag und der Akkord gleich danach."
+ },
+ "pop": {
+  "what": "Pop ist populäre Musik: kurze Lieder mit einer eingängigen Melodie und einem Refrain zum Mitsingen.",
+  "feel": "Ein fester Backbeat: die Snare auf zwei und vier."
+ },
+ "quadrille": {
+  "what": "Die Quadrille ist ein Tanz für vier Paare im Quadrat, aus den französischen Ballsälen des 19. Jahrhunderts. Der Lancier ist einer davon.",
+  "feel": "Hell und in zwei, in Phrasen von acht Takten, die zu den Figuren des Tanzes passen."
+ },
+ "reggae": {
+  "what": "Reggae kommt Ende der 1960er aus Jamaika, und Bob Marley brachte ihn in die ganze Welt.",
+  "feel": "Die Gitarre hackt auf dem Offbeat, und das Schlagzeug schlägt auf drei: der One Drop."
+ },
+ "rock": {
+  "what": "Rock 'n' Roll wurde in den 1950ern aus Blues und Country geboren, mit E-Gitarren.",
+  "feel": "Ein treibender Beat: die Bassdrum auf eins und drei, eine laute Snare auf zwei und vier."
+ },
+ "rumba": {
+  "what": "Die Rumba ist der langsame, romantische unter den lateinamerikanischen Tänzen, aus kubanischem Son und Bolero.",
+  "feel": "Langsam, schnell-schnell: der Bass lehnt sich auf vier und eins."
+ },
+ "salsa": {
+  "what": "Salsa entstand in den 1960ern und 70ern in New York, gemacht von kubanischen und puerto-ricanischen Musikern.",
+  "feel": "Sie baut auf der Clave auf, einem Muster über zwei Takte mit drei Schlägen und zwei, und der Bass kommt vor dem Schlag."
+ },
+ "swing": {
+  "what": "Swing ist der Big-Band-Jazz der 1930er und 40er, zum Tanzen gemacht.",
+  "feel": "Die Achtel swingen lang-kurz, und Hi-Hat und Walking Bass halten alle vier Schläge."
+ },
+ "tango": {
+  "what": "Der Tango kommt um 1900 aus Buenos Aires und Montevideo, mit dem Bandoneon als Stimme.",
+  "feel": "Scharf und dramatisch: betonte Schläge und plötzliche Stopps."
+ },
+ "viennese_waltz": {
+  "what": "Der Wiener Walzer ist der schnelle, drehende Walzer aus Wien. Johann Strauss schrieb die berühmten.",
+  "feel": "In drei, und schnell: so schnell, dass man einen großen Schlag pro Takt spürt."
+ },
+ "waltz": {
+  "what": "Der Walzer ist ein drehender Tanz in drei, der im 19. Jahrhundert die Ballsäle eroberte.",
+  "feel": "Um-pa-pa: der Bass auf eins, der Akkord auf zwei und drei."
+ }
+}

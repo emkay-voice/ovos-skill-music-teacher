@@ -48,6 +48,11 @@
    "key": "G"
   },
   {
+   "do": "song",
+   "tune": "amazing_grace",
+   "key": "G"
+  },
+  {
    "do": "jam",
    "style": "blues",
    "key": "E"
@@ -77,6 +82,11 @@
    "do": "jam",
    "style": "rock",
    "key": "Am"
+  },
+  {
+   "do": "jam",
+   "style": "reggae",
+   "key": "G"
   },
   {
    "do": "chord",
@@ -120,6 +130,21 @@
    "do": "jam",
    "style": "funk",
    "key": "Em"
+  },
+  {
+   "do": "song",
+   "tune": "happy_birthday",
+   "key": "G"
+  },
+  {
+   "do": "song",
+   "tune": "scarborough_fair",
+   "key": "E"
+  },
+  {
+   "do": "jam",
+   "style": "waltz",
+   "key": "G"
   }
  ]
 }

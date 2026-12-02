@@ -38,6 +38,10 @@
    "tune": "twinkle"
   },
   {
+   "do": "song",
+   "tune": "amazing_grace"
+  },
+  {
    "do": "jam",
    "style": "blues",
    "key": "C"
@@ -73,6 +77,11 @@
    "key": "C"
   },
   {
+   "do": "jam",
+   "style": "waltz",
+   "key": "F"
+  },
+  {
    "do": "scale",
    "key": "D"
   },
@@ -95,6 +104,10 @@
    "scale": "harmonic_minor"
   },
   {
+   "do": "song",
+   "tune": "greensleeves"
+  },
+  {
    "do": "jam",
    "style": "tango",
    "key": "Am"
@@ -102,6 +115,15 @@
   {
    "do": "jam",
    "style": "bossa",
+   "key": "C"
+  },
+  {
+   "do": "song",
+   "tune": "silent_night"
+  },
+  {
+   "do": "jam",
+   "style": "reggae",
    "key": "C"
   }
  ]

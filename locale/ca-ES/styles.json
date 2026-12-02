@@ -1,0 +1,74 @@
+{
+ "blues": {
+  "what": "El blues va néixer entre els afroamericans del sud dels Estats Units cap al 1900. És l'arrel del jazz, el rock i el soul.",
+  "feel": "Té shuffle: cada temps es parteix en llarg-curt, i els acords fan la volta en dotze compassos."
+ },
+ "bossa": {
+  "what": "La bossa nova ve de Rio de Janeiro, de finals dels anys cinquanta: la samba feta suau i tranquil·la, amb acords de jazz.",
+  "feel": "La guitarra toca un patró suau i sincopat, i el baix es gronxa entre la fonamental i la quinta."
+ },
+ "chacha": {
+  "what": "El txa-txa-txa ve de Cuba, dels anys cinquanta, un cosí més lent del mambo.",
+  "feel": "Compta dos, tres, quatre-i-u: el txa-txa-txa ràpid li va donar el nom."
+ },
+ "country": {
+  "what": "El country ve del camp del sud dels Estats Units: cançons populars, violins i guitarres.",
+  "feel": "Bum-txic: el baix a l'u i al tres, un rasgueig al dos i al quatre."
+ },
+ "disco": {
+  "what": "La música disco va omplir les pistes de ball dels anys setanta.",
+  "feel": "Quatre a terra: el bombo a cada temps, i un charles obert entremig."
+ },
+ "funk": {
+  "what": "El funk va sortir del soul als anys seixanta, i James Brown el va fer famós.",
+  "feel": "Tot és a l'u, amb semicorxeres ajustades i un baix que salta."
+ },
+ "march": {
+  "what": "Una marxa és música per caminar al pas, dels soldats a les bandes d'una desfilada.",
+  "feel": "Fort i regular, esquerra, dreta, amb el bombo a l'u i al tres."
+ },
+ "polka": {
+  "what": "La polca és un ball alegre de Bohèmia, dels anys 1830.",
+  "feel": "Es compta a dos: um-pa, um-pa, el baix al temps i l'acord just després."
+ },
+ "pop": {
+  "what": "El pop és música popular: cançons curtes amb una melodia enganxosa i una tornada per cantar.",
+  "feel": "Un backbeat constant: la caixa al dos i al quatre."
+ },
+ "quadrille": {
+  "what": "La quadrilla és un ball per a quatre parelles en quadrat, dels salons francesos del segle dinou. Els lancers en són un.",
+  "feel": "Viva i a dos temps, en frases de vuit compassos que segueixen les figures del ball."
+ },
+ "reggae": {
+  "what": "El reggae ve de Jamaica, de finals dels anys seixanta, i Bob Marley el va portar a tot el món.",
+  "feel": "La guitarra pica a contratemps, i la bateria toca al tercer temps: el one drop."
+ },
+ "rock": {
+  "what": "El rock and roll va néixer als anys cinquanta del blues i el country, amb guitarres elèctriques.",
+  "feel": "Un ritme que empeny: el bombo a l'u i al tres, una caixa forta al dos i al quatre."
+ },
+ "rumba": {
+  "what": "La rumba és el ball lent i romàntic dels balls llatins, del son cubà i el bolero.",
+  "feel": "Lent, ràpid-ràpid: el baix es recolza al quatre i a l'u."
+ },
+ "salsa": {
+  "what": "La salsa la van crear músics cubans i porto-riquenys a Nova York als anys seixanta i setanta.",
+  "feel": "Es basa en la clave, un patró de dos compassos amb tres cops i dos, i el baix arriba abans del temps."
+ },
+ "swing": {
+  "what": "El swing és el jazz de big band dels anys trenta i quaranta, fet per ballar.",
+  "feel": "Les corxeres fan llarg-curt, i el charles i el baix caminant marquen els quatre temps."
+ },
+ "tango": {
+  "what": "El tango ve de Buenos Aires i Montevideo, cap al 1900, amb el bandoneó com a veu.",
+  "feel": "Marcat i dramàtic: temps accentuats i aturades sobtades."
+ },
+ "viennese_waltz": {
+  "what": "El vals vienès és el vals ràpid i giratori de Viena. Johann Strauss va escriure els famosos.",
+  "feel": "A tres temps, i ràpid: tan ràpid que se sent un sol gran temps per compàs."
+ },
+ "waltz": {
+  "what": "El vals és un ball giratori a tres temps que va conquerir els salons del segle dinou.",
+  "feel": "Um-pa-pa: el baix a l'u, l'acord al dos i al tres."
+ }
+}

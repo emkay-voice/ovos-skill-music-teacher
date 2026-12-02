@@ -1,0 +1,74 @@
+{
+ "blues": {
+  "what": "Bluesa Estatu Batuetako hegoaldeko afroamerikarren artean sortu zen, 1900 inguruan. Jazzaren, rockaren eta soularen sustraia da.",
+  "feel": "Shuffle du: kolpe bakoitza luze-labur zatitzen da, eta akordeek hamabi konpasetan ematen dute itzulia."
+ },
+ "bossa": {
+  "what": "Bossa nova Rio de Janeirotik dator, berrogeita hamarreko hamarkadaren amaieratik: samba leun eta lasai bihurtua, jazz akordeekin.",
+  "feel": "Gitarrak eredu leun eta sinkopatua jotzen du, eta baxua oinarrizko notaren eta bosgarrenaren artean kulunkatzen da."
+ },
+ "chacha": {
+  "what": "Txa-txa-txa Kubatik dator, berrogeita hamarreko hamarkadatik, manboaren lehengusu motelagoa.",
+  "feel": "Zenbatu bi, hiru, lau-eta-bat: txa-txa-txa azkarrak eman zion izena."
+ },
+ "country": {
+  "what": "Countrya Estatu Batuetako hegoaldeko landa-eremutik dator: herri-abestiak, biolinak eta gitarrak.",
+  "feel": "Bum-txik: baxua batean eta hiruan, gitarra bian eta lauan."
+ },
+ "disco": {
+  "what": "Disko musikak hirurogeita hamarreko hamarkadako dantza-pistak bete zituen.",
+  "feel": "Lau lurrean: bonboa kolpe guztietan, eta charles irekia tartean."
+ },
+ "funk": {
+  "what": "Funka soulatik sortu zen hirurogeiko hamarkadan, eta James Brownek ospetsu egin zuen.",
+  "feel": "Dena batean dago, hamaseiren estuekin eta jauzika dabilen baxu batekin."
+ },
+ "march": {
+  "what": "Martxa bat pausoan ibiltzeko musika da, soldaduetatik desfileetako bandetara.",
+  "feel": "Indartsu eta berdin, ezker, eskuin, bonboa batean eta hiruan."
+ },
+ "polka": {
+  "what": "Polka Bohemiako dantza alaia da, 1830eko hamarkadakoa.",
+  "feel": "Bitan zenbatzen da: um-pa, um-pa, baxua kolpean eta akordea berehala ondoren."
+ },
+ "pop": {
+  "what": "Popa herri-musika da: abesti laburrak, doinu itsaskorrarekin eta batera kantatzeko leloarekin.",
+  "feel": "Backbeat finko bat: kaxa bian eta lauan."
+ },
+ "quadrille": {
+  "what": "Kuadrila lau bikoteentzako dantza da, karratuan, hemeretzigarren mendeko Frantziako dantza-aretoetakoa. Lancersa horietako bat da.",
+  "feel": "Bizia eta bitan, dantzaren irudiei egokitzen zaizkien zortzi konpaseko esaldietan."
+ },
+ "reggae": {
+  "what": "Reggaea Jamaikatik dator, hirurogeiko hamarkadaren amaieratik, eta Bob Marleyk mundu osora eraman zuen.",
+  "feel": "Gitarrak kontratenporan jotzen du, eta bateriak hirugarren kolpean: one drop."
+ },
+ "rock": {
+  "what": "Rock and rolla berrogeita hamarreko hamarkadan jaio zen, bluesetik eta countrytik, gitarra elektrikoekin.",
+  "feel": "Bultzatzen duen erritmoa: bonboa batean eta hiruan, kaxa indartsua bian eta lauan."
+ },
+ "rumba": {
+  "what": "Rumba dantza latinoetako motel eta erromantikoa da, kubatar sonetik eta bolerotik.",
+  "feel": "Motel, azkar-azkar: baxua lauan eta batean bermatzen da."
+ },
+ "salsa": {
+  "what": "Salsa musikari kubatar eta puertorricoarrek sortu zuten New Yorken, hirurogeiko eta hirurogeita hamarreko hamarkadetan.",
+  "feel": "Clavearen gainean eraikita dago, bi konpaseko eredua, hiru kolpe eta bi, eta baxua kolpearen aurretik iristen da."
+ },
+ "swing": {
+  "what": "Swinga hogeita hamarreko eta berrogeiko hamarkadetako big band jazza da, dantzatzeko egina.",
+  "feel": "Zortzirenak luze-labur doaz, eta charlesak eta baxu ibiltariak lau kolpeak mantentzen dituzte."
+ },
+ "tango": {
+  "what": "Tangoa Buenos Airesetik eta Montevideotik dator, 1900 inguruan, bandoneoia ahotsa duela.",
+  "feel": "Zorrotza eta dramatikoa: kolpe markatuak eta bat-bateko geldialdiak."
+ },
+ "viennese_waltz": {
+  "what": "Vienako baltsa Vienako baltsa azkar eta biraka dabilena da. Johann Straussek idatzi zituen ospetsuak.",
+  "feel": "Hirutan, eta azkar: hain azkar, konpas bakoitzean kolpe handi bakarra sentitzen dela."
+ },
+ "waltz": {
+  "what": "Baltsa hirutan biraka egiten den dantza da, hemeretzigarren mendeko dantza-aretoak konkistatu zituena.",
+  "feel": "Um-pa-pa: baxua batean, akordea bian eta hiruan."
+ }
+}

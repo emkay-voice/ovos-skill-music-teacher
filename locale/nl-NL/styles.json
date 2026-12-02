@@ -1,0 +1,74 @@
+{
+ "blues": {
+  "what": "De blues ontstond rond 1900 onder Afro-Amerikanen in het zuiden van de VS. Het is de wortel van jazz, rock en soul.",
+  "feel": "Hij shufflet: elke tel wordt lang-kort verdeeld, en de akkoorden gaan rond in twaalf maten."
+ },
+ "bossa": {
+  "what": "Bossa nova komt eind jaren vijftig uit Rio de Janeiro: samba, zacht en cool gemaakt, met jazzakkoorden.",
+  "feel": "De gitaar speelt een zacht, gesyncopeerd patroon, en de bas wiegt tussen grondtoon en kwint."
+ },
+ "chacha": {
+  "what": "De cha-cha komt uit Cuba, uit de jaren vijftig, een langzamere neef van de mambo.",
+  "feel": "Tel twee, drie, vier-en-een: het snelle cha-cha-cha gaf hem zijn naam."
+ },
+ "country": {
+  "what": "Country komt van het platteland in het zuiden van de VS: volksliedjes, fiddles en gitaren.",
+  "feel": "Boem-tsjik: de bas op een en drie, een aanslag op twee en vier."
+ },
+ "disco": {
+  "what": "Disco vulde de dansvloeren van de jaren zeventig.",
+  "feel": "Four on the floor: de basdrum op elke tel, met een open hi-hat ertussen."
+ },
+ "funk": {
+  "what": "Funk groeide in de jaren zestig uit soul, en James Brown maakte hem beroemd.",
+  "feel": "Alles draait om de één, met strakke zestienden en een bas die springt."
+ },
+ "march": {
+  "what": "Een mars is muziek om in de pas op te lopen, van soldaten tot fanfares in een optocht.",
+  "feel": "Krachtig en gelijkmatig, links, rechts, met de grote trom op een en drie."
+ },
+ "polka": {
+  "what": "De polka is een vrolijke dans uit Bohemen, uit de jaren 1830.",
+  "feel": "Hij wordt in twee geteld: oem-pa, oem-pa, de bas op de tel en het akkoord er vlak na."
+ },
+ "pop": {
+  "what": "Pop is populaire muziek: korte liedjes met een pakkende melodie en een refrein om mee te zingen.",
+  "feel": "Een vaste backbeat: de snare op twee en vier."
+ },
+ "quadrille": {
+  "what": "De quadrille is een dans voor vier paren in een vierkant, uit de Franse balzalen van de negentiende eeuw. De lanciers is er een van.",
+  "feel": "Helder en in twee, in zinnen van acht maten die bij de figuren van de dans passen."
+ },
+ "reggae": {
+  "what": "Reggae komt eind jaren zestig uit Jamaica, en Bob Marley bracht het naar de hele wereld.",
+  "feel": "De gitaar hakt op de offbeat, en de drums slaan op tel drie: de one drop."
+ },
+ "rock": {
+  "what": "Rock-'n-roll werd in de jaren vijftig geboren uit blues en country, met elektrische gitaren.",
+  "feel": "Een stuwende beat: de basdrum op een en drie, een harde snare op twee en vier."
+ },
+ "rumba": {
+  "what": "De rumba is de langzame, romantische onder de Latijns-Amerikaanse dansen, uit de Cubaanse son en bolero.",
+  "feel": "Langzaam, snel-snel: de bas leunt op vier en een."
+ },
+ "salsa": {
+  "what": "Salsa werd in de jaren zestig en zeventig in New York gemaakt door Cubaanse en Puerto Ricaanse muzikanten.",
+  "feel": "Hij is gebouwd op de clave, een patroon van twee maten met drie slagen en twee, en de bas komt voor de tel."
+ },
+ "swing": {
+  "what": "Swing is de bigbandjazz van de jaren dertig en veertig, gemaakt om op te dansen.",
+  "feel": "De achtsten swingen lang-kort, en de hi-hat en de walking bass houden alle vier de tellen."
+ },
+ "tango": {
+  "what": "De tango komt rond 1900 uit Buenos Aires en Montevideo, met de bandoneon als stem.",
+  "feel": "Scherp en dramatisch: gemarkeerde tellen en plotselinge stops."
+ },
+ "viennese_waltz": {
+  "what": "De Weense wals is de snelle, draaiende wals uit Wenen. Johann Strauss schreef de beroemde.",
+  "feel": "In drie, en snel: zo snel dat je één grote tel per maat voelt."
+ },
+ "waltz": {
+  "what": "De wals is een draaiende dans in drie die in de negentiende eeuw de balzalen veroverde.",
+  "feel": "Oem-pa-pa: de bas op een, het akkoord op twee en drie."
+ }
+}

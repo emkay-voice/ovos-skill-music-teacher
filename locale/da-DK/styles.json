@@ -1,0 +1,74 @@
+{
+ "blues": {
+  "what": "Blues opstod blandt afroamerikanere i sydstaterne omkring år 1900. Den er roden til jazz, rock og soul.",
+  "feel": "Den shuffler: hvert slag deles i lang-kort, og akkorderne går rundt i tolv takter."
+ },
+ "bossa": {
+  "what": "Bossa nova kommer fra Rio de Janeiro sidst i 1950'erne: samba gjort blød og cool, med jazzakkorder.",
+  "feel": "Guitaren spiller et blidt, synkoperet mønster, og bassen gynger mellem grundtonen og kvinten."
+ },
+ "chacha": {
+  "what": "Cha-cha kommer fra Cuba i 1950'erne, en langsommere fætter til mamboen.",
+  "feel": "Tæl to, tre, fire-og-en: det hurtige cha-cha-cha har givet den navnet."
+ },
+ "country": {
+  "what": "Country kommer fra landet i det sydlige USA: folkesange, violin og guitar.",
+  "feel": "Bum-tjak: bassen på et og tre, et anslag på to og fire."
+ },
+ "disco": {
+  "what": "Disco fyldte dansegulvene i 1970'erne.",
+  "feel": "Fire på gulvet: stortrommen på hvert slag og en åben hi-hat imellem."
+ },
+ "funk": {
+  "what": "Funk voksede ud af soul i 1960'erne, og James Brown gjorde den berømt.",
+  "feel": "Alt handler om ét-slaget, med stramme sekstendedele og en bas der hopper."
+ },
+ "march": {
+  "what": "En march er musik at gå i takt til, fra soldater til orkestre i et optog.",
+  "feel": "Fast og jævnt, venstre, højre, med stortrommen på et og tre."
+ },
+ "polka": {
+  "what": "Polka er en livlig dans fra Bøhmen, fra 1830'erne.",
+  "feel": "Den tælles i to: um-pa, um-pa, bassen på slaget og akkorden lige efter."
+ },
+ "pop": {
+  "what": "Pop er populærmusik: korte sange med en fængende melodi og et omkvæd at synge med på.",
+  "feel": "Et fast backbeat: lilletrommen på to og fire."
+ },
+ "quadrille": {
+  "what": "Kvadrille er en dans for fire par i en firkant, fra 1800-tallets franske balsale. Lanciers er en af dem.",
+  "feel": "Lys og i to, i fraser på otte takter der passer til dansens figurer."
+ },
+ "reggae": {
+  "what": "Reggae kommer fra Jamaica sidst i 1960'erne, og Bob Marley bragte den ud i hele verden.",
+  "feel": "Guitaren hugger på bagslaget, og trommerne slår på tre: one drop."
+ },
+ "rock": {
+  "what": "Rock and roll blev født i 1950'erne af blues og country, med elguitarer.",
+  "feel": "Et drivende beat: stortrommen på et og tre, en kraftig lilletromme på to og fire."
+ },
+ "rumba": {
+  "what": "Rumba er den langsomme, romantiske af de latinamerikanske danse, fra cubansk son og bolero.",
+  "feel": "Langsom, hurtig-hurtig: bassen læner sig på fire og et."
+ },
+ "salsa": {
+  "what": "Salsa blev skabt af cubanske og puertoricanske musikere i New York i 1960'erne og 70'erne.",
+  "feel": "Den bygger på claven, et mønster over to takter med tre slag og to, og bassen kommer før slaget."
+ },
+ "swing": {
+  "what": "Swing er bigband-jazzen fra 1930'erne og 40'erne, lavet til at danse til.",
+  "feel": "Ottendedelene swinger lang-kort, og hi-hatten og den gående bas holder alle fire slag."
+ },
+ "tango": {
+  "what": "Tango kommer fra Buenos Aires og Montevideo omkring år 1900, med bandoneonen som stemme.",
+  "feel": "Skarp og dramatisk: markerede slag og pludselige stop."
+ },
+ "viennese_waltz": {
+  "what": "Wienervals er den hurtige, drejende vals fra Wien. Johann Strauss skrev de berømte.",
+  "feel": "I tre, og hurtigt: så hurtigt at man mærker ét stort slag i hver takt."
+ },
+ "waltz": {
+  "what": "Vals er en drejende dans i tre, der erobrede balsalene i 1800-tallet.",
+  "feel": "Um-pa-pa: bassen på et, akkorden på to og tre."
+ }
+}

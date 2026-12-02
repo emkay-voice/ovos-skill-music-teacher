@@ -246,3 +246,43 @@ def tuner(string_name: str, cents: float | None, hint: str = "") -> list[str]:
 
 def text_lines(lines: list[str], y: float = 300, size: int = 44) -> list[str]:
     return [_t(W / 2, y + i * (size * 1.5), line, size, FG) for i, line in enumerate(lines)]
+
+
+# ------------------------------------------------------------------ a style's rhythm
+def rhythm(beats: int, steps: int, rows: dict, labels: dict, now: int | None = None,
+           top: float = 330) -> list[str]:
+    """One bar of a style, as a grid: a row for each drum (and the chords),
+    a column for each step; a dot where it plays, bigger the louder. The
+    beats are numbered on top; `now` (a beat) is lit while the band plays."""
+    left, right = 250, W - 50
+    n = beats * steps
+    step_w = (right - left) / n
+    row_h = min(110, 560 / max(1, len(rows)))
+    out = []
+    if now is not None:
+        x = left + now * steps * step_w
+        out.append(f'<rect x="{x:.1f}" y="{top - 70}" width="{step_w * steps:.1f}" '
+                   f'height="{row_h * len(rows) + 80}" rx="18" fill="{OFF}"/>')
+    for b in range(beats):
+        x = left + (b * steps + 0.5) * step_w
+        out.append(_t(x, top - 20, str(b + 1), 52, LIT if b == now else FG, "bold"))
+        for s in range(1, steps):
+            out.append(_t(left + (b * steps + s + 0.5) * step_w, top - 24, "+" if steps == 2 and s == 1 else "·", 34, DIM))
+    for i, (row, hits) in enumerate(rows.items()):
+        y = top + 40 + i * row_h
+        out.append(_t(left - 24, y + 14, labels.get(row, row), 36, DIM, anchor="end"))
+        out.append(f'<line x1="{left}" y1="{y}" x2="{right}" y2="{y}" stroke="{OFF}" stroke-width="3"/>')
+        for s in range(n):
+            cx = left + (s + 0.5) * step_w
+            loud = hits.get(s)
+            if loud is None:
+                out.append(f'<circle cx="{cx:.1f}" cy="{y}" r="6" fill="{OFF}"/>')
+                continue
+            lit = now is not None and s // steps == now
+            col = ROOT if row == "chords" else (LIT if lit or now is None else FG)
+            out.append(f'<circle cx="{cx:.1f}" cy="{y}" r="{14 + 22 * loud:.1f}" fill="{col}"/>')
+    for b in range(beats + 1):                       # the beats' lines
+        x = left + b * steps * step_w
+        out.append(f'<line x1="{x:.1f}" y1="{top + 5}" x2="{x:.1f}" y2="{top + 10 + row_h * len(rows)}" '
+                   f'stroke="{DIM}" stroke-width="{4 if b in (0, beats) else 2}"/>')
+    return out

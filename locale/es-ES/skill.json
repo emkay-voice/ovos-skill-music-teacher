@@ -15,6 +15,8 @@
     "afina mi bajo",
     "clase de música",
     "siguiente lección",
+    "qué tipo de música es el reggae",
+    "en qué tonalidad está esta canción",
     "qué me puedes enseñar"
   ],
   "tags": [
@@ -23,7 +25,8 @@
     "education",
     "piano",
     "guitar",
-    "bass"
+    "bass",
+    "rhythm"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

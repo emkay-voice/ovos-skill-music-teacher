@@ -1,0 +1,74 @@
+{
+ "blues": {
+  "what": "Le blues est né chez les Afro-Américains du sud des États-Unis vers 1900. C'est la racine du jazz, du rock et de la soul.",
+  "feel": "Il est shuffle : chaque temps se partage en long-court, et les accords tournent sur douze mesures."
+ },
+ "bossa": {
+  "what": "La bossa nova vient de Rio de Janeiro, à la fin des années cinquante : la samba rendue douce et cool, avec des accords de jazz.",
+  "feel": "La guitare joue un motif doux et syncopé, et la basse se balance entre la fondamentale et la quinte."
+ },
+ "chacha": {
+  "what": "Le cha-cha-cha vient de Cuba, dans les années cinquante, un cousin plus lent du mambo.",
+  "feel": "Comptez deux, trois, quatre-et-un : le cha-cha-cha rapide lui a donné son nom."
+ },
+ "country": {
+  "what": "La country vient de la campagne du sud des États-Unis : chansons populaires, violons et guitares.",
+  "feel": "Boum-tchik : la basse sur un et trois, un accord gratté sur deux et quatre."
+ },
+ "disco": {
+  "what": "Le disco a rempli les pistes de danse des années soixante-dix.",
+  "feel": "Four on the floor : la grosse caisse sur chaque temps, et une charleston ouverte entre les deux."
+ },
+ "funk": {
+  "what": "Le funk est sorti de la soul dans les années soixante, et James Brown l'a rendu célèbre.",
+  "feel": "Tout est sur le un, avec des doubles croches serrées et une basse qui saute."
+ },
+ "march": {
+  "what": "Une marche est une musique pour marcher au pas, des soldats aux fanfares d'un défilé.",
+  "feel": "Fort et régulier, gauche, droite, avec la grosse caisse sur un et trois."
+ },
+ "polka": {
+  "what": "La polka est une danse joyeuse de Bohême, des années 1830.",
+  "feel": "Elle se compte à deux : oum-pa, oum-pa, la basse sur le temps et l'accord juste après."
+ },
+ "pop": {
+  "what": "La pop est la musique populaire : des chansons courtes avec une mélodie entraînante et un refrain à chanter.",
+  "feel": "Un backbeat régulier : la caisse claire sur deux et quatre."
+ },
+ "quadrille": {
+  "what": "Le quadrille est une danse pour quatre couples en carré, des salons français du dix-neuvième siècle. Les lanciers en sont un.",
+  "feel": "Clair et à deux temps, en phrases de huit mesures qui suivent les figures de la danse."
+ },
+ "reggae": {
+  "what": "Le reggae vient de la Jamaïque, à la fin des années soixante, et Bob Marley l'a porté dans le monde entier.",
+  "feel": "La guitare frappe à contretemps, et la batterie tape sur le troisième temps : le one drop."
+ },
+ "rock": {
+  "what": "Le rock 'n' roll est né dans les années cinquante, du blues et de la country, avec des guitares électriques.",
+  "feel": "Un rythme qui pousse : la grosse caisse sur un et trois, une caisse claire forte sur deux et quatre."
+ },
+ "rumba": {
+  "what": "La rumba est la lente et romantique des danses latines, issue du son cubain et du boléro.",
+  "feel": "Lent, vite-vite : la basse s'appuie sur quatre et un."
+ },
+ "salsa": {
+  "what": "La salsa a été créée à New York par des musiciens cubains et portoricains dans les années soixante et soixante-dix.",
+  "feel": "Elle repose sur la clave, un motif sur deux mesures de trois coups et deux, et la basse arrive avant le temps."
+ },
+ "swing": {
+  "what": "Le swing est le jazz des big bands des années trente et quarante, fait pour danser.",
+  "feel": "Les croches swinguent long-court, et la charleston et la walking bass tiennent les quatre temps."
+ },
+ "tango": {
+  "what": "Le tango vient de Buenos Aires et de Montevideo, vers 1900, avec le bandonéon pour voix.",
+  "feel": "Vif et dramatique : des temps marqués et des arrêts soudains."
+ },
+ "viennese_waltz": {
+  "what": "La valse viennoise est la valse rapide et tournoyante de Vienne. Johann Strauss a écrit les plus célèbres.",
+  "feel": "À trois temps, et vite : si vite qu'on sent un seul grand temps par mesure."
+ },
+ "waltz": {
+  "what": "La valse est une danse tournante à trois temps qui a conquis les salles de bal du dix-neuvième siècle.",
+  "feel": "Oum-pa-pa : la basse sur un, l'accord sur deux et trois."
+ }
+}

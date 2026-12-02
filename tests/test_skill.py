@@ -178,11 +178,13 @@ def test_a_song_a_piece_at_a_time_then_with_the_band(skill):
     assert skill.converse(Message("", {"utterances": ["yes"]}))
     time.sleep(0.5)
     assert "song_together" in said(skill) and skill.band is not None
+    skill.band.base_tempo = 200                 # the rounds go faster from here
     skill.band.jam.change(tempo=220)
     t0 = time.time()
-    while skill.band and time.time() - t0 < 40:
+    while skill.band and time.time() - t0 < 60:
         time.sleep(0.1)
     assert "song_end" in said(skill)
+    assert said(skill).count("along_faster") == 2      # three times round, a little faster each time
 
 
 def test_guitar_songs_are_chords_in_a_good_key(skill):
@@ -318,4 +320,124 @@ def test_the_page_only_sends_what_the_skill_handles():
             for v in o:
                 walk(v)
     walk(page)
-    assert sent == {"ovos.music_teacher.courses", "ovos.music_teacher.course.reset"}
+    assert sent == {"ovos.music_teacher.courses", "ovos.music_teacher.course.reset", "ovos.music_teacher.styles",
+                    "ovos.music_teacher.style.play", "ovos.music_teacher.stop"}
+    # every text the page uses is there in every language
+    used = set()
+
+    def texts(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if isinstance(v, str) and v.startswith("mt."):
+                    used.add(v)
+                texts(v)
+        elif isinstance(o, list):
+            for v in o:
+                texts(v) if not isinstance(v, str) else (used.add(v) if v.startswith("mt.") else None)
+    texts(page)
+    for d in (Path(sk.__file__).parent / "locale").iterdir():
+        have = json.loads((d / "controlpanel.json").read_text(encoding="utf-8"))
+        assert used <= set(have) | {u for u in used if u.startswith(("mt.inst.", "mt.next."))}, (d.name, used - set(have))
+
+
+def test_the_page_lists_the_styles_and_plays_one(skill):
+    skill.handle_styles_list(Message("ovos.music_teacher.styles"))
+    items = answered(skill)["items"]
+    waltz = next(i for i in items if i["id"] == "waltz")
+    assert waltz["meter"] == 3 and waltz["text"] and "Moon River" in waltz["examples"]
+    skill.handle_style_play(Message("ovos.music_teacher.style.play", {"id": "polka"}))
+    assert answered(skill) == {"ok": True}
+    done(skill)
+    assert skill.band and skill.band.mode == "demo" and said(skill) == []       # only the band, no talk
+    skill.handle_stop_message(Message("ovos.music_teacher.stop"))
+    assert skill.band is None
+
+
+def test_settings(skill, monkeypatch):
+    monkeypatch.setattr(sk.MusicTeacherSkill, "settings",
+                        {"instrument": "bass", "along_rounds": "2", "along_faster": False}, raising=False)
+    assert skill.known_instrument() == "bass" and skill.setting("along_rounds") == 2
+    assert skill.setting("jam_turns") == 6 and skill.setting("along_faster") is False
+
+
+def test_songs_in_three_are_waltzes(skill):
+    from ovos_skill_music_teacher.songs import Song
+    song = Song("amazing_grace", I.PIANO, skill.words())
+    assert song.meter == 3 and song.style == "waltz"
+    pieces = song.pieces()
+    assert pieces and all(b < 3 * 2 for p in pieces for b, _, _ in p.notes)
+    bass = Song("silent_night", I.BASS, skill.words()).pieces()
+    assert all(n[0] in (0, 3) and n[2] < 3 for p in bass for n in p.notes)
+
+
+def test_tell_me_about_a_style(skill):
+    skill.speak = MagicMock()
+    skill.ask_yesno = MagicMock(return_value="no")
+    skill.handle_style(MagicMock(data={"style": "reggae", "utterance": "tell me about reggae music"}))
+    done(skill)
+    assert said(skill)[:4] == ["style_count", "style_examples", "style_scale", "style_listen"]
+    assert data_of(skill, "style_count")[0]["count"] == "four"
+    assert "Bob Marley" in skill.speak.call_args_list[0][0][0]
+    band = skill.band
+    assert band and band.mode == "demo"
+    band.jam.change(tempo=220)
+    t0 = time.time()
+    while skill.band and time.time() - t0 < 30:
+        time.sleep(0.1)
+    time.sleep(0.3)
+    skill.ask_yesno.assert_called_once()
+    assert skill.ask_yesno.call_args[0][0] == "style_jam_ask"
+
+
+def test_a_style_and_then_a_jam_in_it(skill):
+    skill.speak = MagicMock()
+    skill.ask_yesno = MagicMock(return_value="yes")
+    p = skill.progress()
+    p["instrument"] = "guitar"
+    skill.save_progress(p)
+    skill.bus.band = None                   # no band: told about, then the jam is offered (and can't start)
+    teach(skill, "teach me the waltz")
+    assert "style_count" in said(skill) and data_of(skill, "style_count")[0]["count"] == "three"
+    assert said(skill)[-1] == "no_midi"
+
+
+def test_what_is_a_style_not_known(skill):
+    skill.handle_style(MagicMock(data={"style": "gregorian chant", "utterance": "what is gregorian chant music"}))
+    assert said(skill) == ["style_unknown"]
+
+
+def test_listen_to_music_and_jam_along(skill):
+    import numpy as np
+    sr = 16000
+    t = np.arange(int(sr * 12)) / sr
+    x = np.zeros_like(t)
+    beat = 60 / 92
+    click = np.exp(-np.arange(800) / 130.0) * np.random.default_rng(1).standard_normal(800)
+    for k in range(int(12 / beat)):
+        i = int(k * beat * sr)
+        x[i:i + 800] += (1.0 if k % 3 == 0 else 0.35) * click[:len(x[i:i + 800])]
+        j = int((k + 0.5) * beat * sr)
+        x[j:j + 800] += 0.3 * click[:len(x[j:j + 800])]
+    for f in (146.83, 293.66, 293.66 * 2 ** (4 / 12), 440.0):
+        x += 0.08 * np.sin(2 * np.pi * f * t)
+    skill.goes.append(Heard(audio=(x, sr)))
+    skill.speak = MagicMock()
+    skill.ask_yesno = MagicMock(return_value="yes")
+    p = skill.progress()
+    p["instrument"] = "piano"
+    skill.save_progress(p)
+    skill.handle_listen(MagicMock(data={"utterance": "what key is this song in"}))
+    done(skill, 20)
+    assert said(skill)[:2] == ["listen_music", "heard_music"]
+    d = data_of(skill, "heard_music")[0]
+    assert d["style"] == "waltz" and d["count"] == "three" and "D" in d["key"]
+    assert said(skill)[-1] == "jam_intro"
+    assert skill.band and skill.band.mode == "improvise" and skill.band.jam.state.style.name == "waltz"
+    assert skill.band.jam.state.key.tonic == 2
+
+
+def test_heard_nothing(skill):
+    skill.goes.append(Heard())
+    skill.handle_listen(MagicMock(data={"utterance": "what key is this song in"}))
+    done(skill)
+    assert said(skill) == ["listen_music", "heard_nothing"]

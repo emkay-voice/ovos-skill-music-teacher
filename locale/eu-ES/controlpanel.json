@@ -23,5 +23,19 @@
  "mt.next.done": "Ikastaro osoa eginda",
  "mt.reset": "Hasi berriro ikastaroa",
  "mt.reset.sure": "Ikastaro hau lehen ikasgaitik hasi berriro?",
- "mt.reset.done": "Ikastaroa lehen ikasgaitik hasiko da berriro."
+ "mt.reset.done": "Ikastaroa lehen ikasgaitik hasiko da berriro.",
+ "mt.how.4": "«zer da reggaea?», estilo bat ezagutzeko: zer den, nola zenbatzen den, eta banda jotzen",
+ "mt.how.5": "«entzun abesti hau», eta estiloa, tonua eta tempoa esango dizkizu, eta berarekin inprobisa dezakezu",
+ "mt.styles": "Musika estiloak",
+ "mt.style.meta": "{meter}/4 · {tempo} minutuko · {examples}",
+ "mt.style.hear": "Entzun",
+ "mt.style.playing": "Banda jotzen ari da.",
+ "mt.settings": "Ezarpenak",
+ "mt.set.instrument": "Zure instrumentua",
+ "mt.set.instrument.ask": "Galdetu niri",
+ "mt.set.tempo": "Adibideen tempoa (kolpeak minutuko)",
+ "mt.set.rounds": "Itzuliak abesti bat bandarekin jotzean",
+ "mt.set.faster": "Itzuli bakoitzean apur bat azkarrago",
+ "mt.set.turns": "Zure txandak inprobisatzean",
+ "mt.set.examples": "Abesti ezagunak aipatu estilo bati buruz hitz egitean"
 }

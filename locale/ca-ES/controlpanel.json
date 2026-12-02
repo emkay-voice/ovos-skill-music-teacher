@@ -23,5 +23,19 @@
  "mt.next.done": "Has acabat tot el curs",
  "mt.reset": "Torna a començar el curs",
  "mt.reset.sure": "Vols tornar a començar aquest curs des de la primera lliçó?",
- "mt.reset.done": "El curs torna a començar des de la primera lliçó."
+ "mt.reset.done": "El curs torna a començar des de la primera lliçó.",
+ "mt.how.4": "«què és el reggae?», per conèixer un estil: què és, com es compta, i la banda tocant-lo",
+ "mt.how.5": "«escolta aquesta cançó», i et diu l'estil, la tonalitat i el tempo, i pots improvisar-hi",
+ "mt.styles": "Estils de música",
+ "mt.style.meta": "{meter}/4 · {tempo} per minut · {examples}",
+ "mt.style.hear": "Escolta'l",
+ "mt.style.playing": "La banda l'està tocant.",
+ "mt.settings": "Configuració",
+ "mt.set.instrument": "El teu instrument",
+ "mt.set.instrument.ask": "Pregunta-m'ho",
+ "mt.set.tempo": "Tempo dels exemples (temps per minut)",
+ "mt.set.rounds": "Voltes quan toques una cançó amb la banda",
+ "mt.set.faster": "Una mica més ràpid a cada volta",
+ "mt.set.turns": "Els teus torns improvisant",
+ "mt.set.examples": "Esmentar cançons conegudes en parlar d'un estil"
 }

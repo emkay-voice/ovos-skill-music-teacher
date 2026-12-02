@@ -1,0 +1,74 @@
+{
+ "blues": {
+  "what": "The blues grew up among African Americans in the American South around 1900. It is the root of jazz, rock and soul.",
+  "feel": "It shuffles: every beat is split long-short, and the chords go round in twelve bars."
+ },
+ "bossa": {
+  "what": "Bossa nova comes from Rio de Janeiro at the end of the 1950s: samba made soft and cool, with jazz chords.",
+  "feel": "The guitar plays a gentle, syncopated pattern, and the bass rocks between the root and the fifth."
+ },
+ "chacha": {
+  "what": "The cha-cha comes from Cuba in the 1950s, a slower cousin of the mambo.",
+  "feel": "Count two, three, four-and-one: the quick cha-cha-cha gave it its name."
+ },
+ "country": {
+  "what": "Country comes from the countryside of the southern United States: folk songs, fiddles and guitars.",
+  "feel": "Boom-chick: the bass on one and three, a strum on two and four."
+ },
+ "disco": {
+  "what": "Disco filled the dance floors of the 1970s.",
+  "feel": "Four on the floor: the bass drum on every beat, and an open hi-hat in between."
+ },
+ "funk": {
+  "what": "Funk grew out of soul in the 1960s, and James Brown made it famous.",
+  "feel": "Everything is on the one, with tight sixteenth notes and a bass that jumps."
+ },
+ "march": {
+  "what": "A march is music to walk in step to, from soldiers to brass bands in a parade.",
+  "feel": "Strong and even, left, right, with the bass drum on one and three."
+ },
+ "polka": {
+  "what": "The polka is a lively dance from Bohemia, from the 1830s.",
+  "feel": "It is counted in two: oom-pa, oom-pa, the bass on the beat and the chord right after."
+ },
+ "pop": {
+  "what": "Pop is popular music: short songs with a catchy tune and a chorus to sing along with.",
+  "feel": "A steady backbeat: the snare drum on two and four."
+ },
+ "quadrille": {
+  "what": "The quadrille is a dance for four couples in a square, from the French ballrooms of the 1800s. The lanciers is one.",
+  "feel": "Bright and in two, in phrases of eight bars that fit the figures of the dance."
+ },
+ "reggae": {
+  "what": "Reggae comes from Jamaica at the end of the 1960s, and Bob Marley took it to the whole world.",
+  "feel": "The guitar chops on the off-beat, and the drums hit beat three: the one drop."
+ },
+ "rock": {
+  "what": "Rock and roll was born in the 1950s, out of blues and country, with electric guitars.",
+  "feel": "A driving beat: the bass drum on one and three, a loud snare on two and four."
+ },
+ "rumba": {
+  "what": "The rumba is the slow, romantic one of the Latin dances, from Cuban son and bolero.",
+  "feel": "Slow, quick-quick: the bass leans on four and one."
+ },
+ "salsa": {
+  "what": "Salsa was made by Cuban and Puerto Rican musicians in New York in the 1960s and 70s.",
+  "feel": "It is built on the clave, a two-bar pattern of three hits and two, and the bass comes before the beat."
+ },
+ "swing": {
+  "what": "Swing is the big band jazz of the 1930s and 40s, made for dancing.",
+  "feel": "The eighth notes swing long-short, and the hi-hat and the walking bass keep all four beats."
+ },
+ "tango": {
+  "what": "The tango comes from Buenos Aires and Montevideo around 1900, with the bandoneon as its voice.",
+  "feel": "Sharp and dramatic: marked beats and sudden stops."
+ },
+ "viennese_waltz": {
+  "what": "The Viennese waltz is the fast, turning waltz of Vienna. Johann Strauss wrote the famous ones.",
+  "feel": "In three, and fast: so fast you feel one big beat a bar."
+ },
+ "waltz": {
+  "what": "The waltz is a turning dance in three that took the ballrooms of the 1800s.",
+  "feel": "Oom-pa-pa: the bass on one, the chord on two and three."
+ }
+}

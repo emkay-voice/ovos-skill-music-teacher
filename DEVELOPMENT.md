@@ -82,3 +82,17 @@ patterns for scale and chord names (`"{note}-dur"`, `"{note} mayor"`), and
 how a place on the neck is said. Quality words are `q_*.voc`, scale kinds
 `s_*.voc`; `filler.voc` holds everyday words that are also note names ("a",
 "la", "mi") so they aren't taken for one.
+
+## Music styles
+
+`styleinfo.py` holds what the teacher knows about each of ovos-skill-jamband's
+styles: famous songs in it (by title) and the rhythm of one bar, read straight
+from the style's drum pattern and chord hits - so the picture shows exactly what
+the band plays. What a style is and how its rhythm feels is said per language in
+`locale/<lang>/styles.json` (`what`, `feel`); `tests/test_styles.py` checks that
+every style the band plays is there in every language. A new style in the band
+needs a line in `EXAMPLES` and its two sentences in each `styles.json`.
+
+"Listen to this song" records through the listener (as a lesson does) and hands
+the sound to `ovos_skill_jamband.analyse` - tempo, three or four, key and a
+guess at the style.

@@ -15,6 +15,8 @@
     "afinatu nire baxua",
     "musika eskola",
     "hurrengo ikasgaia",
+    "zer musika mota da reggaea",
+    "zein tonutan dago abesti hau",
     "zer irakats diezadakezu"
   ],
   "tags": [
@@ -23,7 +25,8 @@
     "education",
     "piano",
     "guitar",
-    "bass"
+    "bass",
+    "rhythm"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

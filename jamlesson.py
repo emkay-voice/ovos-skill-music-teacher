@@ -19,6 +19,7 @@ Your own instrument never plays in the band.
 from __future__ import annotations
 
 import threading
+import time
 
 from ovos_skill_jamband.jam import Jam, State
 from ovos_skill_jamband.music import Chord as BandChord
@@ -32,18 +33,29 @@ from .exercises import ChordExercise
 from .theory import Chord, Scale
 
 TURN = 4                        # bars each, the band and you
-ROUNDS_ALONG = 2                # a song played whole this many times
+ROUNDS_ALONG = 3                # a song played whole this many times -
+SPEED_UP = 0.1                  # slowly first, then this much faster each time round
 #: the scale to jam with, by the style (and the key's mode)
 JAM_SCALE = {"blues": "blues", "rock": "minor_pentatonic", "funk": "dorian", "swing": "major_pentatonic",
              "pop": "major_pentatonic", "disco": "dorian", "reggae": "major_pentatonic", "bossa": "major",
-             "tango": "harmonic_minor"}
+             "tango": "harmonic_minor", "waltz": "major", "viennese_waltz": "major", "polka": "major_pentatonic",
+             "march": "major", "country": "major_pentatonic", "quadrille": "major", "chacha": "dorian",
+             "salsa": "major", "rumba": "harmonic_minor"}
+#: a style's own scale (jamband's names), for a style not above
+BAND_SCALE = {"major_pent": "major_pentatonic", "minor_pent": "minor_pentatonic", "harmonic": "harmonic_minor"}
 #: who plays instead of you, and who solos to give you ideas
 SOLOIST = {"piano": "sax", "guitar": "piano", "bass": "piano"}
 PART = {"piano": "piano", "guitar": "guitar", "bass": "bass"}
 
 
 def scale_for(style: str, key: Key, inst_name: str) -> Scale:
-    kind = JAM_SCALE.get(style, "major_pentatonic")
+    kind = JAM_SCALE.get(style)
+    if not kind:
+        own = STYLES[style].scale if style in STYLES else "major_pent"
+        kind = BAND_SCALE.get(own, own)
+        if kind not in ("major", "minor", "harmonic_minor", "dorian", "mixolydian", "major_pentatonic",
+                        "minor_pentatonic", "blues"):
+            kind = "major_pentatonic"
     if key.minor and kind in ("major_pentatonic", "major"):
         kind = "minor_pentatonic" if kind == "major_pentatonic" else "minor"
     if not key.minor and kind in ("dorian", "harmonic_minor"):
@@ -55,8 +67,8 @@ def scale_for(style: str, key: Key, inst_name: str) -> Scale:
 
 
 class BandLesson:
-    def __init__(self, send, source: str, latency: float, inst: I.Instrument, words, ear=None,
-                 on_feedback=None, on_screen=None, on_end=None):
+    def __init__(self, send, source: str, latency: float, inst: I.Instrument | None, words, ear=None,
+                 on_feedback=None, on_screen=None, on_end=None, on_beat=None):
         self.send = send
         self.source = source
         self.latency = latency
@@ -66,11 +78,16 @@ class BandLesson:
         self.on_feedback = on_feedback          # (dialog, data): a word from the teacher
         self.on_screen = on_screen              # (svg data url)
         self.on_end = on_end
+        self.on_beat = on_beat                  # (bar, beat): a demo's beat, as it comes
         self.jam: Jam | None = None
         self.mode = ""
         self.scale: Scale | None = None
         self.song = None
         self.rounds_bars = 0
+        self.round_bars = 1
+        self.rounds = ROUNDS_ALONG
+        self.speed_up = SPEED_UP
+        self.base_tempo = 84
         self.keys_seen = False                  # a MIDI keyboard played: the band needn't drop back
         self.listening = False
         self.turns: list[dict] = []             # how each of your turns went
@@ -78,22 +95,35 @@ class BandLesson:
 
     # ------------------------------------------------------------ starting
     def _band_parts(self, style) -> list[str]:
-        mine = PART[self.inst.name]
+        mine = PART[self.inst.name] if self.inst else ""
         parts = [p for p in style.band if p != mine]
         if "drums" not in parts:
             parts.insert(0, "drums")
         return parts
 
-    def along(self, song, tempo: int | None = None):
-        """The song with the band, twice round."""
+    def along(self, song, tempo: int | None = None, rounds: int = ROUNDS_ALONG, faster: bool = True):
+        """The song with the band, three times round (`rounds`), a little faster each time."""
         self.mode, self.song = "along", song
         style = STYLES.get(song.style, STYLES["pop"])
         parts = self._band_parts(style)
         lead = "strings" if self.inst.name == "piano" else "piano"
         # the melody is played by someone else too: something to follow
-        st = State(style=style, key=song.key, tempo=tempo or max(70, style.tempo - 20), parts=parts,
+        self.base_tempo = tempo or max(66, style.tempo - 24)
+        st = State(style=style, key=song.key, tempo=self.base_tempo, parts=parts,
                    chords=list(song.chords), key_chosen=True, tempo_chosen=True, melody=song.mel, lead=lead)
-        self.rounds_bars = ROUNDS_ALONG * max(len(song.chords), song.mel.bars)
+        self.round_bars = max(len(song.chords), song.mel.bars)
+        self.rounds = max(1, rounds)
+        self.speed_up = SPEED_UP if faster else 0.0
+        self.rounds_bars = self.rounds * self.round_bars
+        self._start(st)
+
+    def demo(self, style_name: str, key: Key | None = None, bars: int = 8, tempo: int | None = None):
+        """The whole band playing a style for a few bars - to hear what it is."""
+        self.mode = "demo"
+        style = STYLES[style_name]
+        self.rounds_bars = bars
+        st = State(style=style, key=key or style.key, tempo=tempo or style.tempo, parts=list(style.band),
+                   key_chosen=True, tempo_chosen=True)
         self._start(st)
 
     def improvise(self, style_name: str, key: Key, tempo: int | None = None):
@@ -116,6 +146,13 @@ class BandLesson:
         if jam:
             jam.stop()
 
+    def faster(self, factor: float):
+        """"Faster" / "slower" while playing: from now on, and the rounds to come too."""
+        jam = self.jam
+        if jam:
+            self.base_tempo = max(50, round(self.base_tempo * factor))
+            jam.change(tempo=max(50, min(220, round(jam.state.tempo * factor))))
+
     def finish(self):
         if self.jam:
             self.jam.finish()
@@ -137,9 +174,20 @@ class BandLesson:
         jam = self.jam
         if not jam:
             return
+        if self.mode == "demo":
+            if bar >= self.rounds_bars:
+                jam.finish()
+            elif self.on_beat:
+                threading.Thread(target=self._beats, args=(bar, jam), daemon=True).start()
+            return
         if self.mode == "along":
             if bar >= self.rounds_bars:
                 jam.finish()
+            elif self.speed_up and bar % self.round_bars == self.round_bars - 1 and bar + 1 < self.rounds_bars:
+                # the last bar of a round: the next goes a little faster
+                jam.change(tempo=round(self.base_tempo * (1 + self.speed_up * ((bar + 1) // self.round_bars))))
+                if self.on_feedback:
+                    self.on_feedback("along_faster", {"round": (bar + 1) // self.round_bars + 1})
             self._show_along(bar, chord, next_chord)
             return
         # improvise: the bar before a turn changes what the band plays in it
@@ -155,6 +203,16 @@ class BandLesson:
         if bar % TURN == 0 and self.your_turn(bar) and not self.listening and self.ear:
             threading.Thread(target=self._listen_turn, args=(bar, jam.bar_seconds * TURN, jam), daemon=True).start()
         self._show_improvise(bar, chord, next_chord)
+
+    def _beats(self, bar, jam):
+        meter = jam.state.style.meter
+        step = jam.bar_seconds / meter
+        t0 = time.time()
+        for beat in range(meter):
+            if self.jam is not jam:
+                return
+            self.on_beat(bar, beat)
+            time.sleep(max(0.0, t0 + (beat + 1) * step - time.time()))
 
     # ------------------------------------------------------------ your turn
     def _listen_turn(self, bar, seconds, jam):
@@ -209,7 +267,7 @@ class BandLesson:
         if not self.on_screen or not self.song:
             return
         song = self.song
-        title = f"{song.title} · {bar // max(1, len(song.chords)) + 1}/{ROUNDS_ALONG}"
+        title = f"{song.title} · {min(self.rounds, bar // self.round_bars + 1)}/{self.rounds}"
         t = Chord(chord.root, chord.quality)
         if song.mode == "chords":
             ex = ChordExercise(self.inst, self.w, t)
@@ -223,8 +281,7 @@ class BandLesson:
                                 self.w.string_letters(self.inst), first=0, frets=6)
             self.on_screen(S.page(parts, title, chord_label(chord, self.w), f"→ {chord_label(next_chord, self.w)}"))
             return
-        b = bar % song.mel.bars
-        notes = [(beat - 4 * b, p + song.shift, d) for beat, p, d in song.mel.notes if 4 * b <= beat < 4 * b + 4]
+        notes = [(beat, p + song.shift, d) for beat, p, d in song.mel.in_bar(bar)]
         labels = [self.w.note_written(p, song.key.minor) for _, p, _ in notes]
         if self.inst.fretted:
             places = I.melody_places([p for _, p, _ in notes], self.inst) if notes else []

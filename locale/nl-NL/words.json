@@ -72,5 +72,28 @@
  "wrong": "Niet helemaal",
  "tune_low": "te laag",
  "tune_high": "te hoog",
- "tune_ok": "gestemd"
+ "tune_ok": "gestemd",
+ "count": {
+  "2": "twee",
+  "3": "drie",
+  "4": "vier"
+ },
+ "counting": {
+  "2": "een, twee",
+  "3": "een, twee, drie",
+  "4": "een, twee, drie, vier"
+ },
+ "rows": {
+  "kick": "basdrum",
+  "snare": "snare",
+  "cymbal": "bekken",
+  "percussion": "percussie",
+  "chords": "akkoorden",
+  "clave": "clave",
+  "cowbell": "koebel",
+  "maracas": "maracas",
+  "conga": "conga",
+  "timbales": "timbales"
+ },
+ "beats_a_minute": "{tempo} per minuut"
 }

@@ -23,5 +23,19 @@
  "mt.next.done": "Hele kurset er klaret",
  "mt.reset": "Start kurset forfra",
  "mt.reset.sure": "Start dette kursus forfra fra første lektion?",
- "mt.reset.done": "Kurset begynder forfra fra første lektion."
+ "mt.reset.done": "Kurset begynder forfra fra første lektion.",
+ "mt.how.4": "“hvad er reggae for en musik?”, for at høre om en stilart - hvad den er, hvordan den tælles, og bandet der spiller den",
+ "mt.how.5": "“lyt til den her sang”, så fortæller den stilart, toneart og tempo - og du kan jamme med",
+ "mt.styles": "Musikstilarter",
+ "mt.style.meta": "{meter}/4 · {tempo} i minuttet · {examples}",
+ "mt.style.hear": "Hør den",
+ "mt.style.playing": "Bandet spiller den.",
+ "mt.settings": "Indstillinger",
+ "mt.set.instrument": "Dit instrument",
+ "mt.set.instrument.ask": "Spørg mig",
+ "mt.set.tempo": "Tempo i eksemplerne (slag i minuttet)",
+ "mt.set.rounds": "Gange rundt når du spiller en sang med bandet",
+ "mt.set.faster": "Lidt hurtigere for hver gang rundt",
+ "mt.set.turns": "Dine ture når I jammer",
+ "mt.set.examples": "Nævn kendte sange når den fortæller om en stilart"
 }

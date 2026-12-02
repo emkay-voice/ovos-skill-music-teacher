@@ -25,6 +25,10 @@
    "key": "G"
   },
   {
+   "do": "song",
+   "tune": "amazing_grace"
+  },
+  {
    "do": "scale",
    "key": "E",
    "scale": "minor_pentatonic"
@@ -101,6 +105,14 @@
    "do": "jam",
    "style": "bossa",
    "key": "D"
+  },
+  {
+   "do": "jam",
+   "style": "salsa"
+  },
+  {
+   "do": "song",
+   "tune": "silent_night"
   }
  ]
 }

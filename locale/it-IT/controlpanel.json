@@ -23,5 +23,19 @@
  "mt.next.done": "Il corso è finito",
  "mt.reset": "Ricomincia il corso",
  "mt.reset.sure": "Ricominciare questo corso dalla prima lezione?",
- "mt.reset.done": "Il corso riparte dalla prima lezione."
+ "mt.reset.done": "Il corso riparte dalla prima lezione.",
+ "mt.how.4": "«che cos'è il reggae?», per conoscere uno stile: cos'è, come si conta, e la band che lo suona",
+ "mt.how.5": "«ascolta questa canzone», e ti dice lo stile, la tonalità e il tempo, e puoi improvvisarci sopra",
+ "mt.styles": "Stili musicali",
+ "mt.style.meta": "{meter}/4 · {tempo} al minuto · {examples}",
+ "mt.style.hear": "Ascolta",
+ "mt.style.playing": "La band lo sta suonando.",
+ "mt.settings": "Impostazioni",
+ "mt.set.instrument": "Il tuo strumento",
+ "mt.set.instrument.ask": "Chiedimelo",
+ "mt.set.tempo": "Tempo degli esempi (battiti al minuto)",
+ "mt.set.rounds": "Giri quando suoni una canzone con la band",
+ "mt.set.faster": "Un po' più veloce a ogni giro",
+ "mt.set.turns": "I tuoi turni nell'improvvisazione",
+ "mt.set.examples": "Citare brani famosi quando parla di uno stile"
 }

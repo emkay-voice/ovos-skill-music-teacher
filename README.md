@@ -18,13 +18,20 @@ that wasn't.
 "teach me to jam a blues in A on guitar"  the scale to jam with, on your instrument;
                                         the band plays four bars, you play four,
                                         and it says how it went
+"what is reggae music?"                 what it is, how it is counted, how the
+                                        rhythm goes - on the screen, beat by beat,
+                                        while the band plays it - and a jam in it
+"what key is this song in?"             put music on: it says the style, the key
+                                        and the tempo - and you can jam along
 "tune my guitar"                        string by string, with a needle
 "music lesson" / "next lesson"          the course for your instrument, a lesson at a
                                         time - it remembers where you are
 "what can you teach me?"
 
 "lær mig c-dur-skalaen på klaver"       (Danish)
-"hvordan tager jeg a-mol på guitar", "stem min bas", "næste lektion"
+"hvordan tager jeg a-mol på guitar", "stem min bas", "næste lektion",
+"hvad er vals for en musik?", "hvilken toneart er den her sang i?",
+"hvilke stilarter kender du?"
 ```
 
 While a lesson is on: "again" (or "ready"), "play it", "slower", "next",
@@ -55,7 +62,9 @@ bass as an arpeggio, a note at a time.
 [ovos-skill-jamband](https://github.com/emkay-voice/ovos-skill-jamband):
 folk songs, nursery rhymes and old classics, all free to use (Ode to Joy,
 Frère Jacques, When the Saints, Twinkle Twinkle, Für Elise ...), found by
-their name in any language.
+their name in any language. Some are in three - Amazing Grace, Silent Night,
+Greensleeves, Scarborough Fair, Happy Birthday - and are taught and played as
+waltzes.
 
 - piano: the melody, two bars at a time;
 - guitar: the chords the song uses, one by one, then you strum along with the
@@ -63,17 +72,37 @@ their name in any language.
   "the melody" gets you the tune instead;
 - bass: the bass line - the root of each bar's chord.
 
-When you have every piece, you play the whole song with the band, twice
-round, the screen showing what comes in each bar.
+When you have every piece, you play the whole song with the band, three
+times round - slowly first, a little faster each time ("once more, a little
+faster") - the screen showing what comes in each bar.
 
 **Jamming** - the band (ovos-skill-jamband's) plays a style in a key: blues,
-rock, pop, funk, swing, disco, reggae, bossa or tango. You get the scale that
+rock, pop, funk, swing, disco, reggae, bossa, tango, waltz, Viennese waltz,
+polka, march, country, cha-cha, salsa, rumba or quadrille. You get the scale that
 fits, lit on your instrument, with the notes of the chord being played
 brighter: the notes that always sound good. Then you take turns - four bars
 the band (someone takes a solo, to give you ideas), four bars you. After your
 turn the teacher says a word: how many of your notes were in the scale, and
 whether you landed on a note of the chord. That is how you learn to jam on
 piano, guitar and bass - and learn the scales on the way.
+
+**Music styles** - "what is a waltz?", "tell me about salsa": where the style
+comes from, how it is counted ("in three: one, two, three, about 90 beats a
+minute"), how its rhythm goes, famous songs in it, and the scale to jam with.
+Then the band plays it, and the screen shows the rhythm, a beat at a time:
+which drum plays where, and when the chords come. Then: "shall we jam in it?"
+"Which styles do you know?" lists them all. When the course comes to a jam in
+a new style, it says first what the style is.
+
+![The rhythm of a waltz, a salsa and a reggae, as the screen shows it](docs/styles.png)
+
+**What music is this?** - "what key is this song in?", "which scale fits this
+song?": put some music on, and the
+teacher listens for ten seconds and tells you what it hears - the style, the
+key, the tempo, whether it is counted in three or four - and what that style
+is. Then it offers to jam along, in that style and key, with the scale that
+fits lit on your instrument. It is a guess from the sound (worked out with
+ovos-skill-jamband's listening), and is said as one.
 
 **Tuning** - guitar or bass, string by string from the lowest: "A bit low -
 tighten it a little." The screen has a needle, in cents.
@@ -135,10 +164,32 @@ works - except you hear no examples, and there is no band.
 
 The skill brings its own page for [ovos-control-panel](https://github.com/OpenVoiceOS/ovos-control-panel)
 (`controlpanel.json`, under *Music*): what to say to start, the instrument you
-practise, whether there is a MIDI instrument to play the examples, and each
-course with how many lessons are done and what comes next, with a button to
-start a course again. In all of Emkay's languages. On the bus that is
-`ovos.music_teacher.courses` and `ovos.music_teacher.course.reset` (`{"id": "piano"}`).
+practise, whether there is a MIDI instrument to play the examples, each
+course with how many lessons are done and what comes next (with a button to
+start a course again), every music style with what it is, how it is counted
+and famous songs in it - with a button to hear the band play it - and a stop
+button. In all of Emkay's languages.
+
+The settings (also in `settings.json`):
+
+| Setting | Default | |
+|---|---|---|
+| `instrument` | `ask` | the instrument you play: `piano`, `guitar`, `bass` - or `ask` |
+| `example_tempo` | 84 | how fast the examples are played (beats a minute) |
+| `along_rounds` | 3 | times round when you play a song with the band |
+| `along_faster` | true | a little faster each time round |
+| `jam_turns` | 6 | your turns in a jam, then the ending |
+| `style_examples` | true | famous songs named when it tells about a style |
+
+On the bus:
+
+| Message | Data | Answer |
+|---|---|---|
+| `ovos.music_teacher.courses` | | each course: `done`, `total`, `next` |
+| `ovos.music_teacher.course.reset` | `id` ("piano") | the courses |
+| `ovos.music_teacher.styles` | | each style: `name`, `text` (what it is), `meter`, `tempo`, `examples` |
+| `ovos.music_teacher.style.play` | `id` ("waltz") | `ok` - the band plays it, its rhythm on the screen |
+| `ovos.music_teacher.stop` | | `ok` |
 
 ## Development
 
@@ -148,4 +199,4 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 **Education**
 
 ## Tags
-#music #learning #piano #guitar #bass #tuner #scales #chords #jam #midi
+#music #learning #piano #guitar #bass #tuner #scales #chords #jam #midi #rhythm #musicstyles

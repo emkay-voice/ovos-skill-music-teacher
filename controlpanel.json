@@ -17,7 +17,9 @@
    "steps": [
     "mt.how.1",
     "mt.how.2",
-    "mt.how.3"
+    "mt.how.3",
+    "mt.how.4",
+    "mt.how.5"
    ]
   },
   {
@@ -57,6 +59,104 @@
      "when": "done",
      "confirm": "mt.reset.sure",
      "done": "mt.reset.done"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "mt.styles",
+   "query": "ovos.music_teacher.styles",
+   "items": "items",
+   "key": "id",
+   "title": "{name}",
+   "text": "{text}",
+   "meta": "mt.style.meta",
+   "actions": [
+    {
+     "label": "mt.style.hear",
+     "send": "ovos.music_teacher.style.play",
+     "done": "mt.style.playing"
+    }
+   ]
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "common.stop",
+     "send": "ovos.music_teacher.stop"
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "mt.settings",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "instrument",
+     "label": "mt.set.instrument",
+     "type": "select",
+     "default": "ask",
+     "options": [
+      {
+       "value": "ask",
+       "label": "mt.set.instrument.ask"
+      },
+      {
+       "value": "piano",
+       "label": "mt.inst.piano"
+      },
+      {
+       "value": "guitar",
+       "label": "mt.inst.guitar"
+      },
+      {
+       "value": "bass",
+       "label": "mt.inst.bass"
+      }
+     ]
+    },
+    {
+     "name": "example_tempo",
+     "label": "mt.set.tempo",
+     "type": "number",
+     "default": 84,
+     "min": 40,
+     "max": 160,
+     "step": 4
+    },
+    {
+     "name": "along_rounds",
+     "label": "mt.set.rounds",
+     "type": "number",
+     "default": 3,
+     "min": 1,
+     "max": 6,
+     "step": 1
+    },
+    {
+     "name": "along_faster",
+     "label": "mt.set.faster",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "jam_turns",
+     "label": "mt.set.turns",
+     "type": "number",
+     "default": 6,
+     "min": 2,
+     "max": 12,
+     "step": 1
+    },
+    {
+     "name": "style_examples",
+     "label": "mt.set.examples",
+     "type": "checkbox",
+     "default": true
     }
    ]
   }

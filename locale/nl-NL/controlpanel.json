@@ -23,5 +23,19 @@
  "mt.next.done": "De hele cursus is klaar",
  "mt.reset": "Cursus opnieuw beginnen",
  "mt.reset.sure": "Deze cursus opnieuw beginnen bij de eerste les?",
- "mt.reset.done": "De cursus begint weer bij de eerste les."
+ "mt.reset.done": "De cursus begint weer bij de eerste les.",
+ "mt.how.4": "“wat is reggaemuziek?”, om over een stijl te horen - wat het is, hoe je hem telt, en de band die hem speelt",
+ "mt.how.5": "“luister naar dit liedje”, en je hoort de stijl, de toonsoort en het tempo - en je kunt meejammen",
+ "mt.styles": "Muziekstijlen",
+ "mt.style.meta": "{meter}/4 · {tempo} per minuut · {examples}",
+ "mt.style.hear": "Beluisteren",
+ "mt.style.playing": "De band speelt hem.",
+ "mt.settings": "Instellingen",
+ "mt.set.instrument": "Je instrument",
+ "mt.set.instrument.ask": "Vraag het me",
+ "mt.set.tempo": "Tempo van de voorbeelden (tellen per minuut)",
+ "mt.set.rounds": "Keren rond als je een liedje met de band speelt",
+ "mt.set.faster": "Elke ronde een beetje sneller",
+ "mt.set.turns": "Jouw beurten bij het jammen",
+ "mt.set.examples": "Bekende liedjes noemen bij een stijl"
 }

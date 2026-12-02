@@ -1,0 +1,74 @@
+{
+ "blues": {
+  "what": "El blues nació entre los afroamericanos del sur de Estados Unidos hacia 1900. Es la raíz del jazz, el rock y el soul.",
+  "feel": "Tiene shuffle: cada tiempo se parte en largo-corto, y los acordes dan la vuelta en doce compases."
+ },
+ "bossa": {
+  "what": "La bossa nova viene de Río de Janeiro, de finales de los años cincuenta: samba suave y tranquila, con acordes de jazz.",
+  "feel": "La guitarra toca un patrón suave y sincopado, y el bajo se mece entre la fundamental y la quinta."
+ },
+ "chacha": {
+  "what": "El chachachá viene de Cuba, de los años cincuenta, un primo más lento del mambo.",
+  "feel": "Cuenta dos, tres, cuatro-y-uno: el rápido cha-cha-chá le dio su nombre."
+ },
+ "country": {
+  "what": "El country viene del campo del sur de Estados Unidos: canciones populares, violines y guitarras.",
+  "feel": "Bum-chic: el bajo en uno y tres, un rasgueo en dos y cuatro."
+ },
+ "disco": {
+  "what": "La música disco llenó las pistas de baile de los años setenta.",
+  "feel": "Cuatro en el suelo: el bombo en cada tiempo y un charles abierto entre medias."
+ },
+ "funk": {
+  "what": "El funk nació del soul en los años sesenta, y James Brown lo hizo famoso.",
+  "feel": "Todo está en el uno, con semicorcheas ajustadas y un bajo que salta."
+ },
+ "march": {
+  "what": "Una marcha es música para caminar al paso, desde soldados hasta bandas en un desfile.",
+  "feel": "Fuerte y regular, izquierda, derecha, con el bombo en uno y tres."
+ },
+ "polka": {
+  "what": "La polca es un baile alegre de Bohemia, de los años 1830.",
+  "feel": "Se cuenta en dos: um-pa, um-pa, el bajo en el tiempo y el acorde justo después."
+ },
+ "pop": {
+  "what": "El pop es música popular: canciones cortas con una melodía pegadiza y un estribillo para cantar.",
+  "feel": "Un backbeat constante: la caja en dos y cuatro."
+ },
+ "quadrille": {
+  "what": "La cuadrilla es un baile para cuatro parejas en cuadro, de los salones franceses del siglo diecinueve. Los lanceros son uno.",
+  "feel": "Alegre y en dos, en frases de ocho compases que encajan con las figuras del baile."
+ },
+ "reggae": {
+  "what": "El reggae viene de Jamaica, de finales de los años sesenta, y Bob Marley lo llevó a todo el mundo.",
+  "feel": "La guitarra pica a contratiempo, y la batería golpea el tercer tiempo: el one drop."
+ },
+ "rock": {
+  "what": "El rock and roll nació en los años cincuenta del blues y el country, con guitarras eléctricas.",
+  "feel": "Un ritmo que empuja: el bombo en uno y tres, una caja fuerte en dos y cuatro."
+ },
+ "rumba": {
+  "what": "La rumba es el baile lento y romántico de los bailes latinos, del son cubano y el bolero.",
+  "feel": "Lento, rápido-rápido: el bajo se apoya en cuatro y uno."
+ },
+ "salsa": {
+  "what": "La salsa la crearon músicos cubanos y puertorriqueños en Nueva York en los años sesenta y setenta.",
+  "feel": "Se construye sobre la clave, un patrón de dos compases con tres golpes y dos, y el bajo llega antes del tiempo."
+ },
+ "swing": {
+  "what": "El swing es el jazz de big band de los años treinta y cuarenta, hecho para bailar.",
+  "feel": "Las corcheas van largo-corto, y el charles y el bajo caminante marcan los cuatro tiempos."
+ },
+ "tango": {
+  "what": "El tango viene de Buenos Aires y Montevideo, hacia 1900, con el bandoneón como voz.",
+  "feel": "Marcado y dramático: tiempos acentuados y paradas repentinas."
+ },
+ "viennese_waltz": {
+  "what": "El vals vienés es el vals rápido y giratorio de Viena. Johann Strauss escribió los famosos.",
+  "feel": "En tres, y rápido: tan rápido que se siente un gran tiempo por compás."
+ },
+ "waltz": {
+  "what": "El vals es un baile giratorio en tres que conquistó los salones del siglo diecinueve.",
+  "feel": "Um-pa-pa: el bajo en uno, el acorde en dos y tres."
+ }
+}

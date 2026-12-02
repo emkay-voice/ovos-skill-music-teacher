@@ -18,6 +18,7 @@ from .exercises import ChordExercise, LineExercise, PhraseExercise
 from .theory import Chord
 
 STYLE = "pop"                  # how the band plays along, unless a lesson says otherwise
+STYLE_IN = {3: "waltz", 2: "polka"}    # a song in three is played as a waltz, in two as a polka
 BARS_A_PIECE = 2
 
 
@@ -35,14 +36,15 @@ def library() -> list[str]:
 
 
 class Song:
-    def __init__(self, tune_id: str, inst: I.Instrument, words, melody: bool = False, style: str = STYLE,
+    def __init__(self, tune_id: str, inst: I.Instrument, words, melody: bool = False, style: str | None = None,
                  key: int | None = None):
         """`key`: a pitch class to move the song to (guitar songs lie well in G or D)."""
         self.id = tune_id
         self.inst = inst
         self.w = words
-        self.style = style
         self.mel = T.melody(tune_id)
+        self.meter = self.mel.meter
+        self.style = style or STYLE_IN.get(self.meter, STYLE)
         self.key = T.key(tune_id)
         self.chords: list[BandChord] = chords_for(tune_id, self.mel, self.key, style)
         if key is not None and key != self.key.tonic:
@@ -68,7 +70,7 @@ class Song:
         """The exercises, in order."""
         if self.mode == "chords":
             return [ChordExercise(self.inst, self.w, c) for c in self.teacher_chords()]
-        bars = self.mel.bars
+        bars, m = self.mel.bars, self.meter
         per = BARS_A_PIECE if bars >= 4 else 1
         starts = list(range(0, bars, per))
         out = []
@@ -78,12 +80,12 @@ class Song:
                 for b in range(b0, min(bars, b0 + per)):
                     c = self.chords[b % len(self.chords)]
                     root = I.BASS.tuning[0] + (c.root - I.BASS.tuning[0]) % 12
-                    notes.append(((b - b0) * 4, root, 3.6))
+                    notes.append(((b - b0) * m, root, m - 0.4))
                 out.append(LineExercise(self.inst, self.w, notes, self.key.minor, self.title, k + 1, len(starts),
                                         self.key.tonic))
                 continue
-            notes = [(beat - 4 * b0, p + self.shift, d) for beat, p, d in self.mel.notes
-                     if 4 * b0 <= beat < 4 * (b0 + per)]
+            notes = [(beat - m * b0, p + self.shift, d) for beat, p, d in self.mel.notes
+                     if m * b0 <= beat < m * (b0 + per)]
             if notes:
                 out.append(PhraseExercise(self.inst, self.w, notes, self.key.minor, self.title, k + 1,
                                           len(starts), self.key.tonic))

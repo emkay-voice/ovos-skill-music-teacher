@@ -54,6 +54,7 @@ from . import hearing as H
 from . import instruments as I
 from . import screen as S
 from . import songs as SG
+from . import styleinfo as SI
 from .exercises import ChordExercise, ScaleExercise
 from .jamlesson import BandLesson, scale_for
 from .listen import Ear
@@ -69,7 +70,12 @@ TUNE_TRIES = 8               # a string
 IN_TUNE = 7                  # cents either way
 FAR = 30
 JAM_TURNS = 6                # your turns in a jam lesson, then the ending
+#: the settings (the control panel's form, or settings.json) and what they are when not set
+DEFAULTS = {"instrument": "ask", "example_tempo": 84, "along_rounds": 3, "along_faster": True, "jam_turns": JAM_TURNS,
+            "style_examples": True}
 ANSWER_WAIT = 30.0
+DEMO_BARS = 8                # the band plays a style this long, to hear it
+LISTEN_SECONDS = 10.0        # "listen to this music": this long
 
 
 class MusicTeacherSkill(ConversationalSkill):
@@ -85,15 +91,39 @@ class MusicTeacherSkill(ConversationalSkill):
         self.tuning = False
         self.waiting = False            # paused: a question asked, an answer expected
         self.tries = 0
-        self.tempo = 84
+        self.tempo = DEFAULTS["example_tempo"]
         self.ear: Ear | None = None
         self.worker: threading.Thread | None = None
         self.stopped = threading.Event()
         self.asked_instrument: str | None = None     # "which instrument?" - what for
         self.midi_latency: float | None = None
+        self.jam_wish: dict | None = None            # a jam offered (style, key, tempo), waiting for an instrument
         super().__init__(*args, **kwargs)
 
     # ------------------------------------------------------------ helpers
+    def setting(self, key: str):
+        try:
+            value = (getattr(self, "settings", None) or {}).get(key, DEFAULTS[key])
+        except Exception:
+            value = DEFAULTS[key]
+        default = DEFAULTS[key]
+        if isinstance(default, bool):
+            return bool(value)
+        if isinstance(default, int):
+            try:
+                return int(value)
+            except (TypeError, ValueError):
+                return default
+        return value
+
+    def known_instrument(self) -> str | None:
+        """The instrument you play: the last one used, else the one set in the settings."""
+        inst = self.progress().get("instrument")
+        if inst in I.INSTRUMENTS:
+            return inst
+        inst = self.setting("instrument")
+        return inst if inst in I.INSTRUMENTS else None
+
     def words(self) -> Words:
         if self.lang not in self._words:
             self._words[self.lang] = Words(SKILL_ROOT / "locale", self.lang)
@@ -159,13 +189,43 @@ class MusicTeacherSkill(ConversationalSkill):
             p["instrument"] = name
             self.save_progress(p)
             return name
-        return self.progress().get("instrument")
+        return self.known_instrument()
 
     # ------------------------------------------------------------ the control panel's page
     def initialize(self):
         # controlpanel.json: the courses and how far you have come, and starting one again
         self.add_event("ovos.music_teacher.courses", self.handle_courses)
         self.add_event("ovos.music_teacher.course.reset", self.handle_course_reset)
+        self.add_event("ovos.music_teacher.styles", self.handle_styles_list)
+        self.add_event("ovos.music_teacher.style.play", self.handle_style_play)
+        self.add_event("ovos.music_teacher.stop", self.handle_stop_message)
+
+    def styles_list(self) -> dict:
+        """The styles for the control panel: name, what it is, how it is counted."""
+        texts = SI.texts(SKILL_ROOT / "locale", self.lang)
+        items = []
+        for s in SI.styles():
+            st = STYLES[s]
+            items.append({"id": s, "name": st.title(self.lang).capitalize(), "text": texts.get(s, {}).get("what", ""),
+                          "meter": st.meter, "tempo": st.tempo, "examples": ", ".join(SI.EXAMPLES.get(s, []))})
+        return {"items": items}
+
+    def handle_styles_list(self, message):
+        self.bus.emit(message.response(self.styles_list()))
+
+    def handle_style_play(self, message):
+        """The band plays a style (from the control panel), its rhythm on the screen."""
+        style = (message.data or {}).get("id")
+        if style not in STYLES:
+            return self.bus.emit(message.response({"error": f"no style {style!r}"}))
+        if not self._midi():
+            return self.bus.emit(message.response({"error": "no_midi"}))
+        self._run(self.tell_style, style, None, None, True, False)
+        self.bus.emit(message.response({"ok": True}))
+
+    def handle_stop_message(self, message):
+        self.stop()
+        self.bus.emit(message.response({"ok": True}))
 
     def courses(self) -> dict:
         """Each instrument's course: how many lessons there are, how many are done, what comes next."""
@@ -217,7 +277,7 @@ class MusicTeacherSkill(ConversationalSkill):
     @intent_handler("tune.intent")
     def handle_tune(self, message):
         utterance = message.data.get("query") or message.data.get("utterance", "")
-        inst = self.words().instrument(utterance) or self.progress().get("instrument")
+        inst = self.words().instrument(utterance) or self.known_instrument()
         if inst not in ("guitar", "bass"):
             inst = "guitar"
         self.start_tuner(inst)
@@ -226,6 +286,157 @@ class MusicTeacherSkill(ConversationalSkill):
     def handle_list(self, message):
         names = [SG.title(t, self.lang) for t in SG.library()]
         self.speak_dialog("list", {"songs": self.words().join(names)})
+
+    @intent_handler("style.intent")
+    def handle_style(self, message):
+        text = f"{message.data.get('style', '')} {message.data.get('utterance', '')}"
+        style = self.band_words().style(text)
+        if not style:
+            self.speak_dialog("style_unknown", {"styles": self._style_names()})
+            return
+        self._run(self.tell_style, style)
+
+    @intent_handler("styles.intent")
+    def handle_styles(self, message):
+        self.speak_dialog("styles_list", {"styles": self._style_names()})
+
+    @intent_handler("listen.intent")
+    def handle_listen(self, message):
+        self._run(self.listen_to_music)
+
+    def _style_names(self) -> str:
+        return self.words().join([STYLES[s].title(self.lang) for s in SI.styles()])
+
+    # ------------------------------------------------------------ the styles
+    def _style_page(self, style: str, now: int | None = None, key: Key | None = None,
+                    tempo: int | None = None) -> str:
+        w = self.words()
+        st = STYLES[style]
+        beats, steps, rows = SI.rhythm(style)
+        labels = w.names.get("rows", {})
+        line = f"{beats}/4 · " + w.names.get("beats_a_minute", "{tempo}").format(tempo=tempo or st.tempo)
+        if key is not None:
+            line = f"{self.band_words().spoken_key(key)} · {line}"
+        parts = S.text_lines([line], y=250, size=46) + S.rhythm(beats, steps, rows, labels, now=now, top=400)
+        return S.page(parts, "", st.title(self.lang).capitalize())
+
+    def tell_style(self, style: str, key: Key | None = None, tempo: int | None = None, demo: bool = True,
+                   talk: bool = True):
+        """What `style` is, how it is counted and how it goes - the band plays it - and a jam offered.
+        Without `talk`: only the band playing it (the control panel's "hear it")."""
+        self.stop_activity()
+        self.stopped.clear()
+        st = STYLES[style]
+        w = self.words()
+        if not talk:
+            self._show(self._style_page(style, key=key, tempo=tempo))
+            self._demo(style, key or st.key, tempo, offer=False)
+            return
+        about = SI.texts(SKILL_ROOT / "locale", self.lang).get(style, {})
+        self._show(self._style_page(style, key=key, tempo=tempo))
+        n = str(st.meter)
+        if about.get("what"):
+            self.speak(about["what"], wait=True)
+        if self.stopped.is_set():
+            return
+        self.speak_dialog("style_count", {"count": w.names["count"][n], "counting": w.names["counting"][n],
+                                          "tempo": tempo or st.tempo}, wait=True)
+        if about.get("feel"):
+            self.speak(about["feel"], wait=True)
+        if self.stopped.is_set():
+            return
+        examples = SI.EXAMPLES.get(style) if self.setting("style_examples") else None
+        if examples:
+            self.speak_dialog("style_examples", {"examples": w.join(examples)}, wait=True)
+        k = key or st.key
+        scale = scale_for(style, k, self.known_instrument() or "piano")
+        self.speak_dialog("style_scale", {"scale": w.scale_name(scale)}, wait=True)
+        if self.stopped.is_set():
+            return
+        if demo and self._midi():
+            self.speak_dialog("style_listen", wait=True)
+            self._demo(style, k, tempo, offer=True)
+            return
+        self.jam_wish = {"style": style, "key": k, "tempo": tempo}
+        self._offer_jam("style_jam_ask")
+
+    def about_style(self, style: str):
+        """A style in two sentences: what it is, and how it is counted."""
+        about = SI.texts(SKILL_ROOT / "locale", self.lang).get(style, {})
+        if about.get("what"):
+            self.speak(about["what"], wait=True)
+        w, n = self.words(), str(STYLES[style].meter)
+        self.speak_dialog("style_count", {"count": w.names["count"][n], "counting": w.names["counting"][n],
+                                          "tempo": STYLES[style].tempo}, wait=True)
+
+    def _demo(self, style: str, key: Key, tempo: int | None, offer: bool):
+        self.demo_offer = offer
+        self.band = BandLesson(self._send, self.skill_id, self.midi_latency or 0.3, None, self.words(),
+                               on_end=self._band_ended,
+                               on_beat=lambda bar, beat: self._show(self._style_page(style, beat, key, tempo)))
+        self.band.demo(style, key=key, bars=DEMO_BARS, tempo=tempo)
+        if offer:
+            self.jam_wish = {"style": style, "key": key, "tempo": tempo}
+        self._keep_active()
+
+    demo_offer = False
+
+    def _offer_jam(self, dialog: str, data: dict | None = None):
+        """ "Shall we jam in it?" - and a jam with the wish, on the instrument you play."""
+        wish = self.jam_wish
+        if not wish:
+            return
+        answer = self.ask_yesno(dialog, data or {})
+        if answer != "yes":
+            self.jam_wish = None
+            self.gui.release()
+            self.step_done()
+            return
+        inst = self.known_instrument()
+        if not inst:
+            self._ask_instrument("jam_wish")
+            return
+        self.start_wished_jam(inst)
+
+    def start_wished_jam(self, inst: str):
+        wish, self.jam_wish = self.jam_wish, None
+        if wish:
+            k = wish["key"]
+            self.start_jam(inst, "", style=wish["style"], key=k.name if hasattr(k, "name") else None,
+                           tempo=wish.get("tempo"), key_obj=k)
+
+    # ------------------------------------------------------------ listening to music
+    def listen_to_music(self):
+        """Listen to the music in the room; say what it is; offer to jam along with it."""
+        from ovos_skill_jamband.analyse import analyse
+        from ovos_skill_jamband.styles import parse_key
+        self.stop_activity()
+        self.stopped.clear()
+        w = self.words()
+        self.speak_dialog("listen_music", wait=True)
+        self._show(S.page(S.text_lines(["♪ ♫ ♪"], y=560, size=120), "", "", w.names.get("listening", ""), "listen"))
+        self.ear = Ear(self.bus)
+        heard = self.ear.hear(seconds=LISTEN_SECONDS)
+        if self.stopped.is_set():
+            return
+        a = analyse(*heard.audio) if heard.audio is not None else {"error": "quiet"}
+        if a.get("error") or a.get("style") not in STYLES:
+            self.gui.release()
+            self.speak_dialog("heard_nothing")
+            return
+        style, key, tempo = a["style"], parse_key(a["key"]), int(a["tempo"])
+        meter = str(a.get("beats_per_bar", 4))
+        self._show(self._style_page(style, key=key, tempo=tempo))
+        self.speak_dialog("heard_music", {"style": STYLES[style].title(self.lang), "key": self.band_words().spoken_key(key),
+                                          "tempo": tempo, "count": w.names["count"].get(meter, meter)}, wait=True)
+        about = SI.texts(SKILL_ROOT / "locale", self.lang).get(style, {})
+        if about.get("what"):
+            self.speak(about["what"], wait=True)
+        if about.get("feel"):
+            self.speak(about["feel"], wait=True)
+        scale = scale_for(style, key, self.known_instrument() or "piano")
+        self.jam_wish = {"style": style, "key": key, "tempo": tempo}
+        self._offer_jam("heard_jam_ask", {"scale": w.scale_name(scale)})
 
     # ------------------------------------------------------------ what was asked
     def plan(self, query: str, utterance: str = "") -> tuple:
@@ -236,7 +447,7 @@ class MusicTeacherSkill(ConversationalSkill):
         w = self.words()
         text = f"{utterance} {query}".strip()
         said = w.instrument(text)
-        inst = said or self.progress().get("instrument")
+        inst = said or self.known_instrument()
         if w.has(text, "tune_word") and not SG.find(text):
             return ("tune", said if said in ("guitar", "bass") else "guitar")
         if w.has(text, "jam"):
@@ -253,6 +464,9 @@ class MusicTeacherSkill(ConversationalSkill):
         chord = w.chord(query, loose=w.has(text, "chord"))
         if chord:
             return ("chord", inst, chord)
+        style = self.band_words().style(text)
+        if style:
+            return ("style", style)
         if said:
             return ("course", inst)
         return ("nothing",)
@@ -266,6 +480,9 @@ class MusicTeacherSkill(ConversationalSkill):
             return False
         if kind == "tune":
             self.start_tuner(plan[1])
+            return True
+        if kind == "style":
+            self._run(self.tell_style, plan[1])
             return True
         inst = plan[1]
         if not inst:
@@ -326,7 +543,9 @@ class MusicTeacherSkill(ConversationalSkill):
             self.start_song(inst, step["tune"], melody=step.get("melody", False), key=step.get("key"),
                             keep_step=True)
         elif kind == "jam":
-            self.start_jam(inst, "", style=step.get("style", "blues"), key=step.get("key"), keep_step=True)
+            style = step.get("style", "blues")
+            self.about_style(style)                 # what it is, before playing it
+            self.start_jam(inst, "", style=style, key=step.get("key"), keep_step=True)
         elif kind == "tune":
             self.start_tuner(inst, keep_step=True)
 
@@ -351,7 +570,7 @@ class MusicTeacherSkill(ConversationalSkill):
         self.queue = list(exercises)
         self.after = after
         self.tries = 0
-        self.tempo = 84
+        self.tempo = max(40, min(160, self.setting("example_tempo")))
         self._run(self._next_exercise)
 
     def _run(self, target, *args):
@@ -463,7 +682,7 @@ class MusicTeacherSkill(ConversationalSkill):
         self.queue = pieces
         self.after = self._song_learnt
         self.tries = 0
-        self.tempo = 84
+        self.tempo = max(40, min(160, self.setting("example_tempo")))
         self._run(self._next_exercise)
 
     def _song_learnt(self):
@@ -481,14 +700,15 @@ class MusicTeacherSkill(ConversationalSkill):
             self.step_done()
             return
         self.band = BandLesson(self._send, self.skill_id, self.midi_latency or 0.3, song.inst, self.words(),
-                               on_screen=self._show, on_end=self._band_ended)
+                               on_feedback=self._along_feedback, on_screen=self._show, on_end=self._band_ended)
         self.speak_dialog("song_together", wait=True)
-        self.band.along(song)
+        self.band.along(song, rounds=max(1, min(6, self.setting("along_rounds"))),
+                        faster=self.setting("along_faster"))
         self._keep_active()
 
     # ------------------------------------------------------------ jamming
     def start_jam(self, inst: str, text: str, style: str | None = None, key: str | None = None,
-                  keep_step: bool = False):
+                  keep_step: bool = False, tempo: int | None = None, key_obj: Key | None = None):
         if not keep_step:
             self.stop_activity()
             self.step = None
@@ -497,7 +717,8 @@ class MusicTeacherSkill(ConversationalSkill):
             return
         bw = self.band_words()
         style = bw.style(text) or style or "blues"
-        k = bw.key(text) or (Key(parse_note(key.rstrip("m")), key.endswith("m")) if key else STYLES[style].key)
+        k = bw.key(text) or key_obj or \
+            (Key(parse_note(key.rstrip("m")), key.endswith("m")) if key else STYLES[style].key)
         w = self.words()
         ins = I.INSTRUMENTS[inst]
         self.stopped.clear()
@@ -505,9 +726,9 @@ class MusicTeacherSkill(ConversationalSkill):
         self.band = BandLesson(self._send, self.skill_id, self.midi_latency or 0.3, ins, w, ear=self.ear,
                                on_feedback=self._jam_feedback, on_screen=self._show, on_end=self._band_ended)
         scale = scale_for(style, k, inst)
-        self.speak_dialog("jam_intro", {"style": style, "key": bw.spoken_key(k), "scale": w.scale_name(scale)},
-                          wait=True)
-        self.band.improvise(style, k)
+        self.speak_dialog("jam_intro", {"style": STYLES[style].title(self.lang), "key": bw.spoken_key(k),
+                                        "scale": w.scale_name(scale)}, wait=True)
+        self.band.improvise(style, k, tempo=tempo)
         self._keep_active()
 
     def _jam_feedback(self, dialog: str, data: dict):
@@ -516,13 +737,24 @@ class MusicTeacherSkill(ConversationalSkill):
             return
         self.speak_dialog(dialog, data)
         self._keep_active()
-        if len(band.turns) >= JAM_TURNS:
+        if len(band.turns) >= max(1, self.setting("jam_turns")):
             band.finish()
+
+    def _along_feedback(self, dialog: str, data: dict):
+        if self.band:
+            self.speak_dialog(dialog, data)
+            self._keep_active()
 
     def _band_ended(self, band: BandLesson):
         if self.band is not band:
             return
         self.band = None
+        if band.mode == "demo":
+            if self.demo_offer:
+                self._run(self._offer_jam, "style_jam_ask")
+            else:
+                self.gui.release()
+            return
         self.gui.release()
         if band.mode == "along" and band.song:
             self.speak_dialog("song_end", {"tune": band.song.title}, wait=True)
@@ -652,13 +884,13 @@ class MusicTeacherSkill(ConversationalSkill):
             self.save_progress(p)
             if asked == "course":
                 self.course(inst)
+            elif asked == "jam_wish":
+                self.start_wished_jam(inst)
             else:
                 self.route(f"{asked} {utterance}")
             return
         if self.band:
-            jam = self.band.jam
-            if jam:
-                jam.change(tempo=round(jam.state.tempo * (1.12 if what == "faster" else 0.89)))
+            self.band.faster(1.12 if what == "faster" else 0.89)
             self.speak_dialog("ok")
             return
         if what == "together":
@@ -706,6 +938,7 @@ class MusicTeacherSkill(ConversationalSkill):
         self.tuning = False
         self.asking_band = False
         self.asked_instrument = None
+        self.jam_wish = None
         self.song = None
         self._send("ovos.midi.stop", {"source": self.skill_id})
 

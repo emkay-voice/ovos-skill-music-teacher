@@ -72,5 +72,28 @@
  "wrong": "Ia-ia",
  "tune_low": "baxuegi",
  "tune_high": "altuegi",
- "tune_ok": "afinatuta"
+ "tune_ok": "afinatuta",
+ "count": {
+  "2": "bi",
+  "3": "hiru",
+  "4": "lau"
+ },
+ "counting": {
+  "2": "bat, bi",
+  "3": "bat, bi, hiru",
+  "4": "bat, bi, hiru, lau"
+ },
+ "rows": {
+  "kick": "bonboa",
+  "snare": "kaxa",
+  "cymbal": "platera",
+  "percussion": "perkusioa",
+  "chords": "akordeak",
+  "clave": "klabea",
+  "cowbell": "joarea",
+  "maracas": "marakak",
+  "conga": "konga",
+  "timbales": "timbalak"
+ },
+ "beats_a_minute": "{tempo} minutuko"
 }

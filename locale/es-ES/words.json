@@ -72,5 +72,28 @@
  "wrong": "Casi",
  "tune_low": "baja",
  "tune_high": "alta",
- "tune_ok": "afinada"
+ "tune_ok": "afinada",
+ "count": {
+  "2": "dos",
+  "3": "tres",
+  "4": "cuatro"
+ },
+ "counting": {
+  "2": "uno, dos",
+  "3": "uno, dos, tres",
+  "4": "uno, dos, tres, cuatro"
+ },
+ "rows": {
+  "kick": "bombo",
+  "snare": "caja",
+  "cymbal": "platillo",
+  "percussion": "percusión",
+  "chords": "acordes",
+  "clave": "clave",
+  "cowbell": "cencerro",
+  "maracas": "maracas",
+  "conga": "conga",
+  "timbales": "timbales"
+ },
+ "beats_a_minute": "{tempo} por minuto"
 }
