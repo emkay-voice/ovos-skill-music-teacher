@@ -39,6 +39,19 @@ def page(parts: list[str], title: str = "", heading: str = "", status: str = "",
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
 
 
+#: left-handed: the fretboard and chord charts drawn the other way round (as the player sees them)
+MIRROR = False
+
+
+def _mx(x: float) -> float:
+    return W - x if MIRROR else x
+
+
+def _rx(x: float, width: float) -> float:
+    """A rectangle's left edge, mirrored or not."""
+    return W - x - width if MIRROR else x
+
+
 # ------------------------------------------------------------------ piano
 _WHITE = (0, 2, 4, 5, 7, 9, 11)
 
@@ -105,41 +118,42 @@ def fretboard(dots: list, strings: list[str], top: float = 300, first: int = 0, 
     def y_of(s):
         return top + (n - 1 - s) * gap
 
-    out.append(f'<rect x="{left}" y="{top - 20}" width="{right - left}" height="{height + 40}" rx="10" fill="#3a2a1c"/>')
+    out.append(f'<rect x="{_rx(left, right - left):.1f}" y="{top - 20}" width="{right - left}" height="{height + 40}" '
+               f'rx="10" fill="#3a2a1c"/>')
     for k in range(frets + 1):
         x = left + k * fw
         width = 12 if first == 0 and k == 0 else 4
-        out.append(f'<rect x="{x - width / 2:.1f}" y="{top - 20}" width="{width}" height="{height + 40}" '
+        out.append(f'<rect x="{_rx(x - width / 2, width):.1f}" y="{top - 20}" width="{width}" height="{height + 40}" '
                    f'fill="{"#e8e0d0" if width > 4 else "#9a9a9a"}"/>')
         fret = first + k
         if k < frets and fret + 1 in (3, 5, 7, 9, 15, 17):
-            out.append(f'<circle cx="{x + fw / 2:.1f}" cy="{top + height / 2:.1f}" r="12" fill="#6b5640"/>')
+            out.append(f'<circle cx="{_mx(x + fw / 2):.1f}" cy="{top + height / 2:.1f}" r="12" fill="#6b5640"/>')
         if k < frets and fret + 1 == 12:
             for dy in (-gap, gap):
-                out.append(f'<circle cx="{x + fw / 2:.1f}" cy="{top + height / 2 + dy:.1f}" r="12" fill="#6b5640"/>')
+                out.append(f'<circle cx="{_mx(x + fw / 2):.1f}" cy="{top + height / 2 + dy:.1f}" r="12" fill="#6b5640"/>')
         if k < frets:
-            out.append(_t(x + fw / 2, top + height + 64, fret + 1, 26, DIM))
+            out.append(_t(_mx(x + fw / 2), top + height + 64, fret + 1, 26, DIM))
     for s in range(n):
         y = y_of(s)
-        out.append(f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" stroke="#d9d2c0" '
+        out.append(f'<line x1="{_mx(left)}" y1="{y:.1f}" x2="{_mx(right)}" y2="{y:.1f}" stroke="#d9d2c0" '
                    f'stroke-width="{1.5 + (n - 1 - (n - 1 - s)) * 0.0 + (n - s) * 0.7:.1f}"/>')
-        out.append(_t(34, y + 12, strings[s], 34, FG, "bold"))
+        out.append(_t(_mx(34), y + 12, strings[s], 34, FG, "bold"))
     for s, fret, label, kind in dots:
         y = y_of(s)
         if fret == 0:
             cx = left - 8
-            out.append(f'<circle cx="{cx - 26:.1f}" cy="{y:.1f}" r="22" fill="none" stroke="{COLOR.get(kind, LIT)}" '
+            out.append(f'<circle cx="{_mx(cx - 26):.1f}" cy="{y:.1f}" r="22" fill="none" stroke="{COLOR.get(kind, LIT)}" '
                        f'stroke-width="5"/>')
             if label:
-                out.append(_t(cx - 26, y + 9, label, 24, COLOR.get(kind, LIT), "bold"))
+                out.append(_t(_mx(cx - 26), y + 9, label, 24, COLOR.get(kind, LIT), "bold"))
             continue
         k = fret - first
         if not 1 <= k <= frets:
             continue
         cx = left + (k - 0.5) * fw
-        out.append(f'<circle cx="{cx:.1f}" cy="{y:.1f}" r="30" fill="{COLOR.get(kind, LIT)}"/>')
+        out.append(f'<circle cx="{_mx(cx):.1f}" cy="{y:.1f}" r="30" fill="{COLOR.get(kind, LIT)}"/>')
         if label:
-            out.append(_t(cx, y + 11, label, 30, "#101418", "bold"))
+            out.append(_t(_mx(cx), y + 11, label, 30, "#101418", "bold"))
     return out
 
 
@@ -157,14 +171,14 @@ def chord_chart(strings_frets: tuple, barre: int, names: list[str], top: float =
     fh = 130
     out = []
     if first == 1:
-        out.append(f'<rect x="{left - 6}" y="{top - 14}" width="{width + 12}" height="14" fill="{FG}"/>')
+        out.append(f'<rect x="{_rx(left - 6, width + 12):.1f}" y="{top - 14}" width="{width + 12}" height="14" fill="{FG}"/>')
     else:
-        out.append(_t(left - 70, top + fh / 2 + 14, f"{first}", 44, FG, "bold"))
+        out.append(_t(_mx(left - 70), top + fh / 2 + 14, f"{first}", 44, FG, "bold"))
     for k in range(frets_shown + 1):
         y = top + k * fh
         out.append(f'<line x1="{left}" y1="{y}" x2="{left + width}" y2="{y}" stroke="{DIM}" stroke-width="4"/>')
     for s in range(n):
-        x = left + s * gap
+        x = _mx(left + s * gap)
         col = COLOR.get(marks.get(s), "#d9d2c0")
         out.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{top + frets_shown * fh}" stroke="{col}" '
                    f'stroke-width="{6 - s * 0.6:.1f}"/>')
@@ -173,11 +187,11 @@ def chord_chart(strings_frets: tuple, barre: int, names: list[str], top: float =
         bs = [s for s, (f, g) in enumerate(strings_frets) if f == barre and g == 1]
         if len(bs) >= 2:
             y = top + (barre - first + 0.5) * fh
-            x1, x2 = left + min(bs) * gap, left + max(bs) * gap
+            x1, x2 = sorted((_mx(left + min(bs) * gap), _mx(left + max(bs) * gap)))
             out.append(f'<rect x="{x1 - 30:.1f}" y="{y - 30:.1f}" width="{x2 - x1 + 60:.1f}" height="60" rx="30" '
                        f'fill="{LIT}"/>')
     for s, (fret, finger) in enumerate(strings_frets):
-        x = left + s * gap
+        x = _mx(left + s * gap)
         if fret is None:
             out.append(_t(x, top - 34, "✕", 44, BAD, "bold"))
             continue

@@ -95,5 +95,28 @@
   "conga": "Conga",
   "timbales": "Timbales"
  },
- "beats_a_minute": "{tempo} pro Minute"
+ "beats_a_minute": "{tempo} pro Minute",
+ "reading": "Notenlesen",
+ "rhythm": "Rhythmus",
+ "topics": {
+  "staff": "Das Notensystem",
+  "treble": "Violinschlüssel",
+  "bass": "Bassschlüssel",
+  "values": "Notenwerte",
+  "rests": "Pausen",
+  "time": "Taktarten",
+  "dots": "Punkte und Bögen",
+  "accidentals": "Kreuz und b",
+  "keys": "Vorzeichen"
+ },
+ "ear": "Gehörtraining",
+ "updown": {
+  "higher": "höher",
+  "lower": "tiefer",
+  "same": "derselbe Ton"
+ },
+ "majmin": {
+  "major": "Dur",
+  "minor": "Moll"
+ }
 }

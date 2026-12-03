@@ -17,6 +17,8 @@
     "hurrengo ikasgaia",
     "zer musika mota da reggaea",
     "zein tonutan dago abesti hau",
+    "irakatsi musika irakurtzen",
+    "entrenatu nire belarria",
     "zer irakats diezadakezu"
   ],
   "tags": [
@@ -26,7 +28,9 @@
     "piano",
     "guitar",
     "bass",
-    "rhythm"
+    "rhythm",
+    "sheet-music",
+    "ear-training"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

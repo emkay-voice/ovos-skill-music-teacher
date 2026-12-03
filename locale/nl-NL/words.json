@@ -95,5 +95,28 @@
   "conga": "conga",
   "timbales": "timbales"
  },
- "beats_a_minute": "{tempo} per minuut"
+ "beats_a_minute": "{tempo} per minuut",
+ "reading": "Noten lezen",
+ "rhythm": "Ritme",
+ "topics": {
+  "staff": "De notenbalk",
+  "treble": "Vioolsleutel",
+  "bass": "Bassleutel",
+  "values": "Nootwaarden",
+  "rests": "Rusten",
+  "time": "Maatsoorten",
+  "dots": "Punten en bogen",
+  "accidentals": "Kruisen en mollen",
+  "keys": "Voortekening"
+ },
+ "ear": "Gehoortraining",
+ "updown": {
+  "higher": "hoger",
+  "lower": "lager",
+  "same": "dezelfde toon"
+ },
+ "majmin": {
+  "major": "majeur",
+  "minor": "mineur"
+ }
 }

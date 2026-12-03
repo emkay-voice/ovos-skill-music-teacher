@@ -95,5 +95,28 @@
   "conga": "conga",
   "timbales": "timbales"
  },
- "beats_a_minute": "{tempo} per minut"
+ "beats_a_minute": "{tempo} per minut",
+ "reading": "Lectura musical",
+ "rhythm": "Ritme",
+ "topics": {
+  "staff": "El pentagrama",
+  "treble": "Clau de sol",
+  "bass": "Clau de fa",
+  "values": "Les figures",
+  "rests": "Els silencis",
+  "time": "Els compassos",
+  "dots": "Punts i lligadures",
+  "accidentals": "Sostinguts i bemolls",
+  "keys": "L'armadura"
+ },
+ "ear": "Oïda musical",
+ "updown": {
+  "higher": "més aguda",
+  "lower": "més greu",
+  "same": "la mateixa nota"
+ },
+ "majmin": {
+  "major": "major",
+  "minor": "menor"
+ }
 }

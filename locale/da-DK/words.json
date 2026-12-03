@@ -95,5 +95,28 @@
   "conga": "conga",
   "timbales": "timbales"
  },
- "beats_a_minute": "{tempo} i minuttet"
+ "beats_a_minute": "{tempo} i minuttet",
+ "reading": "Nodelæsning",
+ "rhythm": "Rytme",
+ "topics": {
+  "staff": "Nodesystemet",
+  "treble": "G-nøglen",
+  "bass": "F-nøglen",
+  "values": "Nodeværdier",
+  "rests": "Pauser",
+  "time": "Taktarter",
+  "dots": "Prikker og buer",
+  "accidentals": "Kryds og b",
+  "keys": "Fortegn"
+ },
+ "ear": "Gehørtræning",
+ "updown": {
+  "higher": "højere",
+  "lower": "dybere",
+  "same": "den samme tone"
+ },
+ "majmin": {
+  "major": "dur",
+  "minor": "mol"
+ }
 }

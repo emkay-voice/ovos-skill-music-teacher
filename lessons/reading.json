@@ -1,0 +1,20 @@
+{
+ "about": "Reading music: the staff, the clefs, note lengths, rests, time signatures, dots and ties, sharps and flats, key signatures - then songs read from the notes. Played on your own instrument.",
+ "steps": [
+  {"do": "read", "topic": "staff"},
+  {"do": "read", "topic": "treble"},
+  {"do": "song", "tune": "ode_to_joy", "notation": true},
+  {"do": "read", "topic": "values"},
+  {"do": "read", "topic": "rests"},
+  {"do": "song", "tune": "twinkle", "notation": true},
+  {"do": "read", "topic": "time"},
+  {"do": "song", "tune": "amazing_grace", "notation": true},
+  {"do": "read", "topic": "dots"},
+  {"do": "song", "tune": "happy_birthday", "notation": true},
+  {"do": "read", "topic": "bass"},
+  {"do": "read", "topic": "accidentals"},
+  {"do": "read", "topic": "keys"},
+  {"do": "song", "tune": "greensleeves", "notation": true},
+  {"do": "song", "tune": "silent_night", "notation": true}
+ ]
+}

@@ -95,5 +95,28 @@
   "conga": "konga",
   "timbales": "timbalak"
  },
- "beats_a_minute": "{tempo} minutuko"
+ "beats_a_minute": "{tempo} minutuko",
+ "reading": "Musika irakurketa",
+ "rhythm": "Erritmoa",
+ "topics": {
+  "staff": "Pentagrama",
+  "treble": "Sol giltza",
+  "bass": "Fa giltza",
+  "values": "Irudiak",
+  "rests": "Isiluneak",
+  "time": "Konpasak",
+  "dots": "Puntuak eta loturak",
+  "accidentals": "Diesak eta bemolak",
+  "keys": "Armadura"
+ },
+ "ear": "Musika belarria",
+ "updown": {
+  "higher": "altuagoa",
+  "lower": "baxuagoa",
+  "same": "nota bera"
+ },
+ "majmin": {
+  "major": "maiorra",
+  "minor": "minorra"
+ }
 }

@@ -95,5 +95,28 @@
   "conga": "conga",
   "timbales": "timbales"
  },
- "beats_a_minute": "{tempo} a minute"
+ "beats_a_minute": "{tempo} a minute",
+ "reading": "Reading music",
+ "rhythm": "Rhythm",
+ "topics": {
+  "staff": "The staff",
+  "treble": "Treble clef",
+  "bass": "Bass clef",
+  "values": "Note lengths",
+  "rests": "Rests",
+  "time": "Time signatures",
+  "dots": "Dots and ties",
+  "accidentals": "Sharps and flats",
+  "keys": "Key signatures"
+ },
+ "ear": "Ear training",
+ "updown": {
+  "higher": "higher",
+  "lower": "lower",
+  "same": "the same note"
+ },
+ "majmin": {
+  "major": "major",
+  "minor": "minor"
+ }
 }

@@ -37,5 +37,13 @@
  "mt.set.rounds": "Giri quando suoni una canzone con la band",
  "mt.set.faster": "Un po' più veloce a ogni giro",
  "mt.set.turns": "I tuoi turni nell'improvvisazione",
- "mt.set.examples": "Citare brani famosi quando parla di uno stile"
+ "mt.set.examples": "Citare brani famosi quando parla di uno stile",
+ "mt.inst.reading": "Lettura musicale",
+ "mt.next.read": "Prossimo: lettura musicale",
+ "mt.how.6": "«insegnami a leggere la musica», il corso di lettura: pentagramma, chiavi, figure, tempi e armature, e canzoni lette dallo spartito",
+ "mt.set.notation": "Mostra le canzoni come spartito",
+ "mt.inst.ear": "Orecchio musicale",
+ "mt.next.ear": "Prossimo: orecchio musicale",
+ "mt.how.7": "«allena il mio orecchio»: più acuta o più grave, maggiore o minore, e brevi melodie da risuonare",
+ "mt.set.left": "Mancino (il manico disegnato al contrario)"
 }

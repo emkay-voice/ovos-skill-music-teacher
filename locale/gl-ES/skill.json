@@ -17,6 +17,8 @@
     "seguinte lección",
     "que tipo de música é o reggae",
     "en que tonalidade está esta canción",
+    "ensíname a ler música",
+    "adestra o meu oído",
     "que me podes ensinar"
   ],
   "tags": [
@@ -26,7 +28,9 @@
     "piano",
     "guitar",
     "bass",
-    "rhythm"
+    "rhythm",
+    "sheet-music",
+    "ear-training"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

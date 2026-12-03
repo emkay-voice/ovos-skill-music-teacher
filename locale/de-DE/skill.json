@@ -17,6 +17,8 @@
     "nächste Lektion",
     "was für Musik ist Reggae",
     "in welcher Tonart ist dieses Lied",
+    "bring mir Noten lesen bei",
+    "trainiere mein Gehör",
     "was kannst du mir beibringen"
   ],
   "tags": [
@@ -26,7 +28,9 @@
     "piano",
     "guitar",
     "bass",
-    "rhythm"
+    "rhythm",
+    "sheet-music",
+    "ear-training"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

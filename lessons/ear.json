@@ -1,0 +1,12 @@
+{
+ "about": "Ear training: higher or lower, major or minor, and short tunes played back on your instrument - nothing on the screen to give it away.",
+ "steps": [
+  {"do": "ear", "quiz": "updown"},
+  {"do": "ear", "quiz": "playback", "notes": 2},
+  {"do": "ear", "quiz": "majmin"},
+  {"do": "ear", "quiz": "playback", "notes": 3},
+  {"do": "ear", "quiz": "updown", "close": true},
+  {"do": "ear", "quiz": "majmin"},
+  {"do": "ear", "quiz": "playback", "notes": 4}
+ ]
+}

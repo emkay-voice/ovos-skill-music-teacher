@@ -37,5 +37,13 @@
  "mt.set.rounds": "Vueltas al tocar una canción con la banda",
  "mt.set.faster": "Un poco más rápido en cada vuelta",
  "mt.set.turns": "Tus turnos al improvisar",
- "mt.set.examples": "Nombrar canciones famosas al hablar de un estilo"
+ "mt.set.examples": "Nombrar canciones famosas al hablar de un estilo",
+ "mt.inst.reading": "Lectura musical",
+ "mt.next.read": "Siguiente: lectura musical",
+ "mt.how.6": "«enséñame a leer música», el curso de lectura: pentagrama, claves, figuras, compases y armaduras, y canciones leídas en partitura",
+ "mt.set.notation": "Mostrar las canciones en partitura",
+ "mt.inst.ear": "Oído musical",
+ "mt.next.ear": "Siguiente: oído musical",
+ "mt.how.7": "«entrena mi oído»: más aguda o más grave, mayor o menor, y melodías cortas para repetir",
+ "mt.set.left": "Zurdo (el mástil dibujado al revés)"
 }

@@ -23,6 +23,11 @@ that wasn't.
                                         while the band plays it - and a jam in it
 "what key is this song in?"             put music on: it says the style, the key
                                         and the tempo - and you can jam along
+"teach me to read music"                real sheet music: the staff, clefs, note
+                                        lengths, time and key signatures - and songs
+                                        read from the notes while the band plays
+"train my ear"                          higher or lower, major or minor, and short
+                                        tunes to play back by ear
 "tune my guitar"                        string by string, with a needle
 "music lesson" / "next lesson"          the course for your instrument, a lesson at a
                                         time - it remembers where you are
@@ -31,7 +36,7 @@ that wasn't.
 "lær mig c-dur-skalaen på klaver"       (Danish)
 "hvordan tager jeg a-mol på guitar", "stem min bas", "næste lektion",
 "hvad er vals for en musik?", "hvilken toneart er den her sang i?",
-"hvilke stilarter kender du?"
+"hvilke stilarter kender du?", "lær mig at læse noder", "træn mit gehør"
 ```
 
 While a lesson is on: "again" (or "ready"), "play it", "slower", "next",
@@ -103,6 +108,26 @@ key, the tempo, whether it is counted in three or four - and what that style
 is. Then it offers to jam along, in that style and key, with the scale that
 fits lit on your instrument. It is a guess from the sound (worked out with
 ovos-skill-jamband's listening), and is said as one.
+
+**Reading music** - "teach me to read music": a course of its own, played
+on your instrument. Real sheet music on the screen - a staff, clefs, notes,
+rests, beams, sharps and flats - each topic shown, explained and played,
+the notes lit as they sound: the staff, the treble clef, how long notes
+last, rests, time signatures (the band playing in four, in three as a
+waltz, in two as a polka), dots and ties, the bass clef, sharps and flats,
+key signatures. After each, a quiz: a note on the staff - play it (nothing
+is played first; it's for reading); or a rhythm - clap it, or play it on
+any note, after a bar counted in, and it says which note came early or
+late. In between, songs read from the notes: a piece at a time, then the
+whole song with the band, the cursor moving along the bars on the beat.
+Any song can be shown as sheet music (a setting).
+
+![The treble clef, a note to read, and Happy Birthday read with the band](docs/reading.png)
+
+**Ear training** - "train my ear": two notes - higher, lower or the same?
+A chord - major or minor? (answered by voice), and short tunes played to
+you to play back on your instrument, with nothing on the screen to give
+them away.
 
 **Tuning** - guitar or bass, string by string from the lowest: "A bit low -
 tighten it a little." The screen has a needle, in cents.
@@ -180,6 +205,8 @@ The settings (also in `settings.json`):
 | `along_faster` | true | a little faster each time round |
 | `jam_turns` | 6 | your turns in a jam, then the ending |
 | `style_examples` | true | famous songs named when it tells about a style |
+| `notation` | false | songs shown as sheet music (the reading course always does) |
+| `left_handed` | false | the fretboard and chord charts drawn the other way round |
 
 On the bus:
 
@@ -191,6 +218,12 @@ On the bus:
 | `ovos.music_teacher.style.play` | `id` ("waltz") | `ok` - the band plays it, its rhythm on the screen |
 | `ovos.music_teacher.stop` | | `ok` |
 
+## Credits
+
+The music symbols (clefs, notes, rests, accidentals) are glyphs from
+Steinberg's Bravura font, under the SIL Open Font License - see
+[GLYPHS-OFL.txt](GLYPHS-OFL.txt).
+
 ## Development
 
 See [DEVELOPMENT.md](DEVELOPMENT.md).
@@ -199,4 +232,4 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 **Education**
 
 ## Tags
-#music #learning #piano #guitar #bass #tuner #scales #chords #jam #midi #rhythm #musicstyles
+#music #learning #piano #guitar #bass #tuner #scales #chords #jam #midi #rhythm #musicstyles #sheetmusic #eartraining

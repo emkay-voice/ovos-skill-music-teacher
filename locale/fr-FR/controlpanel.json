@@ -37,5 +37,13 @@
  "mt.set.rounds": "Tours quand tu joues une chanson avec le groupe",
  "mt.set.faster": "Un peu plus vite à chaque tour",
  "mt.set.turns": "Tes tours en improvisant",
- "mt.set.examples": "Citer des morceaux connus en présentant un style"
+ "mt.set.examples": "Citer des morceaux connus en présentant un style",
+ "mt.inst.reading": "Lecture musicale",
+ "mt.next.read": "Ensuite : lecture musicale",
+ "mt.how.6": "« apprends-moi à lire la musique », le cours de lecture : portée, clés, durées, mesures et armures, et des chansons lues sur la partition",
+ "mt.set.notation": "Afficher les chansons en partition",
+ "mt.inst.ear": "Oreille musicale",
+ "mt.next.ear": "Ensuite : oreille musicale",
+ "mt.how.7": "« entraîne mon oreille » : plus aigu ou plus grave, majeur ou mineur, et de courtes mélodies à rejouer",
+ "mt.set.left": "Gaucher (le manche dessiné dans l'autre sens)"
 }

@@ -37,5 +37,13 @@
  "mt.set.rounds": "Itzuliak abesti bat bandarekin jotzean",
  "mt.set.faster": "Itzuli bakoitzean apur bat azkarrago",
  "mt.set.turns": "Zure txandak inprobisatzean",
- "mt.set.examples": "Abesti ezagunak aipatu estilo bati buruz hitz egitean"
+ "mt.set.examples": "Abesti ezagunak aipatu estilo bati buruz hitz egitean",
+ "mt.inst.reading": "Musika irakurketa",
+ "mt.next.read": "Hurrengoa: musika irakurketa",
+ "mt.how.6": "«irakatsi musika irakurtzen», irakurketa ikastaroa: pentagrama, giltzak, irudiak, konpasak eta armadurak, eta partituratik irakurritako abestiak",
+ "mt.set.notation": "Erakutsi abestiak partitura gisa",
+ "mt.inst.ear": "Musika belarria",
+ "mt.next.ear": "Hurrengoa: musika belarria",
+ "mt.how.7": "«entrenatu nire belarria»: altuagoa ala baxuagoa, maiorra ala minorra, eta errepikatzeko doinu laburrak",
+ "mt.set.left": "Ezkertia (mastila alderantziz marraztuta)"
 }

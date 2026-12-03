@@ -37,5 +37,13 @@
  "mt.set.rounds": "Keren rond als je een liedje met de band speelt",
  "mt.set.faster": "Elke ronde een beetje sneller",
  "mt.set.turns": "Jouw beurten bij het jammen",
- "mt.set.examples": "Bekende liedjes noemen bij een stijl"
+ "mt.set.examples": "Bekende liedjes noemen bij een stijl",
+ "mt.inst.reading": "Noten lezen",
+ "mt.next.read": "Volgende: noten lezen",
+ "mt.how.6": "“leer me noten lezen”, de notencursus: notenbalk, sleutels, nootwaarden, maatsoorten en voortekening - en liedjes van blad gelezen",
+ "mt.set.notation": "Liedjes als bladmuziek tonen",
+ "mt.inst.ear": "Gehoortraining",
+ "mt.next.ear": "Volgende: gehoortraining",
+ "mt.how.7": "“train mijn gehoor”: hoger of lager, majeur of mineur, en korte melodietjes om na te spelen",
+ "mt.set.left": "Linkshandig (de hals andersom getekend)"
 }

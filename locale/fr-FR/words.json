@@ -95,5 +95,28 @@
   "conga": "conga",
   "timbales": "timbales"
  },
- "beats_a_minute": "{tempo} par minute"
+ "beats_a_minute": "{tempo} par minute",
+ "reading": "Lecture musicale",
+ "rhythm": "Rythme",
+ "topics": {
+  "staff": "La portée",
+  "treble": "Clé de sol",
+  "bass": "Clé de fa",
+  "values": "Les durées",
+  "rests": "Les silences",
+  "time": "Les mesures",
+  "dots": "Points et liaisons",
+  "accidentals": "Dièses et bémols",
+  "keys": "L'armure"
+ },
+ "ear": "Oreille musicale",
+ "updown": {
+  "higher": "plus aiguë",
+  "lower": "plus grave",
+  "same": "la même note"
+ },
+ "majmin": {
+  "major": "majeur",
+  "minor": "mineur"
+ }
 }

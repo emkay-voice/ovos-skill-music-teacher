@@ -95,5 +95,28 @@
   "conga": "conga",
   "timbales": "timbales"
  },
- "beats_a_minute": "{tempo} por minuto"
+ "beats_a_minute": "{tempo} por minuto",
+ "reading": "Lectura musical",
+ "rhythm": "Ritmo",
+ "topics": {
+  "staff": "O pentagrama",
+  "treble": "Clave de sol",
+  "bass": "Clave de fa",
+  "values": "As figuras",
+  "rests": "Os silencios",
+  "time": "Os compases",
+  "dots": "Puntos e ligaduras",
+  "accidentals": "Sostidos e bemoles",
+  "keys": "A armadura"
+ },
+ "ear": "Oído musical",
+ "updown": {
+  "higher": "máis aguda",
+  "lower": "máis grave",
+  "same": "a mesma nota"
+ },
+ "majmin": {
+  "major": "maior",
+  "minor": "menor"
+ }
 }

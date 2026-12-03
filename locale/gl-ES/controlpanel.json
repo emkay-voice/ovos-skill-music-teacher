@@ -37,5 +37,13 @@
  "mt.set.rounds": "Voltas ao tocar unha canción coa banda",
  "mt.set.faster": "Un pouco máis rápido en cada volta",
  "mt.set.turns": "As túas quendas ao improvisar",
- "mt.set.examples": "Citar cancións coñecidas ao falar dun estilo"
+ "mt.set.examples": "Citar cancións coñecidas ao falar dun estilo",
+ "mt.inst.reading": "Lectura musical",
+ "mt.next.read": "Despois: lectura musical",
+ "mt.how.6": "«ensíname a ler música», o curso de lectura: pentagrama, claves, figuras, compases e armaduras, e cancións lidas na partitura",
+ "mt.set.notation": "Amosar as cancións en partitura",
+ "mt.inst.ear": "Oído musical",
+ "mt.next.ear": "Despois: oído musical",
+ "mt.how.7": "«adestra o meu oído»: máis aguda ou máis grave, maior ou menor, e melodías curtas para repetir",
+ "mt.set.left": "Zurdo (o mástil debuxado ao revés)"
 }

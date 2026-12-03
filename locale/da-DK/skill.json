@@ -17,6 +17,8 @@
     "næste lektion",
     "hvad er reggae for en musik",
     "hvilken toneart er den her sang i",
+    "lær mig at læse noder",
+    "træn mit øre",
     "hvad kan du lære mig"
   ],
   "tags": [
@@ -26,7 +28,9 @@
     "piano",
     "guitar",
     "bass",
-    "rhythm"
+    "rhythm",
+    "sheet-music",
+    "ear-training"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

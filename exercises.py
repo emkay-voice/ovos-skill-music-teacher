@@ -312,7 +312,28 @@ class PhraseExercise(Exercise):
         end = max(b + d for b, _, d in self.notes)
         return end * 60.0 / tempo + 0.6
 
+    notation = None                    # (meter, tonic, minor): shown as sheet music
+
+    def notation_view(self, status="", status_kind="", title="") -> str:
+        from . import notation as N
+        meter, tonic, minor = self.notation
+        up = 12 if self.inst.fretted else 0            # guitar and bass are written an octave up
+        n_bars = max(1, int(-(-max(b + d for b, _, d in self.notes) // meter)))
+        bars = [[] for _ in range(n_bars)]
+        marks = {}
+        for i, (b, p, d) in enumerate(self.notes):
+            bar = min(n_bars - 1, int(b // meter))
+            bars[bar].append((b - bar * meter, p + up, d))
+            if self.marks and i < len(self.marks):
+                marks[(bar, b - bar * meter)] = "ok" if self.marks[i] else "bad"
+        st = N.Staff(bars, meter, tonic, minor, sp=30 if n_bars <= 2 else 24)
+        parts = st.draw(50, 470, 980, marks=marks)
+        parts += S.note_row(self.labels(), self.marks, y=860)
+        return S.page(parts, title or self.title, f"{self.part}/{self.parts}", status, status_kind)
+
     def view(self, status="", status_kind="", title=""):
+        if self.notation:
+            return self.notation_view(status, status_kind, title)
         labels = self.labels()
         heading = f"{self.part}/{self.parts}"
         title = title or self.title

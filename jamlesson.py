@@ -79,6 +79,7 @@ class BandLesson:
         self.on_screen = on_screen              # (svg data url)
         self.on_end = on_end
         self.on_beat = on_beat                  # (bar, beat): a demo's beat, as it comes
+        self.notation = False                   # a song along: shown as sheet music, a cursor on the beat
         self.jam: Jam | None = None
         self.mode = ""
         self.scale: Scale | None = None
@@ -204,6 +205,30 @@ class BandLesson:
             threading.Thread(target=self._listen_turn, args=(bar, jam.bar_seconds * TURN, jam), daemon=True).start()
         self._show_improvise(bar, chord, next_chord)
 
+    def _sheet_beats(self, bar, jam):
+        """The song as sheet music, two bars at a time, the cursor moving a beat at a time."""
+        from . import notation as N
+        song = self.song
+        meter = song.mel.meter
+        first = bar - bar % 2
+        up = 12 if self.inst.fretted else 0
+        bars = [[(b, p + song.shift + up, d) for b, p, d in song.mel.in_bar(first + i)] for i in range(2)]
+        chords = [chord_label(c, self.w) if c else "" for c in (self.state_chord(first + i) for i in range(2))]
+        title = f"{song.title} · {min(self.rounds, bar // self.round_bars + 1)}/{self.rounds}"
+        step = jam.bar_seconds / meter
+        t0 = time.time()
+        for beat in range(meter):
+            if self.jam is not jam:
+                return
+            st = N.Staff(bars, meter, song.key.tonic, song.key.minor, sp=30)
+            parts = st.draw(50, 470, 980, now=(bar - first) * meter + beat, chords=chords)
+            self.on_screen(S.page(parts, title, ""))
+            time.sleep(max(0.0, t0 + (beat + 1) * step - time.time()))
+
+    def state_chord(self, bar: int):
+        chords = self.jam.state.chords if self.jam else []
+        return chords[bar % len(chords)] if chords else None
+
     def _beats(self, bar, jam):
         meter = jam.state.style.meter
         step = jam.bar_seconds / meter
@@ -267,6 +292,9 @@ class BandLesson:
         if not self.on_screen or not self.song:
             return
         song = self.song
+        if self.notation and song.mode != "chords" and self.jam:
+            threading.Thread(target=self._sheet_beats, args=(bar, self.jam), daemon=True).start()
+            return
         title = f"{song.title} · {min(self.rounds, bar // self.round_bars + 1)}/{self.rounds}"
         t = Chord(chord.root, chord.quality)
         if song.mode == "chords":

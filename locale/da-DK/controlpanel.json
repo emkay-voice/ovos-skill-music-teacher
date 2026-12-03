@@ -37,5 +37,13 @@
  "mt.set.rounds": "Gange rundt når du spiller en sang med bandet",
  "mt.set.faster": "Lidt hurtigere for hver gang rundt",
  "mt.set.turns": "Dine ture når I jammer",
- "mt.set.examples": "Nævn kendte sange når den fortæller om en stilart"
+ "mt.set.examples": "Nævn kendte sange når den fortæller om en stilart",
+ "mt.inst.reading": "Nodelæsning",
+ "mt.next.read": "Næste: nodelæsning",
+ "mt.how.6": "“lær mig at læse noder”, nodekurset: nodesystemet, nøgler, nodeværdier, taktarter og fortegn - og sange læst fra noderne",
+ "mt.set.notation": "Vis sange som noder",
+ "mt.inst.ear": "Gehørtræning",
+ "mt.next.ear": "Næste: gehørtræning",
+ "mt.how.7": "“træn mit gehør”: højere eller dybere, dur eller mol, og små melodier at spille tilbage",
+ "mt.set.left": "Venstrehåndet (gribebrættet tegnet den anden vej)"
 }

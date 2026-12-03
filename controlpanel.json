@@ -19,7 +19,9 @@
     "mt.how.2",
     "mt.how.3",
     "mt.how.4",
-    "mt.how.5"
+    "mt.how.5",
+    "mt.how.6",
+    "mt.how.7"
    ]
   },
   {
@@ -157,6 +159,18 @@
      "label": "mt.set.examples",
      "type": "checkbox",
      "default": true
+    },
+    {
+     "name": "notation",
+     "label": "mt.set.notation",
+     "type": "checkbox",
+     "default": false
+    },
+    {
+     "name": "left_handed",
+     "label": "mt.set.left",
+     "type": "checkbox",
+     "default": false
     }
    ]
   }

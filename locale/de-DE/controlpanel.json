@@ -37,5 +37,13 @@
  "mt.set.rounds": "Durchgänge, wenn du ein Lied mit der Band spielst",
  "mt.set.faster": "Mit jedem Durchgang etwas schneller",
  "mt.set.turns": "Deine Runden beim Jammen",
- "mt.set.examples": "Bekannte Lieder nennen, wenn es von einem Stil erzählt"
+ "mt.set.examples": "Bekannte Lieder nennen, wenn es von einem Stil erzählt",
+ "mt.inst.reading": "Notenlesen",
+ "mt.next.read": "Als Nächstes: Notenlesen",
+ "mt.how.6": "„bring mir Noten lesen bei“, der Notenkurs: Notensystem, Schlüssel, Notenwerte, Taktarten und Vorzeichen - und Lieder aus Noten gelesen",
+ "mt.set.notation": "Lieder als Noten zeigen",
+ "mt.inst.ear": "Gehörtraining",
+ "mt.next.ear": "Als Nächstes: Gehörtraining",
+ "mt.how.7": "„trainiere mein Gehör“: höher oder tiefer, Dur oder Moll, und kleine Melodien zum Nachspielen",
+ "mt.set.left": "Linkshänder (Griffbrett andersherum)"
 }

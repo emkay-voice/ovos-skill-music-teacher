@@ -37,5 +37,13 @@
  "mt.set.rounds": "Voltes quan toques una cançó amb la banda",
  "mt.set.faster": "Una mica més ràpid a cada volta",
  "mt.set.turns": "Els teus torns improvisant",
- "mt.set.examples": "Esmentar cançons conegudes en parlar d'un estil"
+ "mt.set.examples": "Esmentar cançons conegudes en parlar d'un estil",
+ "mt.inst.reading": "Lectura musical",
+ "mt.next.read": "Després: lectura musical",
+ "mt.how.6": "«ensenya'm a llegir música», el curs de lectura: pentagrama, claus, figures, compassos i armadures, i cançons llegides a la partitura",
+ "mt.set.notation": "Mostra les cançons en partitura",
+ "mt.inst.ear": "Oïda musical",
+ "mt.next.ear": "Després: oïda musical",
+ "mt.how.7": "«entrena la meva orella»: més aguda o més greu, major o menor, i melodies curtes per repetir",
+ "mt.set.left": "Esquerrà (el mànec dibuixat a l'inrevés)"
 }

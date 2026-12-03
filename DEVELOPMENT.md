@@ -96,3 +96,22 @@ needs a line in `EXAMPLES` and its two sentences in each `styles.json`.
 "Listen to this song" records through the listener (as a lesson does) and hands
 the sound to `ovos_skill_jamband.analyse` - tempo, three or four, key and a
 guess at the style.
+
+## Sheet music
+
+`notation.py` engraves sheet music as SVG: a staff, clef, key and time
+signatures, notes with stems, flags and beams (short notes in one beat beamed),
+dots, ties, rests filling the bars, accidentals against the key (spelled the way
+the key has them), ledger lines and chord symbols. Spacing is by time, a little
+squeezed for long notes, so a cursor can run along with the band
+(`Staff.x_of(beat)`). The symbols are Bravura glyphs (`glyphs.json`, SIL OFL - see
+GLYPHS-OFL.txt), drawn as paths so nothing needs a music font.
+
+`reading.py` is the reading course's content: each topic is pages (a sentence -
+`read_*.dialog` - a picture, and what it sounds like) and a quiz: a note to read
+and play, or a rhythm to clap. A clapped rhythm is found with the jam band's onset
+detection and lined up with the count-in heard through the microphone (or, from a
+MIDI keyboard, with the first key), then paired note by note with what was asked.
+
+`ear.py` is ear training: higher or lower, major or minor (answered by voice), and
+tunes to play back (a phrase exercise that hides its notes).

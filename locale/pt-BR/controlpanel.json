@@ -37,5 +37,13 @@
  "mt.set.rounds": "Voltas ao tocar uma música com a banda",
  "mt.set.faster": "Um pouco mais rápido a cada volta",
  "mt.set.turns": "Suas vezes ao improvisar",
- "mt.set.examples": "Citar músicas conhecidas ao falar de um estilo"
+ "mt.set.examples": "Citar músicas conhecidas ao falar de um estilo",
+ "mt.inst.reading": "Leitura musical",
+ "mt.next.read": "Próximo: leitura musical",
+ "mt.how.6": "“me ensina a ler música”, o curso de leitura: pauta, claves, figuras, compassos e armaduras, e músicas lidas na partitura",
+ "mt.set.notation": "Mostrar as canções em partitura",
+ "mt.inst.ear": "Ouvido musical",
+ "mt.next.ear": "Próximo: ouvido musical",
+ "mt.how.7": "“treine meu ouvido”: mais aguda ou mais grave, maior ou menor, e pequenas melodias para repetir",
+ "mt.set.left": "Canhoto (o braço desenhado ao contrário)"
 }

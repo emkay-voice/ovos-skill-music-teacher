@@ -270,7 +270,8 @@ def test_the_page_lists_every_course(skill):
     d = answered(skill)
     assert d["instrument"] == "guitar" and d["midi"] == "builtin"
     courses = {c["id"]: c for c in d["items"]}
-    assert set(courses) == {"piano", "guitar", "bass"}
+    assert set(courses) == {"piano", "guitar", "bass", "reading", "ear"}
+    assert courses["reading"]["next"] == "read"
     guitar = courses["guitar"]
     assert guitar["done"] == 2 and guitar["total"] == len(skill.course_steps("guitar"))
     assert guitar["next"] == skill.course_steps("guitar")[2]["do"]

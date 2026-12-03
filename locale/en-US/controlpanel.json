@@ -37,5 +37,13 @@
  "mt.set.rounds": "Times round when you play a song with the band",
  "mt.set.faster": "A little faster each time round",
  "mt.set.turns": "Your turns when jamming",
- "mt.set.examples": "Name famous songs when telling about a style"
+ "mt.set.examples": "Name famous songs when telling about a style",
+ "mt.inst.reading": "Reading music",
+ "mt.next.read": "Next: reading music",
+ "mt.how.6": "“teach me to read music”, the reading course: the staff, clefs, note lengths, time and key signatures - and songs read from the notes",
+ "mt.set.notation": "Show songs as sheet music",
+ "mt.inst.ear": "Ear training",
+ "mt.next.ear": "Next: ear training",
+ "mt.how.7": "“train my ear”: higher or lower, major or minor, and short tunes to play back",
+ "mt.set.left": "Left-handed (the fretboard drawn the other way)"
 }
