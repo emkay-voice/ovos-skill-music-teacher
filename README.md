@@ -28,6 +28,8 @@ that wasn't.
                                         read from the notes while the band plays
 "train my ear"                          higher or lower, major or minor, and short
                                         tunes to play back by ear
+"teach me to sing"                      singing: matching notes, scales, singing
+                                        back, songs - any octave counts
 "tune my guitar"                        string by string, with a needle
 "music lesson" / "next lesson"          the course for your instrument, a lesson at a
                                         time - it remembers where you are
@@ -36,11 +38,14 @@ that wasn't.
 "lær mig c-dur-skalaen på klaver"       (Danish)
 "hvordan tager jeg a-mol på guitar", "stem min bas", "næste lektion",
 "hvad er vals for en musik?", "hvilken toneart er den her sang i?",
-"hvilke stilarter kender du?", "lær mig at læse noder", "træn mit gehør"
+"hvilke stilarter kender du?", "lær mig at læse noder", "træn mit gehør",
+"lær mig at synge"
 ```
 
 While a lesson is on: "again" (or "ready"), "play it", "slower", "next",
-"enough".
+"pause" and "continue", "enough". When it plays an example, the keys, frets
+or notes light up one by one as they sound; and before your turn it counts
+a bar in with clicks, so you start on the beat (a setting).
 
 It was made for [Emkay](https://github.com/emkay-voice/emkay), and works on
 any OpenVoiceOS with a screen (or without one: everything is also said).
@@ -129,6 +134,11 @@ A chord - major or minor? (answered by voice), and short tunes played to
 you to play back on your instrument, with nothing on the screen to give
 them away.
 
+**Singing** - "teach me to sing": your voice as the instrument. Match a
+note, sing a scale, sing back two, three, four notes, then songs a piece at a
+time and with the band. It listens for the note's name, so any octave counts -
+it suits every voice.
+
 **Tuning** - guitar or bass, string by string from the lowest: "A bit low -
 tighten it a little." The screen has a needle, in cents.
 
@@ -191,7 +201,8 @@ The skill brings its own page for [ovos-control-panel](https://github.com/OpenVo
 (`controlpanel.json`, under *Music*): what to say to start, the instrument you
 practise, whether there is a MIDI instrument to play the examples, each
 course with how many lessons are done and what comes next (with a button to
-start a course again), every music style with what it is, how it is counted
+start a course again), every lesson of every course with a button that starts
+it on the device, every music style with what it is, how it is counted
 and famous songs in it - with a button to hear the band play it - and a stop
 button. In all of Emkay's languages.
 
@@ -207,6 +218,7 @@ The settings (also in `settings.json`):
 | `style_examples` | true | famous songs named when it tells about a style |
 | `notation` | false | songs shown as sheet music (the reading course always does) |
 | `left_handed` | false | the fretboard and chord charts drawn the other way round |
+| `count_in` | true | a bar of clicks before your turn, so you start on the beat |
 
 On the bus:
 
@@ -214,6 +226,8 @@ On the bus:
 |---|---|---|
 | `ovos.music_teacher.courses` | | each course: `done`, `total`, `next` |
 | `ovos.music_teacher.course.reset` | `id` ("piano") | the courses |
+| `ovos.music_teacher.lessons` | | every lesson: `id` ("piano:4"), `name`, `course`, `done`, `next` |
+| `ovos.music_teacher.lesson.start` | `id` | `ok` - the lesson starts on the device, and the course goes on from it |
 | `ovos.music_teacher.styles` | | each style: `name`, `text` (what it is), `meter`, `tempo`, `examples` |
 | `ovos.music_teacher.style.play` | `id` ("waltz") | `ok` - the band plays it, its rhythm on the screen |
 | `ovos.music_teacher.stop` | | `ok` |
@@ -232,4 +246,4 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 **Education**
 
 ## Tags
-#music #learning #piano #guitar #bass #tuner #scales #chords #jam #midi #rhythm #musicstyles #sheetmusic #eartraining
+#music #learning #piano #guitar #bass #tuner #scales #chords #jam #midi #rhythm #musicstyles #sheetmusic #eartraining #singing

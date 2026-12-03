@@ -45,5 +45,11 @@
  "mt.inst.ear": "Oído musical",
  "mt.next.ear": "Despois: oído musical",
  "mt.how.7": "«adestra o meu oído»: máis aguda ou máis grave, maior ou menor, e melodías curtas para repetir",
- "mt.set.left": "Zurdo (o mástil debuxado ao revés)"
+ "mt.set.left": "Zurdo (o mástil debuxado ao revés)",
+ "mt.lessons": "Leccións",
+ "mt.lesson.start": "Comezar",
+ "mt.lesson.started": "Iniciada no dispositivo.",
+ "mt.lesson.meta": "{course} · lección {n}",
+ "mt.inst.voice": "Canto",
+ "mt.how.8": "«ensíname a cantar»: o curso de canto: afinar notas, escalas, repetir cantando, cancións"
 }

@@ -270,7 +270,7 @@ def test_the_page_lists_every_course(skill):
     d = answered(skill)
     assert d["instrument"] == "guitar" and d["midi"] == "builtin"
     courses = {c["id"]: c for c in d["items"]}
-    assert set(courses) == {"piano", "guitar", "bass", "reading", "ear"}
+    assert set(courses) == {"piano", "guitar", "bass", "voice", "reading", "ear"}
     assert courses["reading"]["next"] == "read"
     guitar = courses["guitar"]
     assert guitar["done"] == 2 and guitar["total"] == len(skill.course_steps("guitar"))
@@ -321,7 +321,8 @@ def test_the_page_only_sends_what_the_skill_handles():
             for v in o:
                 walk(v)
     walk(page)
-    assert sent == {"ovos.music_teacher.courses", "ovos.music_teacher.course.reset", "ovos.music_teacher.styles",
+    assert sent == {"ovos.music_teacher.courses", "ovos.music_teacher.course.reset", "ovos.music_teacher.lessons",
+                    "ovos.music_teacher.lesson.start", "ovos.music_teacher.styles",
                     "ovos.music_teacher.style.play", "ovos.music_teacher.stop"}
     # every text the page uses is there in every language
     used = set()
@@ -442,3 +443,49 @@ def test_heard_nothing(skill):
     skill.handle_listen(MagicMock(data={"utterance": "what key is this song in"}))
     done(skill)
     assert said(skill) == ["listen_music", "heard_nothing"]
+
+
+def test_every_lesson_on_the_page_and_started_from_it(skill):
+    skill.handle_lessons_list(Message("ovos.music_teacher.lessons"))
+    items = answered(skill)["items"]
+    assert {i["id"].split(":")[0] for i in items} == {"piano", "guitar", "bass", "voice", "reading", "ear"}
+    names = [i["name"] for i in items]
+    assert "1. Scale: C major" in names and "1. Tuning" in names and any("Song: Ode to Joy" in n for n in names)
+    assert any(n.endswith("Treble clef") for n in names) and "1. Higher or lower" in names
+    assert all(not n.endswith((". scale", ". chord", ". song", ". read", ". ear")) for n in names)
+    skill.speak = MagicMock()
+    skill.handle_lesson_start(Message("ovos.music_teacher.lesson.start", {"id": "piano:4"}))
+    assert any(c[0][0].data == {"ok": True} for c in skill.bus.emit.call_args_list)
+    assert skill.step and skill.step["tune"] == "ode_to_joy" and skill.progress()["done_piano"] == 4
+    skill.stop_activity()
+
+
+def test_pause_and_continue(skill):
+    skill.speak = MagicMock()
+    skill.goes.extend([Heard()] * 5)
+    from ovos_skill_music_teacher.exercises import ScaleExercise
+    skill.start_exercises("piano", [ScaleExercise(I.PIANO, skill.words(), Scale(0, "major"))])
+    time.sleep(0.5)
+    assert skill.understand("pause") == "pause"
+    skill.do("pause")
+    assert skill.paused and "paused" in said(skill) and skill.busy
+    assert skill.understand("next") is None and skill.understand("continue") == "resume"
+    skill.do("resume")
+    assert skill.paused is None and skill.current
+    skill.stop_activity()
+
+
+def test_singing(skill):
+    from ovos_skill_music_teacher.exercises import ScaleExercise
+    from ovos_skill_music_teacher.songs import Song
+    v = I.INSTRUMENTS["voice"]
+    ex = ScaleExercise(v, skill.words(), Scale(0, "major"))
+    assert ex.explain()[0] == "scale_voice" and all(f == 0 for _, f in ex.places)
+    song = Song("ode_to_joy", v, skill.words())
+    assert song.mode == "melody" and song.pieces()
+    assert skill.words().instrument("teach me to sing") == "voice"
+    assert skill.words().instrument("tune my bass") == "bass"
+    skill.speak = MagicMock()
+    teach(skill, "teach me to sing")
+    assert skill.step and skill.step["course"] == "voice"
+    skill.stop_activity()

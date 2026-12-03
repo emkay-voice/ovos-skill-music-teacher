@@ -45,5 +45,11 @@
  "mt.inst.ear": "Musika belarria",
  "mt.next.ear": "Hurrengoa: musika belarria",
  "mt.how.7": "«entrenatu nire belarria»: altuagoa ala baxuagoa, maiorra ala minorra, eta errepikatzeko doinu laburrak",
- "mt.set.left": "Ezkertia (mastila alderantziz marraztuta)"
+ "mt.set.left": "Ezkertia (mastila alderantziz marraztuta)",
+ "mt.lessons": "Ikasgaiak",
+ "mt.lesson.start": "Hasi",
+ "mt.lesson.started": "Gailuan hasi da.",
+ "mt.lesson.meta": "{course} · {n}. ikasgaia",
+ "mt.inst.voice": "Kantua",
+ "mt.how.8": "«irakatsi abesten»: kantu ikastaroa: notak asmatu, eskalak, errepikatu abestuz, abestiak"
 }

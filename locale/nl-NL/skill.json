@@ -19,6 +19,7 @@
     "in welke toonsoort is dit liedje",
     "leer me noten lezen",
     "train mijn gehoor",
+    "leer me zingen",
     "wat kun je me leren"
   ],
   "tags": [
@@ -30,7 +31,8 @@
     "bass",
     "rhythm",
     "sheet-music",
-    "ear-training"
+    "ear-training",
+    "singing"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

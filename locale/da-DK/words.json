@@ -2,7 +2,8 @@
  "instrument": {
   "piano": "klaver",
   "guitar": "guitar",
-  "bass": "bas"
+  "bass": "bas",
+  "voice": "stemme"
  },
  "scale": {
   "major": "{note}-dur",
@@ -118,5 +119,15 @@
  "majmin": {
   "major": "dur",
   "minor": "mol"
+ },
+ "lessons": {
+  "tune": "Stemning",
+  "jam": "Jam: {style}",
+  "song": "Sang: {tune}",
+  "chord": "Akkorder: {chords}",
+  "ear_updown": "Højere eller dybere",
+  "ear_majmin": "Dur eller mol",
+  "ear_playback": "Spil det tilbage: {n} toner",
+  "scale": "Skala: {scale}"
  }
 }

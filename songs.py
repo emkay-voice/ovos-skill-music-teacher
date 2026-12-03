@@ -54,7 +54,7 @@ class Song:
             self.key = Key(key, self.key.minor)
         self.shift = I.octave_for(self.mel.pitches(), inst)
         self.title = T.title(tune_id, words.lang)
-        self.mode = "melody" if inst.name == "piano" or (melody and inst.name != "bass") else \
+        self.mode = "melody" if inst.name in ("piano", "voice") or (melody and inst.name != "bass") else \
             ("chords" if inst.name == "guitar" else "line")
 
     def teacher_chords(self) -> list[Chord]:

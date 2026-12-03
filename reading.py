@@ -248,6 +248,10 @@ class RhythmExercise(Exercise):
     def view(self, status="", status_kind="", title="", now: float | None = None):
         st = N.Staff(self.bars, self.meter, sp=30)
         marks = {}
+        if self.playing is not None:                   # the note sounding now
+            starts = [(b, beat) for b, bar in enumerate(self.bars) for beat, _, _ in sorted(bar)]
+            if self.playing < len(starts):
+                marks[starts[self.playing]] = "lit"
         if self.marks:
             i = 0
             for b, bar in enumerate(self.bars):
@@ -280,6 +284,9 @@ class RhythmExercise(Exercise):
 
     def example_seconds(self, tempo: int = 84) -> float:
         return self.count_in_seconds(tempo) + self.length * 60.0 / tempo + 0.6
+
+    def onset_times(self, tempo: int = 84) -> list[float]:
+        return [self.count_in_seconds(tempo) + o * 60.0 / tempo for o in self.onsets]
 
     tempo = 84
 

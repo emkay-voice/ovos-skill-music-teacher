@@ -19,6 +19,7 @@
     "en quina tonalitat és aquesta cançó",
     "ensenya'm a llegir música",
     "entrena la meva orella",
+    "ensenya'm a cantar",
     "què em pots ensenyar"
   ],
   "tags": [
@@ -30,7 +31,8 @@
     "bass",
     "rhythm",
     "sheet-music",
-    "ear-training"
+    "ear-training",
+    "singing"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

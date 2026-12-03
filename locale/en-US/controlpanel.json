@@ -45,5 +45,11 @@
  "mt.inst.ear": "Ear training",
  "mt.next.ear": "Next: ear training",
  "mt.how.7": "“train my ear”: higher or lower, major or minor, and short tunes to play back",
- "mt.set.left": "Left-handed (the fretboard drawn the other way)"
+ "mt.set.left": "Left-handed (the fretboard drawn the other way)",
+ "mt.lessons": "Lessons",
+ "mt.lesson.start": "Start",
+ "mt.lesson.started": "Started on the device.",
+ "mt.lesson.meta": "{course} · lesson {n}",
+ "mt.inst.voice": "Singing",
+ "mt.how.8": "“teach me to sing”: the singing course - matching notes, scales, singing back, songs"
 }

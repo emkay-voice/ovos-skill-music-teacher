@@ -45,5 +45,11 @@
  "mt.inst.ear": "Gehörtraining",
  "mt.next.ear": "Als Nächstes: Gehörtraining",
  "mt.how.7": "„trainiere mein Gehör“: höher oder tiefer, Dur oder Moll, und kleine Melodien zum Nachspielen",
- "mt.set.left": "Linkshänder (Griffbrett andersherum)"
+ "mt.set.left": "Linkshänder (Griffbrett andersherum)",
+ "mt.lessons": "Lektionen",
+ "mt.lesson.start": "Starten",
+ "mt.lesson.started": "Auf dem Gerät gestartet.",
+ "mt.lesson.meta": "{course} · Lektion {n}",
+ "mt.inst.voice": "Gesang",
+ "mt.how.8": "„bring mir Singen bei“: der Gesangskurs - Töne treffen, Tonleitern, Nachsingen, Lieder"
 }

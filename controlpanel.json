@@ -21,7 +21,8 @@
     "mt.how.4",
     "mt.how.5",
     "mt.how.6",
-    "mt.how.7"
+    "mt.how.7",
+    "mt.how.8"
    ]
   },
   {
@@ -42,6 +43,23 @@
     {
      "text": "mt.midi.none",
      "when": "!midi"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "mt.lessons",
+   "query": "ovos.music_teacher.lessons",
+   "items": "items",
+   "key": "id",
+   "title": "{name}",
+   "text": "{text}",
+   "meta": "mt.lesson.meta",
+   "actions": [
+    {
+     "label": "mt.lesson.start",
+     "send": "ovos.music_teacher.lesson.start",
+     "done": "mt.lesson.started"
     }
    ]
   },
@@ -118,6 +136,10 @@
       {
        "value": "bass",
        "label": "mt.inst.bass"
+      },
+      {
+       "value": "voice",
+       "label": "mt.inst.voice"
       }
      ]
     },

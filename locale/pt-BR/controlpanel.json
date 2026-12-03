@@ -45,5 +45,11 @@
  "mt.inst.ear": "Ouvido musical",
  "mt.next.ear": "Próximo: ouvido musical",
  "mt.how.7": "“treine meu ouvido”: mais aguda ou mais grave, maior ou menor, e pequenas melodias para repetir",
- "mt.set.left": "Canhoto (o braço desenhado ao contrário)"
+ "mt.set.left": "Canhoto (o braço desenhado ao contrário)",
+ "mt.lessons": "Lições",
+ "mt.lesson.start": "Começar",
+ "mt.lesson.started": "Iniciada no dispositivo.",
+ "mt.lesson.meta": "{course} · lição {n}",
+ "mt.inst.voice": "Canto",
+ "mt.how.8": "“ensina-me a cantar”: o curso de canto: afinar notas, escalas, repetir a cantar, canções"
 }

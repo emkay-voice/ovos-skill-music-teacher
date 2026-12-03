@@ -44,8 +44,8 @@ JAM_SCALE = {"blues": "blues", "rock": "minor_pentatonic", "funk": "dorian", "sw
 #: a style's own scale (jamband's names), for a style not above
 BAND_SCALE = {"major_pent": "major_pentatonic", "minor_pent": "minor_pentatonic", "harmonic": "harmonic_minor"}
 #: who plays instead of you, and who solos to give you ideas
-SOLOIST = {"piano": "sax", "guitar": "piano", "bass": "piano"}
-PART = {"piano": "piano", "guitar": "guitar", "bass": "bass"}
+SOLOIST = {"piano": "sax", "guitar": "piano", "bass": "piano", "voice": "piano"}
+PART = {"piano": "piano", "guitar": "guitar", "bass": "bass", "voice": "lead"}
 
 
 def scale_for(style: str, key: Key, inst_name: str) -> Scale:

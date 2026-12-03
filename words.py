@@ -68,7 +68,7 @@ class Words:
     def instrument(self, utterance: str) -> str | None:
         u = f" {clean(utterance)} "
         found = []
-        for name in ("piano", "guitar", "bass"):
+        for name in ("piano", "guitar", "bass", "voice"):
             for w in self.voc.get(name, []):
                 i = u.find(f" {w} ")
                 if i >= 0:

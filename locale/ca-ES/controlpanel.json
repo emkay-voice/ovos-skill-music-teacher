@@ -45,5 +45,11 @@
  "mt.inst.ear": "Oïda musical",
  "mt.next.ear": "Després: oïda musical",
  "mt.how.7": "«entrena la meva orella»: més aguda o més greu, major o menor, i melodies curtes per repetir",
- "mt.set.left": "Esquerrà (el mànec dibuixat a l'inrevés)"
+ "mt.set.left": "Esquerrà (el mànec dibuixat a l'inrevés)",
+ "mt.lessons": "Lliçons",
+ "mt.lesson.start": "Comença",
+ "mt.lesson.started": "Iniciada al dispositiu.",
+ "mt.lesson.meta": "{course} · lliçó {n}",
+ "mt.inst.voice": "Cant",
+ "mt.how.8": "«ensenya'm a cantar»: el curs de cant: afinar notes, escales, repetir cantant, cançons"
 }

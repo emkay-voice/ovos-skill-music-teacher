@@ -45,5 +45,11 @@
  "mt.inst.ear": "Gehørtræning",
  "mt.next.ear": "Næste: gehørtræning",
  "mt.how.7": "“træn mit gehør”: højere eller dybere, dur eller mol, og små melodier at spille tilbage",
- "mt.set.left": "Venstrehåndet (gribebrættet tegnet den anden vej)"
+ "mt.set.left": "Venstrehåndet (gribebrættet tegnet den anden vej)",
+ "mt.lessons": "Lektioner",
+ "mt.lesson.start": "Start",
+ "mt.lesson.started": "Startet på enheden.",
+ "mt.lesson.meta": "{course} · lektion {n}",
+ "mt.inst.voice": "Sang",
+ "mt.how.8": "“lær mig at synge”: sangkurset - ram tonen, skalaer, syng efter, sange"
 }

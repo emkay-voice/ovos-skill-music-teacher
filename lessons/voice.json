@@ -1,0 +1,16 @@
+{
+ "about": "Singing: matching a note, scales, singing back what you hear, and songs - then the songs with the band. Any octave counts, so it suits every voice.",
+ "steps": [
+  {"do": "ear", "quiz": "playback", "notes": 1},
+  {"do": "scale", "key": "C"},
+  {"do": "ear", "quiz": "playback", "notes": 2},
+  {"do": "song", "tune": "mary_lamb"},
+  {"do": "ear", "quiz": "playback", "notes": 3},
+  {"do": "song", "tune": "ode_to_joy"},
+  {"do": "scale", "key": "A", "scale": "minor"},
+  {"do": "song", "tune": "amazing_grace"},
+  {"do": "song", "tune": "frere_jacques"},
+  {"do": "ear", "quiz": "playback", "notes": 4},
+  {"do": "song", "tune": "silent_night"}
+ ]
+}

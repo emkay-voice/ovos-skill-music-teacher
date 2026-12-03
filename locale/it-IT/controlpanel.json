@@ -45,5 +45,11 @@
  "mt.inst.ear": "Orecchio musicale",
  "mt.next.ear": "Prossimo: orecchio musicale",
  "mt.how.7": "«allena il mio orecchio»: più acuta o più grave, maggiore o minore, e brevi melodie da risuonare",
- "mt.set.left": "Mancino (il manico disegnato al contrario)"
+ "mt.set.left": "Mancino (il manico disegnato al contrario)",
+ "mt.lessons": "Lezioni",
+ "mt.lesson.start": "Inizia",
+ "mt.lesson.started": "Avviata sul dispositivo.",
+ "mt.lesson.meta": "{course} · lezione {n}",
+ "mt.inst.voice": "Canto",
+ "mt.how.8": "«insegnami a cantare»: il corso di canto: intonare le note, scale, ripetere cantando, canzoni"
 }

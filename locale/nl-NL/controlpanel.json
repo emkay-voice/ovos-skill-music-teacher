@@ -45,5 +45,11 @@
  "mt.inst.ear": "Gehoortraining",
  "mt.next.ear": "Volgende: gehoortraining",
  "mt.how.7": "“train mijn gehoor”: hoger of lager, majeur of mineur, en korte melodietjes om na te spelen",
- "mt.set.left": "Linkshandig (de hals andersom getekend)"
+ "mt.set.left": "Linkshandig (de hals andersom getekend)",
+ "mt.lessons": "Lessen",
+ "mt.lesson.start": "Starten",
+ "mt.lesson.started": "Gestart op het apparaat.",
+ "mt.lesson.meta": "{course} · les {n}",
+ "mt.inst.voice": "Zingen",
+ "mt.how.8": "“leer me zingen”: de zangcursus - tonen raken, toonladders, nazingen, liedjes"
 }

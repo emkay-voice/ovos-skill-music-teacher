@@ -61,6 +61,18 @@ class Exercise:
     def example_seconds(self, tempo: int = EXAMPLE_TEMPO) -> float:
         return len(self.asked()) * 60.0 / tempo + 0.8
 
+    #: while an example plays: the note sounding now (lit, the others dimmed)
+    playing: int | None = None
+
+    def onset_times(self, tempo: int = EXAMPLE_TEMPO) -> list[float]:
+        """When each note of the example starts (seconds) - to light it then."""
+        return [i * 60.0 / tempo for i in range(len(self.asked()))] if self.sequence else []
+
+    def _kind_now(self, i: int, kind: str) -> str:
+        if self.playing is None:
+            return kind
+        return kind if i == self.playing else "dim"
+
     # what is said
     def explain(self) -> tuple[str, dict]:
         raise NotImplementedError
@@ -107,11 +119,12 @@ class Exercise:
             mark = marks[i] if marks and i < len(marks) else None
             kind = "ok" if mark is True else "bad" if mark is False else \
                 ("root" if self.asked()[i] % 12 == self.root_pc else "note")
-            if (s, f) not in kinds or kind == "bad":
+            kind = self._kind_now(i, kind)
+            if (s, f) not in kinds or kind == "bad" or (self.playing == i):
                 kinds[(s, f)] = (str(g) if finger_labels and g else (labels[i] if not g else str(g)), kind)
         dots = [(s, f, lab, kind) for (s, f), (lab, kind) in kinds.items()]
         parts = S.fretboard(dots, self.w.string_letters(self.inst), first=first, frets=span)
-        parts += S.note_row(labels, marks)
+        parts += S.note_row(labels, marks, current=self.playing)
         return S.page(parts, title, heading, status, status_kind)
 
     root_pc = 0
@@ -128,6 +141,9 @@ class ScaleExercise(Exercise):
         self.root_pc = scale.tonic
         if inst.fretted:
             self.places = I.fretted_scale(scale, inst)
+            self._notes = [n for n, _ in self.places]
+        elif inst.name == "voice":                      # sung: no fingers
+            self.places = [(n, 0) for n in scale.notes(60)]
             self._notes = [n for n, _ in self.places]
         else:
             self.places = I.piano_scale(scale, 60)
@@ -156,8 +172,10 @@ class ScaleExercise(Exercise):
         for i, (n, finger) in enumerate(self.places):
             mark = marks[i] if marks and i < len(marks) else None
             kind = "ok" if mark is True else "bad" if mark is False else ("root" if n % 12 == self.root_pc else "note")
-            keys[n] = (labels[i], finger, kind)
-        parts = S.keyboard(keys) + S.note_row(labels, marks)
+            kind = self._kind_now(i, kind)
+            if n not in keys or self.playing == i:
+                keys[n] = (labels[i], finger, kind)
+        parts = S.keyboard(keys) + S.note_row(labels, marks, current=self.playing)
         return S.page(parts, title, self.symbol, status, status_kind)
 
     def explain(self):
@@ -165,6 +183,8 @@ class ScaleExercise(Exercise):
         if self.inst.fretted:
             s, fret, _ = self.places[0][1]
             return "scale_fretted", {"scale": self.name, "notes": notes, "where": self.w.place(self.inst, s, fret)}
+        if self.inst.name == "voice":
+            return "scale_voice", {"scale": self.name, "notes": notes}
         has_fingers = any(f for _, f in self.places)
         return ("scale_piano" if has_fingers else "scale_piano_free"), {"scale": self.name, "notes": notes}
 
@@ -312,6 +332,9 @@ class PhraseExercise(Exercise):
         end = max(b + d for b, _, d in self.notes)
         return end * 60.0 / tempo + 0.6
 
+    def onset_times(self, tempo: int = EXAMPLE_TEMPO) -> list[float]:
+        return [b * 60.0 / tempo for b, _, _ in self.notes]
+
     notation = None                    # (meter, tonic, minor): shown as sheet music
 
     def notation_view(self, status="", status_kind="", title="") -> str:
@@ -327,8 +350,9 @@ class PhraseExercise(Exercise):
             if self.marks and i < len(self.marks):
                 marks[(bar, b - bar * meter)] = "ok" if self.marks[i] else "bad"
         st = N.Staff(bars, meter, tonic, minor, sp=30 if n_bars <= 2 else 24)
-        parts = st.draw(50, 470, 980, marks=marks)
-        parts += S.note_row(self.labels(), self.marks, y=860)
+        now = self.notes[self.playing][0] if self.playing is not None else None
+        parts = st.draw(50, 470, 980, marks=marks, now=now)
+        parts += S.note_row(self.labels(), self.marks, y=860, current=self.playing)
         return S.page(parts, title or self.title, f"{self.part}/{self.parts}", status, status_kind)
 
     def view(self, status="", status_kind="", title=""):
@@ -342,10 +366,10 @@ class PhraseExercise(Exercise):
         keys = {}
         for i, n in enumerate(self.asked()):
             mark = self.marks[i] if self.marks and i < len(self.marks) else None
-            kind = "ok" if mark is True else "bad" if mark is False else "note"
-            if n not in keys or kind == "bad":
+            kind = self._kind_now(i, "ok" if mark is True else "bad" if mark is False else "note")
+            if n not in keys or kind == "bad" or self.playing == i:
                 keys[n] = (labels[i], None, kind)
-        parts = S.keyboard(keys, low=min(self.asked()) - 2) + S.note_row(labels, self.marks)
+        parts = S.keyboard(keys, low=min(self.asked()) - 2) + S.note_row(labels, self.marks, current=self.playing)
         return S.page(parts, title, heading, status, status_kind)
 
     def explain(self):

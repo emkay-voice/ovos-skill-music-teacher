@@ -2,7 +2,8 @@
  "instrument": {
   "piano": "piano",
   "guitar": "gitaar",
-  "bass": "bas"
+  "bass": "bas",
+  "voice": "stem"
  },
  "scale": {
   "major": "{note} groot",
@@ -118,5 +119,15 @@
  "majmin": {
   "major": "majeur",
   "minor": "mineur"
+ },
+ "lessons": {
+  "tune": "Stemmen",
+  "jam": "Jam: {style}",
+  "song": "Liedje: {tune}",
+  "chord": "Akkoorden: {chords}",
+  "ear_updown": "Hoger of lager",
+  "ear_majmin": "Majeur of mineur",
+  "ear_playback": "Naspelen: {n} tonen",
+  "scale": "Toonladder: {scale}"
  }
 }

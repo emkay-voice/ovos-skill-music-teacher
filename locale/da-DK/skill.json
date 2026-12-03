@@ -19,6 +19,7 @@
     "hvilken toneart er den her sang i",
     "lær mig at læse noder",
     "træn mit øre",
+    "lær mig at synge",
     "hvad kan du lære mig"
   ],
   "tags": [
@@ -30,7 +31,8 @@
     "bass",
     "rhythm",
     "sheet-music",
-    "ear-training"
+    "ear-training",
+    "singing"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

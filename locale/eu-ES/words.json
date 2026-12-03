@@ -2,7 +2,8 @@
  "instrument": {
   "piano": "piano",
   "guitar": "gitarra",
-  "bass": "baxu"
+  "bass": "baxu",
+  "voice": "ahotsa"
  },
  "scale": {
   "major": "{note} maior",
@@ -118,5 +119,15 @@
  "majmin": {
   "major": "maiorra",
   "minor": "minorra"
+ },
+ "lessons": {
+  "tune": "Afinatu",
+  "jam": "Inprobisatu: {style}",
+  "song": "Abestia: {tune}",
+  "chord": "Akordeak: {chords}",
+  "ear_updown": "Altuagoa ala baxuagoa",
+  "ear_majmin": "Maiorra ala minorra",
+  "ear_playback": "Errepikatu: {n} nota",
+  "scale": "Eskala: {scale}"
  }
 }

@@ -19,6 +19,7 @@
     "em que tom está esta música",
     "ensina-me a ler música",
     "treina o meu ouvido",
+    "ensina-me a cantar",
     "o que me podes ensinar"
   ],
   "tags": [
@@ -30,7 +31,8 @@
     "bass",
     "rhythm",
     "sheet-music",
-    "ear-training"
+    "ear-training",
+    "singing"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
 }

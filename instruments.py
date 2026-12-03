@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from .theory import Chord, Scale
 
 #: General MIDI sounds for the examples
-PROGRAM = {"piano": 0, "guitar": 25, "bass": 33}
+PROGRAM = {"piano": 0, "guitar": 25, "bass": 33, "voice": 0}     # a singer hears the piano
 
 
 @dataclass(frozen=True)
@@ -30,7 +30,8 @@ class Instrument:
 PIANO = Instrument("piano", low=60)
 GUITAR = Instrument("guitar", (40, 45, 50, 55, 59, 64), low=40)
 BASS = Instrument("bass", (28, 33, 38, 43), low=28)
-INSTRUMENTS = {"piano": PIANO, "guitar": GUITAR, "bass": BASS}
+VOICE = Instrument("voice", low=60)          # sung: any octave counts
+INSTRUMENTS = {"piano": PIANO, "guitar": GUITAR, "bass": BASS, "voice": VOICE}
 
 
 # ------------------------------------------------------------------ piano
@@ -264,7 +265,7 @@ def octave_for(notes: list[int], inst: Instrument) -> int:
     """How many octaves to move a tune (written for voice or piano) so it
     lies well on `inst`: guitar sounds an octave below written; a bass
     plays it two octaves down."""
-    if inst.name == "piano":
+    if inst.name in ("piano", "voice"):
         return 0
     lo = min(notes)
     shift = -12 if inst.name == "guitar" else -24

@@ -2,7 +2,8 @@
  "instrument": {
   "piano": "pianoforte",
   "guitar": "chitarra",
-  "bass": "basso"
+  "bass": "basso",
+  "voice": "voce"
  },
  "scale": {
   "major": "{note} maggiore",
@@ -118,5 +119,15 @@
  "majmin": {
   "major": "maggiore",
   "minor": "minore"
+ },
+ "lessons": {
+  "tune": "Accordare",
+  "jam": "Improvvisare: {style}",
+  "song": "Canzone: {tune}",
+  "chord": "Accordi: {chords}",
+  "ear_updown": "Più acuta o più grave",
+  "ear_majmin": "Maggiore o minore",
+  "ear_playback": "Risuonare: {n} note",
+  "scale": "Scala: {scale}"
  }
 }
