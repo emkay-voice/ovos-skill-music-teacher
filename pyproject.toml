@@ -25,7 +25,7 @@ dependencies = [
     "ovos-workshop>=0.0.15,<10.0.0",
     "numpy",
     "ovos-phal-plugin-midi>=0.1.0",
-    "ovos-skill-jamband>=0.3.0",
+    "ovos-skill-jamband>=0.3.1",
 ]
 
 [project.optional-dependencies]

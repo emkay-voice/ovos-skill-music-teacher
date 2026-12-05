@@ -1,0 +1,133 @@
+{
+ "instrument": {
+  "piano": "piano",
+  "guitar": "gitarr",
+  "bass": "bas",
+  "voice": "röst"
+ },
+ "scale": {
+  "major": "{note}-dur",
+  "minor": "{note}-moll",
+  "harmonic_minor": "{note} harmonisk moll",
+  "dorian": "{note} dorisk",
+  "mixolydian": "{note} mixolydisk",
+  "major_pentatonic": "{note}-dur-pentaton",
+  "minor_pentatonic": "{note}-moll-pentaton",
+  "blues": "{note}-blues"
+ },
+ "scale_heading": {
+  "major": "{note}-dur",
+  "minor": "{note}-moll",
+  "harmonic_minor": "{note} harm. moll",
+  "dorian": "{note} dorisk",
+  "mixolydian": "{note} mixolydisk",
+  "major_pentatonic": "{note}-dur pent.",
+  "minor_pentatonic": "{note}-moll pent.",
+  "blues": "{note}-blues"
+ },
+ "chord": {
+  "maj": "{note}-dur",
+  "min": "{note}-moll",
+  "7": "{note} sju",
+  "maj7": "{note} stor sju",
+  "m7": "{note}-moll sju",
+  "dim": "{note} förminskat",
+  "sus2": "{note} sus två",
+  "sus4": "{note} sus fyra",
+  "6": "{note} sex"
+ },
+ "strings": {
+  "guitar": [
+   "djupa E",
+   "A",
+   "D",
+   "G",
+   "H",
+   "ljusa E"
+  ],
+  "bass": [
+   "E",
+   "A",
+   "D",
+   "G"
+  ]
+ },
+ "fingers": [
+  "tumme",
+  "pekfinger",
+  "långfinger",
+  "ringfinger",
+  "lillfinger"
+ ],
+ "and": "och",
+ "place": "{string}-strängen, {fret}:e bandet",
+ "open_string": "den lösa {string}-strängen",
+ "finger_place": "{finger} på {string}-strängen i {fret}:e bandet",
+ "barre": "lägg pekfingret över alla strängar i {fret}:e bandet",
+ "mute": "Spela inte på {strings}-strängen",
+ "all_open": "alla strängar lösa",
+ "your_turn": "Din tur",
+ "band_turn": "Bandet",
+ "listening": "Jag lyssnar ...",
+ "right": "Rätt!",
+ "wrong": "Inte riktigt",
+ "tune_low": "för låg",
+ "tune_high": "för hög",
+ "tune_ok": "stämd",
+ "count": {
+  "2": "två",
+  "3": "tre",
+  "4": "fyra"
+ },
+ "counting": {
+  "2": "ett, två",
+  "3": "ett, två, tre",
+  "4": "ett, två, tre, fyra"
+ },
+ "rows": {
+  "kick": "bastrumma",
+  "snare": "virvel",
+  "cymbal": "cymbal",
+  "percussion": "slagverk",
+  "chords": "ackord",
+  "clave": "clave",
+  "cowbell": "koskälla",
+  "maracas": "maracas",
+  "conga": "conga",
+  "timbales": "timbales"
+ },
+ "beats_a_minute": "{tempo} i minuten",
+ "reading": "Notläsning",
+ "rhythm": "Rytm",
+ "topics": {
+  "staff": "Notsystemet",
+  "treble": "G-klaven",
+  "bass": "F-klaven",
+  "values": "Notvärden",
+  "rests": "Pauser",
+  "time": "Taktarter",
+  "dots": "Punkter och bågar",
+  "accidentals": "Kors och b",
+  "keys": "Förtecken"
+ },
+ "ear": "Gehörsträning",
+ "updown": {
+  "higher": "högre",
+  "lower": "lägre",
+  "same": "samma ton"
+ },
+ "majmin": {
+  "major": "dur",
+  "minor": "moll"
+ },
+ "lessons": {
+  "tune": "Stämning",
+  "jam": "Jam: {style}",
+  "song": "Låt: {tune}",
+  "chord": "Ackord: {chords}",
+  "ear_updown": "Högre eller lägre",
+  "ear_majmin": "Dur eller moll",
+  "ear_playback": "Spela tillbaka: {n} toner",
+  "scale": "Skala: {scale}"
+ }
+}

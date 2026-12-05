@@ -18,8 +18,8 @@ def fields(text):
     return set(re.findall(r"{(\w+)}", text))
 
 
-def test_twelve_languages():
-    assert len(LOCALES) == 12
+def test_fourteen_languages():
+    assert len(LOCALES) == 14
 
 
 @pytest.mark.parametrize("lang", LOCALES)
@@ -94,6 +94,8 @@ SPOT = {
     "ca-ES": [("la menor", "A:min"), ("re set", "D:7")],
     "gl-ES": [("la menor", "A:min"), ("mi maior", "E:maj")],
     "eu-ES": [("la minor", "A:min"), ("sol zazpi", "G:7")],
+    "sv-SE": [("h-moll", "B:min"), ("fiss sju", "F#:7"), ("b-dur", "Bb:maj")],
+    "nb-NO": [("h-moll", "B:min"), ("fiss sju", "F#:7"), ("ess-dur", "Eb:maj")],
 }
 
 

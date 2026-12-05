@@ -1,0 +1,38 @@
+{
+  "skill_id": "ovos-skill-music-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-music-teacher",
+  "package_name": "ovos-skill-music-teacher",
+  "pip_spec": "ovos-skill-music-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Musiklärare",
+  "description": "Piano-, gitarr- och baslektioner: skalor, ackord, enkla låtar och jam. Visat på skärmen med tangenter eller band och fingrar, spelat för dig, och sedan lyssnar den medan du spelar - genom mikrofonen, eller helt exakt genom ett MIDI-keyboard - och säger vad som var rätt, eller det första felet. Lär dig en låt en del i taget, och spela den sedan med bandet; jamma med bandet i tur och ordning; stäm din gitarr eller bas. En kurs för varje instrument kommer ihåg var du är.",
+  "examples": [
+    "lär mig c-dur-skalan på piano",
+    "hur tar jag a-moll på gitarr",
+    "lär mig Ode till glädjen på piano",
+    "lär mig att jamma en blues i a på gitarr",
+    "stäm min bas",
+    "musiklektion",
+    "nästa lektion",
+    "vad är reggae för musik",
+    "vilken tonart går den här låten i",
+    "lär mig att läsa noter",
+    "träna mitt öra",
+    "lär mig att sjunga",
+    "vad kan du lära mig"
+  ],
+  "tags": [
+    "music",
+    "learning",
+    "education",
+    "piano",
+    "guitar",
+    "bass",
+    "rhythm",
+    "sheet-music",
+    "ear-training",
+    "singing"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png"
+}
