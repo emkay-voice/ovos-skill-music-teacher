@@ -179,7 +179,9 @@ ACCIDENTAL_WORDS = {
     "it": ("diesis", "bemolle"), "pt": ("sustenido", "bemol"), "ca": ("sostingut", "bemoll"),
     "gl": ("sostido", "bemol"), "eu": ("diesa", "bemol"),
 }
-GERMANIC = ("de", "da", "nl")
+GERMANIC = ("de", "da", "nl", "sv", "nb")
+#: Swedish and Norwegian: H and B like Danish, and -iss / -ess (ciss, ess, ass)
+NORDIC = ("sv", "nb")
 LATIN = ("es", "fr", "it", "pt", "ca", "gl", "eu")
 
 
@@ -196,7 +198,7 @@ def written(sp, lang: str) -> str:
     if lang in LATIN:
         name = (SOLFEGE.get(lang) or SOLFEGE_DEFAULT)[letter]
         return name[:1].upper() + name[1:] + sign
-    if lang in ("de", "da") and letter == 6:
+    if lang in ("de", "da") + NORDIC and letter == 6:
         if acc == 0:
             return "H"
         if acc == -1:
@@ -211,17 +213,18 @@ def spoken(sp, lang: str) -> str:
     lang = base_lang(lang)
     if lang in GERMANIC:
         name = LETTERS[letter]
-        if lang in ("de", "da") and letter == 6:
+        if lang in ("de", "da") + NORDIC and letter == 6:
             name = "H" if acc >= 0 else "B"
             acc = acc if acc >= 0 else acc + 1
         elif lang == "nl" and letter == 6 and acc < 0:
             name, acc = "Bes", acc + 1
+        sharp, flat = ("iss", "ess") if lang in NORDIC else ("is", "es")
         if acc > 0:
-            name += "is" * acc
+            name += sharp * acc
         elif acc < 0:
             for _ in range(-acc):
-                name += "s" if name[-1] in "EA" else "es"
-        return name.lower() if lang == "da" else name
+                name += flat[1:] if name[-1] in "EA" else flat
+        return name.lower() if lang in ("da",) + NORDIC else name
     if lang in LATIN:
         name = (SOLFEGE.get(lang) or SOLFEGE_DEFAULT)[letter]
     else:

@@ -1,0 +1,18 @@
+{"utterance": "gehörsträning", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "ear", "machine_generated": true, "needs_manual": true}
+{"utterance": "träna mitt öra", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "ear", "machine_generated": true, "needs_manual": true}
+{"utterance": "musiklektion", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "lesson", "machine_generated": true, "needs_manual": true}
+{"utterance": "ge mig en musiklektion", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "lesson", "machine_generated": true, "needs_manual": true}
+{"utterance": "vad kan du lära mig", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "list", "machine_generated": true, "needs_manual": true}
+{"utterance": "vilka låtar kan jag lära mig", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "list", "machine_generated": true, "needs_manual": true}
+{"utterance": "vilken tonart går den här låten i", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "listen", "machine_generated": true, "needs_manual": true}
+{"utterance": "vilken tonart är det", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "listen", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig att läsa noter", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "read", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig noter", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "read", "machine_generated": true, "needs_manual": true}
+{"utterance": "berätta om reggae musik", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "style", "machine_generated": true, "needs_manual": true}
+{"utterance": "berätta om stilen reggae", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "style", "machine_generated": true, "needs_manual": true}
+{"utterance": "vilka stilar kan du", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "styles", "machine_generated": true, "needs_manual": true}
+{"utterance": "vilka musikstilar kan du", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "styles", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig c-dur-skalan", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "teach", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig att spela c-dur-skalan", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "teach", "machine_generated": true, "needs_manual": true}
+{"utterance": "stäm min gitarr", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "tune", "machine_generated": true, "needs_manual": true}
+{"utterance": "jag behöver stämma min gitarr", "lang": "sv-SE", "skill_id": "ovos-skill-music-teacher.emkay-voice", "intent_label": "tune", "machine_generated": true, "needs_manual": true}
