@@ -1268,6 +1268,10 @@ class MusicTeacherSkill(ConversationalSkill):
     asking_band = False
     after = None
 
+    def can_stop(self, message=None) -> bool:
+        """ovos-workshop 8 asks before it stops a skill: only while a lesson, a tune or the band is on."""
+        return self.busy
+
     def stop(self):
         was = self.busy
         self.stop_activity()
