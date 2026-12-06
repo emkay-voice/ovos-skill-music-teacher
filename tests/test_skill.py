@@ -374,7 +374,7 @@ def test_songs_in_three_are_waltzes(skill):
 
 def test_tell_me_about_a_style(skill):
     skill.speak = MagicMock()
-    skill.ask_yesno = MagicMock(return_value="no")
+    skill.ask_yes_no = MagicMock(return_value="no")
     skill.handle_style(MagicMock(data={"style": "reggae", "utterance": "tell me about reggae music"}))
     done(skill)
     assert said(skill)[:4] == ["style_count", "style_examples", "style_scale", "style_listen"]
@@ -387,13 +387,13 @@ def test_tell_me_about_a_style(skill):
     while skill.band and time.time() - t0 < 30:
         time.sleep(0.1)
     time.sleep(0.3)
-    skill.ask_yesno.assert_called_once()
-    assert skill.ask_yesno.call_args[0][0] == "style_jam_ask"
+    skill.ask_yes_no.assert_called_once()
+    assert skill.ask_yes_no.call_args[0][0] == "style_jam_ask"
 
 
 def test_a_style_and_then_a_jam_in_it(skill):
     skill.speak = MagicMock()
-    skill.ask_yesno = MagicMock(return_value="yes")
+    skill.ask_yes_no = MagicMock(return_value="yes")
     p = skill.progress()
     p["instrument"] = "guitar"
     skill.save_progress(p)
@@ -424,7 +424,7 @@ def test_listen_to_music_and_jam_along(skill):
         x += 0.08 * np.sin(2 * np.pi * f * t)
     skill.goes.append(Heard(audio=(x, sr)))
     skill.speak = MagicMock()
-    skill.ask_yesno = MagicMock(return_value="yes")
+    skill.ask_yes_no = MagicMock(return_value="yes")
     p = skill.progress()
     p["instrument"] = "piano"
     skill.save_progress(p)

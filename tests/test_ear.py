@@ -24,7 +24,7 @@ def test_voice_quiz(skill, monkeypatch):
     monkeypatch.setattr(E, "QUESTIONS", 4)
     skill.speak = MagicMock()
     answers = iter(["higher", "it went down", "the same", "lower"])
-    skill.get_response = MagicMock(side_effect=lambda *a, **k: next(answers))
+    skill.listen_for_answer = MagicMock(side_effect=lambda *a, **k: next(answers))
     monkeypatch.setattr(E, "question_events", lambda kind, notes, beat=0.7: ([], 0.0))
     picks = iter([(60, 62, "higher"), (60, 58, "lower"), (60, 60, "same"), (60, 64, "higher")])
     monkeypatch.setattr(E, "updown", lambda rng, close=False: next(picks))

@@ -51,6 +51,7 @@ from ovos_skill_jamband.music import Key
 from ovos_skill_jamband.styles import STYLES
 from ovos_skill_jamband.words import Words as BandWords
 
+from .asking import Asking
 from . import hearing as H
 from . import instruments as I
 from . import screen as S
@@ -84,7 +85,7 @@ DEMO_BARS = 8                # the band plays a style this long, to hear it
 LISTEN_SECONDS = 10.0        # "listen to this music": this long
 
 
-class MusicTeacherSkill(ConversationalSkill):
+class MusicTeacherSkill(Asking, ConversationalSkill):
 
     def __init__(self, *args, **kwargs):
         self._words: dict = {}
@@ -506,7 +507,7 @@ class MusicTeacherSkill(ConversationalSkill):
                                                 "events": events})
                 if self.stopped.wait(seconds + (self.midi_latency or 0.3)):
                     return
-                reply = self.get_response(f"ear_ask_{quiz}", num_retries=0) or ""
+                reply = self.listen_for_answer(f"ear_ask_{quiz}", num_retries=0) or ""
                 said = next((x for x in words if w.has(reply, "s_" + x if quiz == "majmin" else x)), None)
                 if said or self.stopped.is_set():
                     break
@@ -598,7 +599,7 @@ class MusicTeacherSkill(ConversationalSkill):
         wish = self.jam_wish
         if not wish:
             return
-        answer = self.ask_yesno(dialog, data or {})
+        answer = self.ask_yes_no(dialog, data or {})
         if answer != "yes":
             self.jam_wish = None
             self.gui.release()
@@ -1094,6 +1095,8 @@ class MusicTeacherSkill(ConversationalSkill):
         return bool(self.waiting or self.current or self.band or self.tuning or self.paused)
 
     def can_converse(self, message=None) -> bool:
+        if self.answer_wanted(message):              # a question waits for its answer (asking.py)
+            return True
         if not self.busy:
             return False
         utterances = (message.data.get("utterances") if message else None) or []
@@ -1132,6 +1135,8 @@ class MusicTeacherSkill(ConversationalSkill):
     def converse(self, message=None):
         if message is None:
             return False
+        if self.take_answer(message):
+            return True
         for utterance in message.data.get("utterances") or []:
             what = self.understand(utterance)
             if what:
@@ -1249,6 +1254,7 @@ class MusicTeacherSkill(ConversationalSkill):
     def stop_activity(self):
         S.MIRROR = bool(self.setting("left_handed"))   # the fretboard as a left-handed player sees it
         self.stopped.set()
+        self.wake()                                   # a question waiting now ends
         if self.ear:
             self.ear.cancelled.set()
         band, self.band = self.band, None
@@ -1270,10 +1276,10 @@ class MusicTeacherSkill(ConversationalSkill):
 
     def can_stop(self, message=None) -> bool:
         """ovos-workshop 8 asks before it stops a skill: only while a lesson, a tune or the band is on."""
-        return self.busy
+        return self.busy or self.is_asking()
 
     def stop(self):
-        was = self.busy
+        was = self.busy or self.is_asking()
         self.stop_activity()
         self.step = None
         if was:
