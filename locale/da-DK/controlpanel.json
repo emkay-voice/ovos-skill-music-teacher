@@ -51,5 +51,7 @@
  "mt.lesson.started": "Startet på enheden.",
  "mt.lesson.meta": "{course} · lektion {n}",
  "mt.inst.voice": "Sang",
- "mt.how.8": "“lær mig at synge”: sangkurset - ram tonen, skalaer, syng efter, sange"
+ "mt.how.8": "“lær mig at synge”: sangkurset - ram tonen, skalaer, syng efter, sange",
+ "music-teacher.answer_seconds": "Betænkningstid (sekunder)",
+ "music-teacher.answer_seconds.hint": "Hvor længe der ventes stille på et svar – og lyttes uden vækkeord – før en venlig påmindelse."
 }

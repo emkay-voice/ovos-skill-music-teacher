@@ -51,5 +51,7 @@
  "mt.lesson.started": "Iniciada al dispositiu.",
  "mt.lesson.meta": "{course} · lliçó {n}",
  "mt.inst.voice": "Cant",
- "mt.how.8": "«ensenya'm a cantar»: el curs de cant: afinar notes, escales, repetir cantant, cançons"
+ "mt.how.8": "«ensenya'm a cantar»: el curs de cant: afinar notes, escales, repetir cantant, cançons",
+ "music-teacher.answer_seconds": "Temps per pensar (segons)",
+ "music-teacher.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable."
 }

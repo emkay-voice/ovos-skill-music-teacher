@@ -184,6 +184,11 @@ and Basque - on the screen, when it speaks and when you ask ("a-mol", "la
 menor", "B flat seven"). Corrections from native speakers - and from music
 teachers - are very welcome.
 
+## Time to think
+
+The questions are answered without the
+wake word (`answer_seconds`, 30 seconds) – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening) – but never while the music plays; then the wake word is the way in.
+
 ## Install
 
 ```bash

@@ -51,5 +51,7 @@
  "mt.lesson.started": "Gailuan hasi da.",
  "mt.lesson.meta": "{course} · {n}. ikasgaia",
  "mt.inst.voice": "Kantua",
- "mt.how.8": "«irakatsi abesten»: kantu ikastaroa: notak asmatu, eskalak, errepikatu abestuz, abestiak"
+ "mt.how.8": "«irakatsi abesten»: kantu ikastaroa: notak asmatu, eskalak, errepikatu abestuz, abestiak",
+ "music-teacher.answer_seconds": "Pentsatzeko denbora (segundoak)",
+ "music-teacher.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik."
 }

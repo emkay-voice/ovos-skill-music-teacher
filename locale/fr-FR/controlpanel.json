@@ -51,5 +51,7 @@
  "mt.lesson.started": "Lancée sur l'appareil.",
  "mt.lesson.meta": "{course} · leçon {n}",
  "mt.inst.voice": "Chant",
- "mt.how.8": "« apprends-moi à chanter » : le cours de chant : justesse, gammes, chanter en écho, chansons"
+ "mt.how.8": "« apprends-moi à chanter » : le cours de chant : justesse, gammes, chanter en écho, chansons",
+ "music-teacher.answer_seconds": "Temps de réflexion (secondes)",
+ "music-teacher.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel."
 }

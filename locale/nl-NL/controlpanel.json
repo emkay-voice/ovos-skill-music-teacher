@@ -51,5 +51,7 @@
  "mt.lesson.started": "Gestart op het apparaat.",
  "mt.lesson.meta": "{course} · les {n}",
  "mt.inst.voice": "Zingen",
- "mt.how.8": "“leer me zingen”: de zangcursus - tonen raken, toonladders, nazingen, liedjes"
+ "mt.how.8": "“leer me zingen”: de zangcursus - tonen raken, toonladders, nazingen, liedjes",
+ "music-teacher.answer_seconds": "Bedenktijd (seconden)",
+ "music-teacher.answer_seconds.hint": "Hoe lang er stil op een antwoord wordt gewacht – luisterend zonder activeringswoord – voor een vriendelijke herinnering."
 }

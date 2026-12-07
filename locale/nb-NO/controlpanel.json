@@ -51,5 +51,7 @@
  "mt.lesson.started": "Startet på enheten.",
  "mt.lesson.meta": "{course} · leksjon {n}",
  "mt.inst.voice": "Sang",
- "mt.how.8": "«lær meg å synge»: sangkurset - treff tonen, skalaer, syng etter, sanger"
+ "mt.how.8": "«lær meg å synge»: sangkurset - treff tonen, skalaer, syng etter, sanger",
+ "music-teacher.answer_seconds": "Betenkningstid (sekunder)",
+ "music-teacher.answer_seconds.hint": "Hvor lenge det ventes stille på et svar – og lyttes uten vekkeord – før en vennlig påminnelse."
 }

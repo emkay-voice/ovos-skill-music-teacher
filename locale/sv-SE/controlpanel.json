@@ -51,5 +51,7 @@
  "mt.lesson.started": "Startad på enheten.",
  "mt.lesson.meta": "{course} · lektion {n}",
  "mt.inst.voice": "Sång",
- "mt.how.8": "”lär mig att sjunga”: sångkursen - träffa tonen, skalor, sjung efter, låtar"
+ "mt.how.8": "”lär mig att sjunga”: sångkursen - träffa tonen, skalor, sjung efter, låtar",
+ "music-teacher.answer_seconds": "Betänketid (sekunder)",
+ "music-teacher.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse."
 }

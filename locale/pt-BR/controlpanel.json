@@ -51,5 +51,7 @@
  "mt.lesson.started": "Iniciada no dispositivo.",
  "mt.lesson.meta": "{course} · lição {n}",
  "mt.inst.voice": "Canto",
- "mt.how.8": "“ensina-me a cantar”: o curso de canto: afinar notas, escalas, repetir a cantar, canções"
+ "mt.how.8": "“ensina-me a cantar”: o curso de canto: afinar notas, escalas, repetir a cantar, canções",
+ "music-teacher.answer_seconds": "Tempo para pensar (segundos)",
+ "music-teacher.answer_seconds.hint": "Quanto tempo espera em silêncio por uma resposta – ouvindo sem palavra de ativação – antes de um lembrete gentil."
 }
