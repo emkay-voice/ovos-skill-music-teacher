@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-music-teacher"
-version = "0.1.3"
+version = "0.1.4"
 description = "OVOS music teacher for piano, guitar and bass: scales, chords, simple songs and jamming - shown on the screen, played for you, then it listens to you play and says what was right; a tuner, and a course that remembers where you are"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -22,6 +22,7 @@ classifiers = [
     "Topic :: Education",
 ]
 dependencies = [
+    "ovos-patient-listening>=0.1.0a1",
     "ovos-workshop>=0.0.15,<10.0.0",
     "numpy",
     "ovos-phal-plugin-midi>=0.1.0",

@@ -51,5 +51,7 @@
  "mt.lesson.started": "Started on the device.",
  "mt.lesson.meta": "{course} · lesson {n}",
  "mt.inst.voice": "Singing",
- "mt.how.8": "“teach me to sing”: the singing course - matching notes, scales, singing back, songs"
+ "mt.how.8": "“teach me to sing”: the singing course - matching notes, scales, singing back, songs",
+ "music-teacher.answer_seconds": "Time to think (seconds)",
+ "music-teacher.answer_seconds.hint": "How long it waits quietly for an answer – listening without the wake word – before a kind reminder."
 }

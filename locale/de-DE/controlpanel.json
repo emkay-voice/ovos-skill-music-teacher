@@ -51,5 +51,7 @@
  "mt.lesson.started": "Auf dem Gerät gestartet.",
  "mt.lesson.meta": "{course} · Lektion {n}",
  "mt.inst.voice": "Gesang",
- "mt.how.8": "„bring mir Singen bei“: der Gesangskurs - Töne treffen, Tonleitern, Nachsingen, Lieder"
+ "mt.how.8": "„bring mir Singen bei“: der Gesangskurs - Töne treffen, Tonleitern, Nachsingen, Lieder",
+ "music-teacher.answer_seconds": "Bedenkzeit (Sekunden)",
+ "music-teacher.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung."
 }

@@ -193,6 +193,16 @@
      "label": "mt.set.left",
      "type": "checkbox",
      "default": false
+    },
+    {
+     "name": "answer_seconds",
+     "label": "music-teacher.answer_seconds",
+     "hint": "music-teacher.answer_seconds.hint",
+     "type": "number",
+     "default": 30,
+     "min": 10,
+     "max": 300,
+     "step": 5
     }
    ]
   }
