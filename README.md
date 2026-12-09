@@ -1,11 +1,11 @@
-# <img src='icon.png' card_color='#ffcc33' width='50' height='50' style='vertical-align:bottom'/> Music Teacher
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png' card_color='#ffcc33' width='50' height='50' style='vertical-align:bottom'/> Music Teacher
 
 Piano, guitar and bass lessons from your voice assistant. It shows you on
 the screen what to play, with which fingers, plays it for you - and then it
 listens to you play it, and tells you what was right, or the first thing
 that wasn't.
 
-![A scale with a wrong note, a chord where one string didn't ring, the screen while jamming, and the tuner](docs/screens.png)
+![A scale with a wrong note, a chord where one string didn't ring, the screen while jamming, and the tuner](https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/docs/screens.png)
 
 ```
 "teach me the C major scale on piano"   the keys and the fingers, played for you -
@@ -104,7 +104,7 @@ which drum plays where, and when the chords come. Then: "shall we jam in it?"
 "Which styles do you know?" lists them all. When the course comes to a jam in
 a new style, it says first what the style is.
 
-![The rhythm of a waltz, a salsa and a reggae, as the screen shows it](docs/styles.png)
+![The rhythm of a waltz, a salsa and a reggae, as the screen shows it](https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/docs/styles.png)
 
 **What music is this?** - "what key is this song in?", "which scale fits this
 song?": put some music on, and the
@@ -127,7 +127,7 @@ late. In between, songs read from the notes: a piece at a time, then the
 whole song with the band, the cursor moving along the bars on the beat.
 Any song can be shown as sheet music (a setting).
 
-![The treble clef, a note to read, and Happy Birthday read with the band](docs/reading.png)
+![The treble clef, a note to read, and Happy Birthday read with the band](https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/docs/reading.png)
 
 **Ear training** - "train my ear": two notes - higher, lower or the same?
 A chord - major or minor? (answered by voice), and short tunes played to
@@ -241,11 +241,11 @@ On the bus:
 
 The music symbols (clefs, notes, rests, accidentals) are glyphs from
 Steinberg's Bravura font, under the SIL Open Font License - see
-[GLYPHS-OFL.txt](GLYPHS-OFL.txt).
+[GLYPHS-OFL.txt](https://github.com/emkay-voice/ovos-skill-music-teacher/blob/main/GLYPHS-OFL.txt).
 
 ## Development
 
-See [DEVELOPMENT.md](DEVELOPMENT.md).
+See [DEVELOPMENT.md](https://github.com/emkay-voice/ovos-skill-music-teacher/blob/main/DEVELOPMENT.md).
 
 ## Category
 **Education**
