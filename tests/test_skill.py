@@ -323,7 +323,9 @@ def test_the_page_only_sends_what_the_skill_handles():
     walk(page)
     assert sent == {"ovos.music_teacher.courses", "ovos.music_teacher.course.reset", "ovos.music_teacher.lessons",
                     "ovos.music_teacher.lesson.start", "ovos.music_teacher.styles",
-                    "ovos.music_teacher.style.play", "ovos.music_teacher.stop"}
+                    "ovos.music_teacher.style.play", "ovos.music_teacher.stop",
+                    # teacher-core's shared learners list, under the page's own prefix
+                    "ovos.music_teacher.learners", "ovos.music_teacher.calm"}
     # every text the page uses is there in every language
     used = set()
 

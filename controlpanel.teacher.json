@@ -1,0 +1,221 @@
+{
+ "controlpanel": 1,
+ "id": "music-teacher",
+ "title": "mt.title",
+ "group": "music",
+ "order": 30,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.music_teacher.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "mt.intro"
+  },
+  {
+   "type": "text",
+   "heading": "mt.how",
+   "steps": [
+    "mt.how.1",
+    "mt.how.2",
+    "mt.how.3",
+    "mt.how.4",
+    "mt.how.5",
+    "mt.how.6",
+    "mt.how.7",
+    "mt.how.8"
+   ]
+  },
+  {
+   "type": "status",
+   "heading": "mt.now",
+   "query": "ovos.music_teacher.courses",
+   "rows": [
+    {
+     "label": "mt.instrument",
+     "value": "{instrument@mt.inst}",
+     "empty": "mt.instrument.none"
+    },
+    {
+     "label": "mt.midi",
+     "value": "{midi}",
+     "when": "midi"
+    },
+    {
+     "text": "mt.midi.none",
+     "when": "!midi"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "mt.lessons",
+   "query": "ovos.music_teacher.lessons",
+   "items": "items",
+   "key": "id",
+   "title": "{name}",
+   "text": "{text}",
+   "meta": "mt.lesson.meta",
+   "actions": [
+    {
+     "label": "mt.lesson.start",
+     "send": "ovos.music_teacher.lesson.start",
+     "done": "mt.lesson.started"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "mt.courses",
+   "query": "ovos.music_teacher.courses",
+   "items": "items",
+   "key": "id",
+   "title": "{id@mt.inst}",
+   "text": "{next@mt.next}",
+   "meta": "mt.progress",
+   "actions": [
+    {
+     "label": "mt.reset",
+     "send": "ovos.music_teacher.course.reset",
+     "when": "done",
+     "confirm": "mt.reset.sure",
+     "done": "mt.reset.done"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "mt.styles",
+   "query": "ovos.music_teacher.styles",
+   "items": "items",
+   "key": "id",
+   "title": "{name}",
+   "text": "{text}",
+   "meta": "mt.style.meta",
+   "actions": [
+    {
+     "label": "mt.style.hear",
+     "send": "ovos.music_teacher.style.play",
+     "done": "mt.style.playing"
+    }
+   ]
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "common.stop",
+     "send": "ovos.music_teacher.stop"
+    }
+   ]
+  },
+  {
+   "type": "teacher-core",
+   "only": [
+    "learners",
+    "staffroom_all",
+    "answer_questions"
+   ],
+   "hints": {
+    "answer_questions": "mt.answer_questions.hint"
+   }
+  },
+  {
+   "type": "form",
+   "heading": "mt.settings",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "instrument",
+     "label": "mt.set.instrument",
+     "type": "select",
+     "default": "ask",
+     "options": [
+      {
+       "value": "ask",
+       "label": "mt.set.instrument.ask"
+      },
+      {
+       "value": "piano",
+       "label": "mt.inst.piano"
+      },
+      {
+       "value": "guitar",
+       "label": "mt.inst.guitar"
+      },
+      {
+       "value": "bass",
+       "label": "mt.inst.bass"
+      },
+      {
+       "value": "voice",
+       "label": "mt.inst.voice"
+      }
+     ]
+    },
+    {
+     "name": "example_tempo",
+     "label": "mt.set.tempo",
+     "type": "number",
+     "default": 84,
+     "min": 40,
+     "max": 160,
+     "step": 4
+    },
+    {
+     "name": "along_rounds",
+     "label": "mt.set.rounds",
+     "type": "number",
+     "default": 3,
+     "min": 1,
+     "max": 6,
+     "step": 1
+    },
+    {
+     "name": "along_faster",
+     "label": "mt.set.faster",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "jam_turns",
+     "label": "mt.set.turns",
+     "type": "number",
+     "default": 6,
+     "min": 2,
+     "max": 12,
+     "step": 1
+    },
+    {
+     "name": "style_examples",
+     "label": "mt.set.examples",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "notation",
+     "label": "mt.set.notation",
+     "type": "checkbox",
+     "default": false
+    },
+    {
+     "name": "left_handed",
+     "label": "mt.set.left",
+     "type": "checkbox",
+     "default": false
+    },
+    {
+     "name": "answer_seconds",
+     "label": "music-teacher.answer_seconds",
+     "hint": "music-teacher.answer_seconds.hint",
+     "type": "number",
+     "default": 30,
+     "min": 10,
+     "max": 300,
+     "step": 5
+    }
+   ]
+  }
+ ]
+}

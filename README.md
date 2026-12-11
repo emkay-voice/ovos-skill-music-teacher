@@ -236,6 +236,42 @@ On the bus:
 | `ovos.music_teacher.styles` | | each style: `name`, `text` (what it is), `meter`, `tempo`, `examples` |
 | `ovos.music_teacher.style.play` | `id` ("waltz") | `ok` - the band plays it, its rhythm on the screen |
 | `ovos.music_teacher.stop` | | `ok` |
+| `ovos.music_teacher.learners`, `.report`, `.staffroom`, `.calm` | | teacher-core's shared learners list (below) |
+
+The page is built from `controlpanel.teacher.json` with `python -m ovos_teacher_core.controlpanel .`,
+which adds teacher-core's learners list (a PDF per learner, all teachers as PDF, calm mode) and
+"answer questions".
+
+## One of the teacher family
+
+The music teacher is one of Emkay's teachers on
+[ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core), and shares with them what isn't
+about music. It still teaches its own way – listening to your instrument and playing with the band – so
+there are no exercises from engines and no "I show you, we do it together, you try".
+
+- **The same learners as the other teachers.** When someone is learning on the device ("it's Sofie's
+  turn"), where they are in each course and the instrument they play are kept in the shared learners
+  file, so two children on one device each have their own course. With nobody learning, the device
+  keeps one record as it always did. **Nothing is lost:** the first time someone learns on the device,
+  that record is moved into their part – merged with what is there, the furthest each course has come
+  winning – and the old `progress.json` is kept beside it as `progress.json.moved`.
+- **The staff room.** That is the music teacher's section in the shared overview and the "all teachers"
+  PDF. It shows each course with the lesson the learner is at and the lesson that comes next, the
+  courses gone all the way through, and every lesson done by name – the scales, chords and songs.
+- **The safety layer.** If a child says something serious in the middle of a lesson, the music stops at
+  once and the teacher answers the calm way every teacher does. The lesson isn't counted, and nothing is
+  kept. "I need a break" pauses, as in every teacher.
+- **Calm mode**, turned on per learner in the control panel, with no label or reason:
+  - the same words every time
+  - it says what the next lesson is before it starts
+  - it warns before the band starts and before its last time round
+- **The teacher pipeline and the catalogue.** "Teach me guitar", "teach me to read music", "school
+  time" – the pipeline knows the courses (`subject.voc`, `topic_<course>.voc`), so Emkay can point to
+  the music teacher, offer to fetch it, and only load it when someone asks for it. That matters most for
+  this teacher, with numpy, MIDI and the band.
+- **Answers.** "What is reggae?", "how is a waltz counted?" and "what is an A minor chord?" are answered
+  before Wikipedia. Afterwards it offers to play the style so you can jam along, or to show you the
+  chord on your instrument.
 
 ## Credits
 
@@ -246,6 +282,8 @@ Steinberg's Bravura font, under the SIL Open Font License - see
 ## Development
 
 See [DEVELOPMENT.md](https://github.com/emkay-voice/ovos-skill-music-teacher/blob/main/DEVELOPMENT.md).
+`learning.py` keeps where a learner is in the courses in teacher-core's learners file, and moves the
+old `progress.json` there.
 
 ## Category
 **Education**

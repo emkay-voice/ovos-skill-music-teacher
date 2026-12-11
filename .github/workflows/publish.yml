@@ -35,6 +35,7 @@ jobs:
           ls dist/*-py3-none-any.whl
           unzip -p dist/*.whl '*.dist-info/entry_points.txt'
           unzip -l dist/*.whl | grep -q 'locale/da-DK/teach.intent'
+          unzip -l dist/*.whl | grep -q 'locale/da-DK/teacher.json'
           unzip -l dist/*.whl | grep -q 'lessons/piano.json'
           unzip -l dist/*.whl | grep -q 'locale/eu-ES/words.json'
       - uses: actions/upload-artifact@v4

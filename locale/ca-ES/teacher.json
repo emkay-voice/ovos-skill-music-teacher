@@ -1,0 +1,38 @@
+{
+ "subject": [
+  "Música"
+ ],
+ "topic_piano": [
+  "piano"
+ ],
+ "topic_guitar": [
+  "guitarra"
+ ],
+ "topic_bass": [
+  "baix"
+ ],
+ "topic_voice": [
+  "veu"
+ ],
+ "topic_reading": [
+  "lectura musical"
+ ],
+ "topic_ear": [
+  "oïda musical"
+ ],
+ "staff_box_courses": [
+  "cursos completats"
+ ],
+ "staff_box_lessons": [
+  "classes fetes"
+ ],
+ "staff_step": [
+  "Classe"
+ ],
+ "staff_tried": [
+  "El més lluny"
+ ],
+ "staff_next": [
+  "següent: {what}"
+ ]
+}
