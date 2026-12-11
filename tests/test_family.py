@@ -154,13 +154,15 @@ def test_the_golden_utterances_still_have_their_intents():
     from ovos_skill_music_teacher import MusicTeacherSkill
     seen = []
     bus = FakeBus()
-    bus.on("padatious:register_intent", lambda m: seen.append(m.data["name"].split(":")[-1]))
+    # the intent's name, with or without ".intent" (ovos-workshop versions differ)
+    bus.on("padatious:register_intent",
+           lambda m: seen.append(m.data["name"].split(":")[-1].removesuffix(".intent")))
     s = MusicTeacherSkill(bus=bus, skill_id="ovos-skill-music-teacher.golden")
     try:
         labels = set()
         for path in (ROOT / "test" / "end2end").glob("golden_utterances_*.jsonl"):
-            labels |= {json.loads(line)["intent_label"] for line in path.read_text(encoding="utf-8").splitlines()
-                       if line.strip()}
+            labels |= {json.loads(line)["intent_label"].removesuffix(".intent")
+                       for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
         assert labels and labels <= set(seen)
     finally:
         s.shutdown()
