@@ -1,0 +1,38 @@
+{
+ "subject": [
+  "Música"
+ ],
+ "topic_piano": [
+  "piano"
+ ],
+ "topic_guitar": [
+  "violão"
+ ],
+ "topic_bass": [
+  "baixo"
+ ],
+ "topic_voice": [
+  "voz"
+ ],
+ "topic_reading": [
+  "leitura musical"
+ ],
+ "topic_ear": [
+  "ouvido musical"
+ ],
+ "staff_box_courses": [
+  "cursos concluídos"
+ ],
+ "staff_box_lessons": [
+  "aulas feitas"
+ ],
+ "staff_step": [
+  "Aula"
+ ],
+ "staff_tried": [
+  "Mais longe"
+ ],
+ "staff_next": [
+  "próxima: {what}"
+ ]
+}

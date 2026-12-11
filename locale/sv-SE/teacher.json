@@ -1,0 +1,38 @@
+{
+ "subject": [
+  "Musik"
+ ],
+ "topic_piano": [
+  "piano"
+ ],
+ "topic_guitar": [
+  "gitarr"
+ ],
+ "topic_bass": [
+  "bas"
+ ],
+ "topic_voice": [
+  "röst"
+ ],
+ "topic_reading": [
+  "notläsning"
+ ],
+ "topic_ear": [
+  "gehörsträning"
+ ],
+ "staff_box_courses": [
+  "kurser genomförda"
+ ],
+ "staff_box_lessons": [
+  "lektioner klara"
+ ],
+ "staff_step": [
+  "Lektion"
+ ],
+ "staff_tried": [
+  "Längst"
+ ],
+ "staff_next": [
+  "nästa: {what}"
+ ]
+}

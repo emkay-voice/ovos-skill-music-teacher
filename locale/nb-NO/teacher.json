@@ -1,0 +1,38 @@
+{
+ "subject": [
+  "Musikk"
+ ],
+ "topic_piano": [
+  "piano"
+ ],
+ "topic_guitar": [
+  "gitar"
+ ],
+ "topic_bass": [
+  "bass"
+ ],
+ "topic_voice": [
+  "stemme"
+ ],
+ "topic_reading": [
+  "notelesing"
+ ],
+ "topic_ear": [
+  "gehørtrening"
+ ],
+ "staff_box_courses": [
+  "kurs fullført"
+ ],
+ "staff_box_lessons": [
+  "leksjoner klart"
+ ],
+ "staff_step": [
+  "Leksjon"
+ ],
+ "staff_tried": [
+  "Lengst"
+ ],
+ "staff_next": [
+  "neste: {what}"
+ ]
+}

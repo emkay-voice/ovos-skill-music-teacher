@@ -1,0 +1,38 @@
+{
+ "subject": [
+  "Musika"
+ ],
+ "topic_piano": [
+  "piano"
+ ],
+ "topic_guitar": [
+  "gitarra"
+ ],
+ "topic_bass": [
+  "baxu"
+ ],
+ "topic_voice": [
+  "ahotsa"
+ ],
+ "topic_reading": [
+  "musika irakurketa"
+ ],
+ "topic_ear": [
+  "musika belarria"
+ ],
+ "staff_box_courses": [
+  "ikastaro osatuak"
+ ],
+ "staff_box_lessons": [
+  "eskola eginak"
+ ],
+ "staff_step": [
+  "Eskola"
+ ],
+ "staff_tried": [
+  "Urrutien"
+ ],
+ "staff_next": [
+  "hurrengoa: {what}"
+ ]
+}

@@ -29,6 +29,16 @@ hearing.py (notes, chords and pitch from sound), listen.py (the microphone
 and the keyboard), exercises.py (a scale, a chord, a piece of a song),
 songs.py (the songs), jamlesson.py (with the band), screen.py (the
 pictures), words.py (what is said and asked), lessons/ (the courses).
+
+It is one of the teacher family on ovos-teacher-core (TeacherSkill), but it
+teaches its own way - listening to your instrument and playing with the band
+- so there is no engine contract and no "I show you, we do it together, you
+try". What it takes from teacher-core: the shared learners - where you are
+in each course is kept per learner in the shared learners file, and shown in
+the staff room (learning.py) - the safety layer, calm mode, the teacher
+pipeline and the catalogue (subject.voc, topic_<course>.voc), answers
+through answer_question ("what is reggae?", "what is a minor chord?") and
+the shared control panel.
 """
 from __future__ import annotations
 
@@ -39,6 +49,10 @@ import time
 from pathlib import Path
 
 from ovos_bus_client.message import Message
+from ovos_teacher_core import report
+from ovos_teacher_core.answer import Answer
+from ovos_teacher_core.engine import Topic
+from ovos_teacher_core.skill import TeacherSkill
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
 
@@ -52,6 +66,7 @@ from ovos_skill_jamband.styles import STYLES
 from ovos_skill_jamband.words import Words as BandWords
 
 from .asking import Asking
+from . import learning
 from . import hearing as H
 from . import instruments as I
 from . import screen as S
@@ -85,7 +100,43 @@ DEMO_BARS = 8                # the band plays a style this long, to hear it
 LISTEN_SECONDS = 10.0        # "listen to this music": this long
 
 
-class MusicTeacherSkill(Asking, ConversationalSkill):
+class _Learners:
+    """``self.progress``: teacher-core's shared learners file (its Progress -
+    the learners, the staff room), and, called - ``self.progress()`` - the
+    music teacher's own course record, as it has always looked."""
+
+    def __init__(self, skill):
+        self._skill = skill
+        self.core = None
+
+    def __call__(self) -> dict:
+        return self._skill.course_record()
+
+    def __bool__(self):
+        return self.core is not None
+
+    def __getattr__(self, name):
+        if name.startswith("__") or self.__dict__.get("core") is None:
+            raise AttributeError(name)
+        return getattr(self.core, name)
+
+
+class MusicTeacherSkill(Asking, TeacherSkill):
+    teacher_id = "music"           # learning.TEACHER_ID; written out, so the catalogue can read it
+    QA_CONF_MUSIC = 0.85           # a chord: the teacher's answer before a general one
+    QA_CONF_STYLE = 0.75           # a style: its name can be an everyday word too ("rock")
+
+    @property
+    def progress(self):
+        learners = self.__dict__.get("_learners")
+        if learners is None:
+            learners = self.__dict__["_learners"] = _Learners(self)
+        return learners
+
+    @progress.setter
+    def progress(self, value):
+        # TeacherSkill.initialize sets the shared learners file here
+        self.progress.core = value
 
     def __init__(self, *args, **kwargs):
         self._words: dict = {}
@@ -150,13 +201,41 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
         except Exception:
             return Path.home() / ".local/share/ovos-skill-music-teacher/progress.json"
 
-    def progress(self) -> dict:
+    def _learner_now(self):
+        """The learner on the device now ("it's Sofie's turn"), or None. Their
+        part has the device's old progress.json moved into it the first time."""
+        core = self.progress.core
+        if core is None:
+            return None
         try:
-            return json.loads(self.progress_file.read_text())
-        except (OSError, ValueError):
-            return {}
+            core.reload()
+            learner = core.learner()
+        except Exception:  # noqa: BLE001 - no learners file yet
+            return None
+        if learner is not None and self.progress_file.exists():
+            if learning.migrate(learner, self.progress_file):
+                core.save()
+                self.publish_sections([learner])
+        return learner
+
+    def course_record(self) -> dict:
+        """Where you are in the courses, and your instrument: the learner's own
+        (the shared learners file), or the device's while nobody is learning."""
+        learner = self._learner_now()
+        if learner is not None:
+            return learning.flat(learning.mine(learner))
+        return learning.read_old(self.progress_file) or {}
 
     def save_progress(self, data: dict):
+        learner = self._learner_now()
+        if learner is not None:
+            learning.unflat(data, learning.mine(learner, create=True))
+            try:
+                self.progress.core.save()
+            except OSError:
+                pass
+            self.publish_sections([learner])
+            return
         try:
             self.progress_file.parent.mkdir(parents=True, exist_ok=True)
             self.progress_file.write_text(json.dumps(data))
@@ -200,7 +279,28 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
         return self.known_instrument()
 
     # ------------------------------------------------------------ the control panel's page
+    # ------------------------------------------------------------ what teacher-core needs to know
+    def make_engines(self):
+        return []                      # no engines: the music teacher teaches its own way
+
+    def make_topics(self):
+        # the courses - so the teacher pipeline, the catalogue and school time know them
+        return [Topic(course, "k", "a") for course in COURSES]
+
+    @property
+    def curriculum_dir(self):
+        return str(SKILL_ROOT / "curriculum")     # none: a course has its own lessons/
+
+    def make_progress(self, path, owner):
+        return learning.MusicProgress(path, owner=owner)
+
     def initialize(self):
+        super().initialize()
+        if self.pipeline_on():
+            # the teacher pipeline hears "teach me guitar" first; what it leaves
+            # still reaches the music teacher's own intent, as before
+            self.register_intent_file("lesson.intent", self.handle_lesson)
+        self._learner_now()            # the old progress.json moved, if someone is learning
         # controlpanel.json: the courses and how far you have come, and starting one again
         self.add_event("ovos.music_teacher.courses", self.handle_courses)
         self.add_event("ovos.music_teacher.course.reset", self.handle_course_reset)
@@ -209,6 +309,11 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
         self.add_event("ovos.music_teacher.styles", self.handle_styles_list)
         self.add_event("ovos.music_teacher.style.play", self.handle_style_play)
         self.add_event("ovos.music_teacher.stop", self.handle_stop_message)
+        # teacher-core's shared learners list, under this page's own prefix (the
+        # control panel only lets a page send messages that start with it)
+        for name, handler in (("learners", self.handle_panel_learners), ("report", self.handle_panel_report),
+                              ("staffroom", self.handle_panel_staffroom), ("calm", self.handle_panel_calm)):
+            self.add_event(f"ovos.music_teacher.{name}", handler)
 
     def lesson_label(self, course: str, step: dict) -> str:
         """What a lesson is, in a few words."""
@@ -339,14 +444,48 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
         query = message.data.get("query") or utterance
         self.route(query, utterance)
 
-    @intent_handler("lesson.intent")
+    # lesson.intent is registered by teacher-core's TeacherSkill (and by
+    # initialize when the teacher pipeline is on): the pipeline's requests -
+    # lesson, explain, quick, quiz, review, school time - come here too
     def handle_lesson(self, message):
-        utterance = message.data.get("utterance", "")
-        inst = self._instrument(utterance)
+        data = message.data or {}
+        course = self._course_asked(data)
+        utterance = f"{data.get('topic') or ''} {data.get('utterance', '')}".strip()
+        if course in ("reading", "ear"):
+            inst = self.words().instrument(utterance) or self.known_instrument()
+            if not inst:
+                self._ask_instrument(course)
+                return
+            self.course(course, inst)
+            return
+        inst = self._instrument(course if course in I.INSTRUMENTS else utterance)
         if not inst:
             self._ask_instrument("course")
             return
         self.course(inst)
+
+    def _course_asked(self, data: dict) -> str | None:
+        """The course the pipeline (or the sentence) names: piano, guitar, bass,
+        voice, reading music or ear training - None when none is named."""
+        topic = data.get("topic") or ""
+        if topic in COURSES:
+            return topic
+        if not getattr(self, "topics", None):
+            return None
+        return self.topic_in(f"{topic} {data.get('utterance', '')}")
+
+    def handle_explain(self, message):
+        self.handle_lesson(message)
+
+    def handle_quick(self, message):
+        self.handle_lesson(message)
+
+    def handle_quiz(self, message):
+        # music has no quiz for several players: the course
+        self.handle_lesson(message)
+
+    def handle_demo(self, message):
+        self.handle_styles(message)
 
     @intent_handler("tune.intent")
     def handle_tune(self, message):
@@ -398,6 +537,136 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
 
     def _style_names(self) -> str:
         return self.words().join([STYLES[s].title(self.lang) for s in SI.styles()])
+
+    # ------------------------------------------------------------ answers: "what is reggae?"
+    def answer_question(self, utterance: str):
+        """A question about a style or a chord - teacher-core's answer hook, in
+        OVOS' common query beside Wikipedia - with a lesson offered after it."""
+        w = self.words()
+        asked = any(self.asks(utterance, kind) for kind in ("what", "how", "tell")) or w.has(utterance, "counted")
+        if not asked:
+            return None
+        if w.has(utterance, "chord"):
+            chord = w.chord(utterance, loose=True)
+            return self.chord_answer(chord, utterance) if chord else None
+        style = self.band_words().style(utterance)
+        return self.style_answer(style) if style in STYLES and style in SI.styles() else None
+
+    def style_answer(self, style: str) -> Answer:
+        r = self._teacher().renderer
+        st, w = STYLES[style], self.words()
+        about = SI.texts(SKILL_ROOT / "locale", self.lang).get(style, {})
+        a = Answer(st.title(self.lang).capitalize(), conf=self.QA_CONF_STYLE,
+                   drawing={"kind": "svg", "svg": self._picture_svg(self._style_page(style))})
+        if about.get("what"):
+            a.add(about["what"])
+        n = str(st.meter)
+        a.add(r.pair("style_count", {"count": w.names["count"][n], "counting": w.names["counting"][n],
+                                     "tempo": st.tempo}))
+        if about.get("feel"):
+            a.add(about["feel"])
+        a.offer, a.then = "qa_offer_style", "style"
+        a.offer_data = {"style": st.title(self.lang), "style_id": style}
+        return a
+
+    def chord_answer(self, chord, utterance: str = "") -> Answer:
+        r = self._teacher().renderer
+        w = self.words()
+        name = w.chord_name(chord)
+        notes = chord.notes(60)
+        a = Answer(name[:1].upper() + name[1:], conf=self.QA_CONF_MUSIC)
+        said = w.join([w.note_spoken(n, chord=chord) for n in notes])
+        written = w.join([w.note_written(n, chord=chord) for n in notes])
+        a.add((r.line("qa_chord", {"chord": name, "notes": said}),
+               r.line("qa_chord", {"chord": name, "notes": written})))
+        a.offer, a.then = "qa_offer_chord", "chord"
+        a.offer_data = {"chord": name, "chord_text": utterance}
+        return a
+
+    @staticmethod
+    def _picture_svg(image: str) -> str:
+        """An SVG from screen.py's data: URL (the board shows it beside the answer)."""
+        import base64
+        head, _, body = image.partition(",")
+        return base64.b64decode(body).decode("utf-8") if "base64" in head else body
+
+    def then_style(self, data: dict):
+        """Yes to "shall I play it for you?" after an answer about a style."""
+        style = (data.get("offer_data") or {}).get("style_id")
+        if style in STYLES:
+            self._run(self.tell_style, style)
+
+    def then_chord(self, data: dict):
+        """Yes to "shall I show you on your instrument?" after an answer about a chord."""
+        text = (data.get("offer_data") or {}).get("chord_text", "")
+        inst = self.known_instrument()
+        if not inst:
+            self._ask_instrument("chord", text)
+            return
+        self.route(text)
+
+    # ------------------------------------------------------------ the staff room
+    def _course_sizes(self) -> dict:
+        sizes = {}
+        for course in COURSES:
+            try:
+                sizes[course] = len(self.course_steps(course))
+            except (OSError, ValueError):
+                pass
+        return sizes
+
+    def section(self, learner) -> dict:
+        r = self._teacher().renderer
+        return learning.section(
+            learner, self._course_sizes(), self._course_name,
+            lambda course, n: [self.lesson_label(course, step) for step in self.course_steps(course)[:n]],
+            r.line("subject"), r.line)
+
+    def handle_panel_learners(self, message):
+        r = self._teacher().renderer
+        rows = []
+        sizes = self._course_sizes()
+        for name in self.progress.names():
+            ln = self.progress.learner(name)
+            courses = learning.mine(ln).get("courses") or {}
+            topics = [f"{self._course_name(c)} {min(int(courses[c].get('done', 0)), sizes[c])}/{sizes[c]}"
+                      for c in sizes if c in courses]
+            grade = r.line(f'grade_{ln["grade"]}') + (f' · {r.line("calm_mode_name")}' if ln.get("calm") else "")
+            rows.append({"name": ln["name"], "grade": grade, "topics": ", ".join(topics), "totals": ""})
+        self.bus.emit(message.response({"items": rows}))
+
+    def handle_panel_report(self, message):
+        # one PDF with the music teacher's own section - the same the staff room shows
+        import base64
+        r = self._teacher().renderer
+        self.progress.reload()
+        name = (message.data or {}).get("name")
+        names = [name] if name else self.progress.names()
+        learners = [ln for ln in (self.progress.learner(n) for n in names) if ln]
+        data = report.staffroom_pdf([{**ln, "sections": {self.teacher_id: self.section(ln)}}
+                                     for ln in learners], r)
+        file = "-".join(x for x in (r.line("subject"), learners[0]["name"] if name and learners else "") if x)
+        self.bus.emit(message.response({"pdf": base64.b64encode(data).decode("ascii"), "file": file or "report"}))
+
+    # ------------------------------------------------------------ calm mode
+    def speak_dialog(self, key: str, data: dict | None = None, expect_response: bool = False,
+                     wait: bool | int = False, render_callback=None):
+        """Calm mode (the learner's, set in the control panel): a calm_<key>
+        line where there is one, and always the same words - the first way of
+        saying it."""
+        renderer = getattr(self, "dialog_renderer", None)
+        if renderer is not None and self._calm_now():
+            name = f"calm_{key}" if f"calm_{key}" in renderer.templates else key
+            if name in renderer.templates:
+                text = renderer.render(name, data or {}, index=0)
+                return self.speak(text, expect_response=expect_response, wait=wait)
+        return super().speak_dialog(key, data, expect_response=expect_response, wait=wait,
+                                    render_callback=render_callback)
+
+    def _calm_warn(self, key: str, data: dict | None = None):
+        """Calm mode: say what is about to happen before it does."""
+        if self._calm_now():
+            self.speak_dialog(key, data or {}, wait=True)
 
     # ------------------------------------------------------------ reading music
     def read_topic(self, inst: str, topic: str):
@@ -587,6 +856,7 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
         self.band = BandLesson(self._send, self.skill_id, self.midi_latency or 0.3, None, self.words(),
                                on_end=self._band_ended,
                                on_beat=lambda bar, beat: self._show(self._style_page(style, beat, key, tempo)))
+        self._calm_warn("calm_band")
         self.band.demo(style, key=key, bars=DEMO_BARS, tempo=tempo)
         if offer:
             self.jam_wish = {"style": style, "key": key, "tempo": tempo}
@@ -759,6 +1029,7 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
 
     def do_step(self, inst: str, step: dict, course: str | None = None):
         self.stop_activity()
+        self._calm_warn("calm_next", {"what": self.lesson_label(course or inst, step)})
         self.step = {"inst": inst, "course": course or inst, **step}
         w, ins = self.words(), I.INSTRUMENTS[inst]
         kind = step["do"]
@@ -828,15 +1099,20 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
             elif not self.step_done():
                 self.gui.release()
             return
-        self.current = self.queue.pop(0)
+        ex = self.queue.pop(0)
         self.tries = 0
-        self._teach(self.current)
+        if self.stopped.is_set():
+            return
+        self._show(ex.view())               # on the screen before it is the exercise being done
+        self.current = ex
+        self._teach(ex, shown=True)
 
-    def _teach(self, ex, show_example: bool = True):
+    def _teach(self, ex, show_example: bool = True, shown: bool = False):
         """Show it, say it, play it - then listen."""
         if self.stopped.is_set():
             return
-        self._show(ex.view())
+        if not shown:
+            self._show(ex.view())
         name, data = ex.explain()
         self.speak_dialog(name, data, wait=True)
         if show_example and getattr(ex, "example_first", True):
@@ -970,6 +1246,7 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
         self.band = BandLesson(self._send, self.skill_id, self.midi_latency or 0.3, song.inst, self.words(),
                                on_feedback=self._along_feedback, on_screen=self._show, on_end=self._band_ended)
         self.speak_dialog("song_together", wait=True)
+        self._calm_warn("calm_band")
         self.band.notation = bool(getattr(song, "notation", False))
         self.band.along(song, rounds=max(1, min(6, self.setting("along_rounds"))),
                         faster=self.setting("along_faster"))
@@ -997,6 +1274,7 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
         scale = scale_for(style, k, inst)
         self.speak_dialog("jam_intro", {"style": STYLES[style].title(self.lang), "key": bw.spoken_key(k),
                                         "scale": w.scale_name(scale)}, wait=True)
+        self._calm_warn("calm_band")
         self.band.improvise(style, k, tempo=tempo)
         self._keep_active()
 
@@ -1007,6 +1285,7 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
         self.speak_dialog(dialog, data)
         self._keep_active()
         if len(band.turns) >= max(1, self.setting("jam_turns")):
+            self._calm_warn("calm_band_ends")
             band.finish()
 
     def _along_feedback(self, dialog: str, data: dict):
@@ -1094,7 +1373,27 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
     def busy(self) -> bool:
         return bool(self.waiting or self.current or self.band or self.tuning or self.paused)
 
+    def _serious(self, utterances) -> tuple | None:
+        """(kind, danger) when something serious is said in the middle of a
+        lesson - teacher-core's safety layer, the same in every teacher."""
+        s = self.safety()
+        for utterance in utterances:
+            kind = s.heard(utterance or "")
+            if kind:
+                return kind, s.danger(utterance)
+        return None
+
+    def _break(self, utterance: str) -> bool:
+        """ "I need a break" - teacher-core's words for a pause, in every teacher."""
+        try:
+            return bool(self._teacher().reader.said(utterance or "", "pause", core=True))
+        except Exception:  # noqa: BLE001 - not initialized, or no such words
+            return False
+
     def can_converse(self, message=None) -> bool:
+        utterances = (message.data.get("utterances") if message else None) or []
+        if (self.busy or self.is_asking()) and getattr(self, "topics", None) and self._serious(utterances):
+            return True
         if self.answer_wanted(message):              # a question waits for its answer (asking.py)
             return True
         if not self.busy:
@@ -1110,7 +1409,7 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
             return "instrument"
         if self.paused:
             return "resume" if w.has(utterance, "resume") else None
-        if (self.band or self.current) and w.has(utterance, "pause"):
+        if (self.band or self.current) and (w.has(utterance, "pause") or self._break(utterance)):
             return "pause"
         if self.band:
             if w.has(utterance, "faster"):
@@ -1135,6 +1434,14 @@ class MusicTeacherSkill(Asking, ConversationalSkill):
     def converse(self, message=None):
         if message is None:
             return False
+        if (self.busy or self.is_asking()) and getattr(self, "topics", None):
+            serious = self._serious(message.data.get("utterances") or [])
+            if serious:
+                # the music stops at once; the teacher answers like every teacher. Nothing is kept.
+                self.stop_activity()
+                self.step = None
+                self.say_safety(*serious)
+                return True
         if self.take_answer(message):
             return True
         for utterance in message.data.get("utterances") or []:

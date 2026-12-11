@@ -109,6 +109,70 @@
    ]
   },
   {
+   "type": "list",
+   "query": "ovos.music_teacher.learners",
+   "key": "name",
+   "title": "{name}",
+   "text": "{grade} · {totals}",
+   "meta": "teacher.learner.meta",
+   "empty": "teacher.learners.empty",
+   "heading": "teacher.learners",
+   "refresh": 30,
+   "actions": [
+    {
+     "label": "teacher.report",
+     "download": "ovos.music_teacher.report",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
+    {
+     "label": "teacher.staffroom",
+     "download": "ovos.music_teacher.staffroom",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    },
+    {
+     "label": "teacher.calm",
+     "send": "ovos.music_teacher.calm"
+    }
+   ]
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "teacher.staffroom_all",
+     "download": "ovos.music_teacher.staffroom",
+     "file": {
+      "data": "pdf",
+      "name": "{file}.pdf",
+      "type": "application/pdf"
+     }
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "answer_questions",
+     "label": "teacher.answer_questions",
+     "hint": "mt.answer_questions.hint",
+     "type": "checkbox",
+     "default": true
+    }
+   ]
+  },
+  {
    "type": "form",
    "heading": "mt.settings",
    "save": {

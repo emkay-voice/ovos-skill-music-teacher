@@ -1,0 +1,38 @@
+{
+ "subject": [
+  "Muziek"
+ ],
+ "topic_piano": [
+  "piano"
+ ],
+ "topic_guitar": [
+  "gitaar"
+ ],
+ "topic_bass": [
+  "bas"
+ ],
+ "topic_voice": [
+  "stem"
+ ],
+ "topic_reading": [
+  "noten lezen"
+ ],
+ "topic_ear": [
+  "gehoortraining"
+ ],
+ "staff_box_courses": [
+  "cursussen doorlopen"
+ ],
+ "staff_box_lessons": [
+  "lessen gedaan"
+ ],
+ "staff_step": [
+  "Les"
+ ],
+ "staff_tried": [
+  "Verst"
+ ],
+ "staff_next": [
+  "volgende: {what}"
+ ]
+}
