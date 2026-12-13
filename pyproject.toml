@@ -23,7 +23,7 @@ classifiers = [
 ]
 dependencies = [
     "ovos-patient-listening>=0.1.0a1",
-    "ovos-teacher-core[skill]>=0.1.0a48",
+    "ovos-teacher-core[skill]>=0.1.0a50",
     "ovos-workshop>=0.0.15,<10.0.0",
     "numpy",
     "ovos-phal-plugin-midi>=0.1.0",
