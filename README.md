@@ -291,6 +291,10 @@ old `progress.json` there.
 ## Tags
 #music #learning #piano #guitar #bass #tuner #scales #chords #jam #midi #rhythm #musicstyles #sheetmusic #eartraining #singing
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Teachers](https://github.com/orgs/emkay-voice/discussions/categories/teachers) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-skill-music-teacher/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
