@@ -309,11 +309,8 @@ class MusicTeacherSkill(Asking, TeacherSkill):
         self.add_event("ovos.music_teacher.styles", self.handle_styles_list)
         self.add_event("ovos.music_teacher.style.play", self.handle_style_play)
         self.add_event("ovos.music_teacher.stop", self.handle_stop_message)
-        # teacher-core's shared learners list, under this page's own prefix (the
-        # control panel only lets a page send messages that start with it)
-        for name, handler in (("learners", self.handle_panel_learners), ("report", self.handle_panel_report),
-                              ("staffroom", self.handle_panel_staffroom), ("calm", self.handle_panel_calm)):
-            self.add_event(f"ovos.music_teacher.{name}", handler)
+        # teacher-core's shared blocks (learners, report, staff room, calm) are
+        # heard under this page's own prefix by TeacherSkill itself (0.1.0a50)
 
     def lesson_label(self, course: str, step: dict) -> str:
         """What a lesson is, in a few words."""

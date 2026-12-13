@@ -126,6 +126,7 @@ def test_the_staff_room_pdf(skill):
     skill.bus.on("ovos.music_teacher.learners.response", lambda m: rows.append(m.data))
     skill.bus.emit(Message("ovos.music_teacher.learners"))
     assert rows[-1]["items"][0]["topics"].startswith("guitar 2/")
+    assert len(rows) == 1           # one answer: teacher-core hears the page's prefix, nobody twice
 
 
 # -- what teacher-core knows of it -------------------------------------------------
