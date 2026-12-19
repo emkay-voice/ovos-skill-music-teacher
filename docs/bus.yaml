@@ -25,11 +25,9 @@ emits:
   ovos.music_teacher.styles.response:
     when: answers ovos.music_teacher.styles
   recognizer_loop:record_stop:
-    when: 'listen once: at most seconds; a keyboard is done when the notes wanted have been played (or it rests);
-      a chord after it has rung'
+    when: listens once to what is played or sung, to check it
   recognizer_loop:state.set:
-    when: 'listen once: at most seconds; a keyboard is done when the notes wanted have been played (or it rests);
-      a chord after it has rung'
+    when: listens once to what is played or sung, to check it
     data: '{recording_name, state}'
 listens:
   ovos.midi.input:
