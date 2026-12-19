@@ -1,0 +1,64 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  mycroft.mic.listen:
+    when: say the question and wait for the next thing the user says, listening without the wake word
+  ovos.midi.status:
+    when: asks whether the MIDI synth is there, before a lesson that plays
+  ovos.music_teacher.course.reset.response:
+    when: answers ovos.music_teacher.course.reset
+    data: '{error}'
+  ovos.music_teacher.courses.response:
+    when: answers ovos.music_teacher.courses
+  ovos.music_teacher.lesson.start.response:
+    when: answers ovos.music_teacher.lesson.start
+    data: '{error, ok}'
+  ovos.music_teacher.lessons.response:
+    when: answers ovos.music_teacher.lessons
+  ovos.music_teacher.stop.response:
+    when: answers ovos.music_teacher.stop
+    data: '{ok}'
+  ovos.music_teacher.style.play.response:
+    when: answers ovos.music_teacher.style.play
+    data: '{error, ok}'
+  ovos.music_teacher.styles.response:
+    when: answers ovos.music_teacher.styles
+  recognizer_loop:record_stop:
+    when: 'listen once: at most seconds; a keyboard is done when the notes wanted have been played (or it rests);
+      a chord after it has rung'
+  recognizer_loop:state.set:
+    when: 'listen once: at most seconds; a keyboard is done when the notes wanted have been played (or it rests);
+      a chord after it has rung'
+    data: '{recording_name, state}'
+listens:
+  ovos.midi.input:
+    does: hears the keys played on a MIDI keyboard, to check what was played
+  ovos.midi.status.response:
+    does: 'the answer: whether the MIDI synth is there and ready'
+  ovos.music_teacher.course.reset:
+    does: 'control panel: starts a course over'
+    data: id ("piano")
+    reply: the courses
+  ovos.music_teacher.courses:
+    does: 'control panel: the courses and how far the learner has come'
+    reply: 'each course: done, total, next'
+  ovos.music_teacher.lesson.start:
+    does: A lesson started from the control panel – the course goes on from there
+    data: id
+    reply: ok – the lesson starts on the device, and the course goes on from it
+  ovos.music_teacher.lessons:
+    does: 'control panel: the lessons'
+    reply: 'every lesson: id ("piano:4"), name, course, done, next'
+  ovos.music_teacher.stop:
+    does: 'control panel: stops the lesson'
+    reply: ok
+  ovos.music_teacher.style.play:
+    does: the band plays a style (from the control panel), its rhythm on the screen
+    data: id ("waltz")
+    reply: ok – the band plays it, its rhythm on the screen
+  ovos.music_teacher.styles:
+    does: 'control panel: the styles it teaches, with time signature and examples'
+    reply: 'each style: name, text (what it is), meter, tempo, examples'
+  recognizer_loop:record_end:
+    does: knows Emkay stopped listening to a question
