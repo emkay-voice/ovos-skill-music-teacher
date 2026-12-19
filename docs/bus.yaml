@@ -4,8 +4,12 @@
 emits:
   mycroft.mic.listen:
     when: say the question and wait for the next thing the user says, listening without the wake word
+  ovos.midi.events:
+    when: plays notes on the MIDI synth – the example to play after
   ovos.midi.status:
     when: asks whether the MIDI synth is there, before a lesson that plays
+  ovos.midi.stop:
+    when: stops what it played on the MIDI synth
   ovos.music_teacher.course.reset.response:
     when: answers ovos.music_teacher.course.reset
     data: '{error}'
