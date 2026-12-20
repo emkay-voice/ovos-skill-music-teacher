@@ -28,6 +28,7 @@ dependencies = [
     "numpy",
     "ovos-phal-plugin-midi>=0.1.0",
     "ovos-skill-jamband>=0.3.1",
+    "ovos-bus-names>=0.1.0a1",
 ]
 
 [project.optional-dependencies]
