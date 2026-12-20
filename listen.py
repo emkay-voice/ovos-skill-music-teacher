@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ovos_bus_client.message import Message
+from ovos_bus_names import on_both
 
 from ovos_skill_jamband.listen import recordings_folder
 from ovos_skill_jamband.melody import wav_samples
@@ -62,7 +63,7 @@ class Ear:
         name = f"music-teacher-{int(time.time() * 1000)}"
         self.bus.on("ovos.midi.input", on_key)
         on_end = lambda _m=None: ended.set()          # noqa: E731
-        self.bus.on("recognizer_loop:record_end", on_end)
+        off_end = on_both(self.bus, "recognizer_loop:record_end", on_end)   # and ovos.listener.record.ended
         try:
             self.bus.emit(Message("recognizer_loop:state.set", {"state": "recording", "recording_name": name}))
             t0, stopped = time.time(), False
@@ -78,7 +79,7 @@ class Ear:
                         break
         finally:
             self.bus.remove("ovos.midi.input", on_key)
-            self.bus.remove("recognizer_loop:record_end", on_end)
+            off_end()
         if keys:
             self._drop(name)
             return Heard(keys=keys)
