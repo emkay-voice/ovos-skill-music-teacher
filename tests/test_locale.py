@@ -10,16 +10,15 @@ from ovos_skill_music_teacher.theory import parse_chord
 from ovos_skill_music_teacher.words import Words
 from conftest import ROOT
 
-LOCALES = sorted(p.name for p in (ROOT / "locale").iterdir() if p.is_dir())
+#: Emkay's languages (emkay-voice/design's languages.json) have every text. Other
+#: languages come one file at a time from OVOS Localize, so they may be partial.
+LOCALES = ["ca-ES", "da-DK", "de-DE", "en-US", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT", "nb-NO", "nl-NL",
+           "pt-BR", "pt-PT", "sv-SE"]
 EN = ROOT / "locale" / "en-US"
 
 
 def fields(text):
     return set(re.findall(r"{(\w+)}", text))
-
-
-def test_fourteen_languages():
-    assert len(LOCALES) == 14
 
 
 @pytest.mark.parametrize("lang", LOCALES)
