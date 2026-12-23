@@ -339,7 +339,8 @@ def test_the_page_only_sends_what_the_skill_handles():
             for v in o:
                 texts(v) if not isinstance(v, str) else (used.add(v) if v.startswith("mt.") else None)
     texts(page)
-    for d in (Path(sk.__file__).parent / "locale").iterdir():
+    from test_locale import LOCALES
+    for d in (Path(sk.__file__).parent / "locale" / lang for lang in LOCALES):
         have = json.loads((d / "controlpanel.json").read_text(encoding="utf-8"))
         assert used <= set(have) | {u for u in used if u.startswith(("mt.inst.", "mt.next."))}, (d.name, used - set(have))
 
