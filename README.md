@@ -211,19 +211,7 @@ it on the device, every music style with what it is, how it is counted
 and famous songs in it - with a button to hear the band play it - and a stop
 button. In all of Emkay's languages.
 
-The settings (also in `settings.json`):
-
-| Setting | Default | |
-|---|---|---|
-| `instrument` | `ask` | the instrument you play: `piano`, `guitar`, `bass` - or `ask` |
-| `example_tempo` | 84 | how fast the examples are played (beats a minute) |
-| `along_rounds` | 3 | times round when you play a song with the band |
-| `along_faster` | true | a little faster each time round |
-| `jam_turns` | 6 | your turns in a jam, then the ending |
-| `style_examples` | true | famous songs named when it tells about a style |
-| `notation` | false | songs shown as sheet music (the reading course always does) |
-| `left_handed` | false | the fretboard and chord charts drawn the other way round |
-| `count_in` | true | a bar of clicks before your turn, so you start on the beat |
+The settings are in the table below.
 
 On the bus:
 
@@ -241,6 +229,39 @@ On the bus:
 The page is built from `controlpanel.teacher.json` with `python -m ovos_teacher_core.controlpanel .`,
 which adds teacher-core's learners list (a PDF per learner, all teachers as PDF, calm mode) and
 "answer questions".
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-music-teacher.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `answer_questions` | `true` | Answer questions about music when they're asked of the assistant, before Wikipedia, and offer to play or show it |
+| `instrument` | `"ask"` | Your instrument: `"piano"`, `"guitar"`, `"bass"` or `"voice"` (singing). `"ask"`: it asks |
+| `example_tempo` | `84` | The tempo of the examples, in beats a minute, 40–160 |
+| `along_rounds` | `3` | Times round when you play a song with the band, 1–6 |
+| `along_faster` | `true` | A little faster each time round |
+| `jam_turns` | `6` | Your turns when jamming, 2–12 |
+| `style_examples` | `true` | Name famous songs when telling about a style |
+| `notation` | `false` | Show songs as sheet music |
+| `left_handed` | `false` | The fretboard drawn the other way, for the left-handed |
+| `answer_seconds` | `30` | How long it waits for an answer before a kind reminder, 10–300 seconds |
+| `count_in` | `true` | A bar of clicks before your turn, so you start on the beat |
+| `break_seconds` | `600` | After "I need a break": how long it listens for "ready" before it wants the wake word |
+| `calm` | not set | `true` gives half as long again to answer. Not set, it follows the learner in [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core), if you have it |
+
+For example, for a left-handed guitar player who reads music:
+
+```json
+{
+  "instrument": "guitar",
+  "left_handed": true,
+  "notation": true
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work from the next lesson.
 
 ## One of the teacher family
 
