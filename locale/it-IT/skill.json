@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Insegnante di musica",
-  "description": "Lezioni di pianoforte, chitarra e basso: scale, accordi, canzoni semplici e improvvisazione. Mostrato sullo schermo con tasti o tasti della chitarra e dita, suonato per te, poi ti ascolta suonare - dal microfono, o esattamente con una tastiera MIDI - e ti dice cosa era giusto, o il primo errore. Impara una canzone un pezzo alla volta, poi suonala con la band; improvvisa a turno con la band; accorda la tua chitarra o il tuo basso. Un corso per ogni strumento ricorda dove sei arrivato.",
+  "description": "Lezioni di pianoforte, chitarra e basso: scale, accordi, canzoni semplici e improvvisazione. Mostrato sullo schermo con tasti o tasti della chitarra e dita, suonato per te, poi ti ascolta suonare - dal microfono, o esattamente con una tastiera MIDI - e ti dice cosa era giusto, o il primo errore. Impara una canzone un pezzo alla volta, poi suonala con la band; improvvisa a turno con la band; accorda la tua chitarra o il tuo basso. Un corso per ogni strumento ricorda dove sei arrivato. I testi non sono ancora stati rivisti da professionisti.",
   "examples": [
     "insegnami la scala di do maggiore al pianoforte",
     "come suono la minore sulla chitarra",

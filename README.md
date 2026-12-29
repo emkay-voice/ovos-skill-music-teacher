@@ -1,5 +1,8 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-music-teacher/main/icon.png' card_color='#ffcc33' width='50' height='50' style='vertical-align:bottom'/> Music Teacher
 
+> **Not reviewed by professionals** – none of the texts have been read through
+> by teachers or other professionals yet. Corrections are very welcome as an issue.
+
 Piano, guitar and bass lessons from your voice assistant. It shows you on
 the screen what to play, with which fingers, plays it for you - and then it
 listens to you play it, and tells you what was right, or the first thing

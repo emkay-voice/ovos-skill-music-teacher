@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Professor de música",
-  "description": "Aulas de piano, guitarra e baixo: escalas, acordes, músicas simples e improviso. Mostrado no ecrã com as teclas ou casas e os dedos, tocado para ti, e depois ouve-te tocar - pelo microfone, ou exatamente por um teclado MIDI - e diz o que estava certo, ou o primeiro erro. Aprende uma música pedaço a pedaço e depois toca-a com a banda; improvisa à vez com a banda; afina a tua guitarra ou o teu baixo. Um curso para cada instrumento lembra-se de onde ficaste.",
+  "description": "Aulas de piano, guitarra e baixo: escalas, acordes, músicas simples e improviso. Mostrado no ecrã com as teclas ou casas e os dedos, tocado para ti, e depois ouve-te tocar - pelo microfone, ou exatamente por um teclado MIDI - e diz o que estava certo, ou o primeiro erro. Aprende uma música pedaço a pedaço e depois toca-a com a banda; improvisa à vez com a banda; afina a tua guitarra ou o teu baixo. Um curso para cada instrumento lembra-se de onde ficaste. Os textos ainda não foram revistos por profissionais.",
   "examples": [
     "ensina-me a escala de dó maior no piano",
     "como é que toco lá menor na guitarra",

@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Professor de música",
-  "description": "Aulas de piano, violão e baixo: escalas, acordes, músicas simples e improviso. Mostrado na tela com as teclas ou casas e os dedos, tocado para você, e depois ele ouve você tocar - pelo microfone, ou exatamente por um teclado MIDI - e diz o que estava certo, ou o primeiro erro. Aprenda uma música pedaço por pedaço e depois toque com a banda; improvise em turnos com a banda; afine seu violão ou seu baixo. Um curso para cada instrumento lembra onde você parou.",
+  "description": "Aulas de piano, violão e baixo: escalas, acordes, músicas simples e improviso. Mostrado na tela com as teclas ou casas e os dedos, tocado para você, e depois ele ouve você tocar - pelo microfone, ou exatamente por um teclado MIDI - e diz o que estava certo, ou o primeiro erro. Aprenda uma música pedaço por pedaço e depois toque com a banda; improvise em turnos com a banda; afine seu violão ou seu baixo. Um curso para cada instrumento lembra onde você parou. Os textos ainda não foram revisados por profissionais.",
   "examples": [
     "me ensine a escala de dó maior no piano",
     "como eu toco lá menor no violão",

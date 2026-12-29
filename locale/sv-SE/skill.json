@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Musiklärare",
-  "description": "Piano-, gitarr- och baslektioner: skalor, ackord, enkla låtar och jam. Visat på skärmen med tangenter eller band och fingrar, spelat för dig, och sedan lyssnar den medan du spelar - genom mikrofonen, eller helt exakt genom ett MIDI-keyboard - och säger vad som var rätt, eller det första felet. Lär dig en låt en del i taget, och spela den sedan med bandet; jamma med bandet i tur och ordning; stäm din gitarr eller bas. En kurs för varje instrument kommer ihåg var du är.",
+  "description": "Piano-, gitarr- och baslektioner: skalor, ackord, enkla låtar och jam. Visat på skärmen med tangenter eller band och fingrar, spelat för dig, och sedan lyssnar den medan du spelar - genom mikrofonen, eller helt exakt genom ett MIDI-keyboard - och säger vad som var rätt, eller det första felet. Lär dig en låt en del i taget, och spela den sedan med bandet; jamma med bandet i tur och ordning; stäm din gitarr eller bas. En kurs för varje instrument kommer ihåg var du är. Texterna är ännu inte granskade av fackfolk.",
   "examples": [
     "lär mig c-dur-skalan på piano",
     "hur tar jag a-moll på gitarr",

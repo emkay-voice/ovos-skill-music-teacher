@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Musikklærer",
-  "description": "Piano-, gitar- og bassundervisning: skalaer, akkorder, enkle sanger og jam. Vist på skjermen med tangenter eller bånd og fingre, spilt for deg, og så lytter den mens du spiller - gjennom mikrofonen, eller helt presist gjennom et MIDI-keyboard - og sier hva som var riktig, eller den første feilen. Lær en sang et stykke om gangen, og spill den så med bandet; jam med bandet på skift; stem gitaren eller bassen din. Et kurs for hvert instrument husker hvor du har kommet.",
+  "description": "Piano-, gitar- og bassundervisning: skalaer, akkorder, enkle sanger og jam. Vist på skjermen med tangenter eller bånd og fingre, spilt for deg, og så lytter den mens du spiller - gjennom mikrofonen, eller helt presist gjennom et MIDI-keyboard - og sier hva som var riktig, eller den første feilen. Lær en sang et stykke om gangen, og spill den så med bandet; jam med bandet på skift; stem gitaren eller bassen din. Et kurs for hvert instrument husker hvor du har kommet. Tekstene er ennå ikke gjennomgått av fagfolk.",
   "examples": [
     "lær meg c-dur-skalaen på piano",
     "hvordan tar jeg a-moll på gitar",
