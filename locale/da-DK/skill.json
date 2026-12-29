@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Musiklærer",
-  "description": "Klaver-, guitar- og basundervisning: skalaer, akkorder, enkle sange og jam. Vist på skærmen med tangenter eller bånd og fingre, spillet for dig, og så lytter den, mens du spiller - gennem mikrofonen, eller helt præcist gennem et MIDI-keyboard - og siger, hvad der var rigtigt, eller den første fejl. Lær en sang et stykke ad gangen, og spil den så med bandet; jam med bandet på skift; stem din guitar eller bas. Et forløb for hvert instrument husker, hvor du er nået til.",
+  "description": "Klaver-, guitar- og basundervisning: skalaer, akkorder, enkle sange og jam. Vist på skærmen med tangenter eller bånd og fingre, spillet for dig, og så lytter den, mens du spiller - gennem mikrofonen, eller helt præcist gennem et MIDI-keyboard - og siger, hvad der var rigtigt, eller den første fejl. Lær en sang et stykke ad gangen, og spil den så med bandet; jam med bandet på skift; stem din guitar eller bas. Et forløb for hvert instrument husker, hvor du er nået til. Teksterne er ikke gennemset af fagfolk endnu.",
   "examples": [
     "lær mig c-dur-skalaen på klaver",
     "hvordan tager jeg a-mol på guitar",

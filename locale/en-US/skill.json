@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Music Teacher",
-  "description": "Piano, guitar and bass lessons: scales, chords, simple songs and jamming. Shown on the screen with the keys or frets and the fingers, played for you, then it listens to you play - through the microphone, or exactly through a MIDI keyboard - and tells you what was right, or the first mistake. Learn a song a piece at a time, then play it with the band; jam with the band and take turns; tune your guitar or bass. A course for each instrument remembers where you are.",
+  "description": "Piano, guitar and bass lessons: scales, chords, simple songs and jamming. Shown on the screen with the keys or frets and the fingers, played for you, then it listens to you play - through the microphone, or exactly through a MIDI keyboard - and tells you what was right, or the first mistake. Learn a song a piece at a time, then play it with the band; jam with the band and take turns; tune your guitar or bass. A course for each instrument remembers where you are. The texts have not been reviewed by professionals yet.",
   "examples": [
     "teach me the C major scale on piano",
     "how do I play A minor on guitar",

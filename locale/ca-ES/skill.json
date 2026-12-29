@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Professor de música",
-  "description": "Classes de piano, guitarra i baix: escales, acords, cançons senzilles i improvisació. Es mostra a la pantalla amb les tecles o els trastos i els dits, te'l toca, i després t'escolta tocar - pel micròfon, o exactament amb un teclat MIDI - i et diu què ha anat bé, o el primer error. Aprèn una cançó tros a tros i després toca-la amb la banda; improvisa per torns amb la banda; afina la teva guitarra o el teu baix. Un curs per a cada instrument recorda on ets.",
+  "description": "Classes de piano, guitarra i baix: escales, acords, cançons senzilles i improvisació. Es mostra a la pantalla amb les tecles o els trastos i els dits, te'l toca, i després t'escolta tocar - pel micròfon, o exactament amb un teclat MIDI - i et diu què ha anat bé, o el primer error. Aprèn una cançó tros a tros i després toca-la amb la banda; improvisa per torns amb la banda; afina la teva guitarra o el teu baix. Un curs per a cada instrument recorda on ets. Els textos encara no els han revisat professionals.",
   "examples": [
     "ensenya'm l'escala de do major al piano",
     "com toco la menor a la guitarra",
